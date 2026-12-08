@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大学物理（下）· 选择题强化练习</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1b2430; --sub:#67748c;
+    --line:#e4e9f2; --brand:#2a5db0; --brand-soft:#eaf1fc;
+    --ok:#1a9c67; --ok-soft:#e7f7ef; --bad:#d0453f; --bad-soft:#fdeceb;
+    --warn:#b8860b; --shadow:0 2px 10px rgba(23,43,77,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.7; padding-bottom:40px;
+  }
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .hd{max-width:820px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+  .hd .logo{
+    width:30px;height:30px;border-radius:9px;flex:none;
+    background:linear-gradient(135deg,#2a5db0,#4b8ce0);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;
+  }
+  .hd h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.2px}
+  .hd .sub{font-size:11.5px;color:var(--sub);margin-top:1px;letter-spacing:.4px}
+  main{max-width:820px;margin:0 auto;padding:18px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 20px 18px}
+  .card + .card{margin-top:16px}
+
+  h2.sec{font-size:14px;margin:0 0 12px;color:var(--sub);font-weight:600;letter-spacing:.5px}
+
+  /* ---- 题图 ---- */
+  .qfig{margin:2px 0 16px;text-align:center}
+  .qfig img{
+    max-width:100%;max-height:240px;background:#fff;border:1px solid var(--line);
+    border-radius:10px;padding:6px;
+  }
+  .opt .v img{display:block;max-width:100%;max-height:130px;margin:3px 0 1px;border-radius:6px}
+
+  /* ---- 开始页 ---- */
+  .hero{padding:26px 22px 22px}
+  .hero .t{font-size:22px;font-weight:700;letter-spacing:.3px;margin:0 0 6px}
+  .hero .d{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .badge{font-size:12px;color:#33507f;background:var(--brand-soft);border-radius:999px;padding:4px 11px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:#41506b;border-radius:999px;
+    padding:6px 13px;font-size:13px;cursor:pointer;user-select:none;transition:.15s;
+  }
+  .chip:hover{border-color:#c3d3ec}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  @media(max-width:520px){.modes{grid-template-columns:1fr}}
+  .mode{
+    text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;
+    padding:13px 15px;cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .mode:hover{border-color:#b9cdec;box-shadow:0 3px 12px rgba(42,93,176,.10)}
+  .mode:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;border-color:var(--line)}
+  .mode .mt{font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .mode .md{font-size:12.5px;color:var(--sub);margin-top:3px}
+  .mode .num{
+    font-size:11px;background:#f0f4fb;color:#4a6690;border-radius:6px;padding:1px 7px;font-weight:600;
+  }
+
+  .opt-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .switch{display:flex;align-items:center;gap:9px;font-size:13px;color:#41506b;cursor:pointer;user-select:none}
+  .switch input{appearance:none;width:38px;height:22px;border-radius:999px;background:#d5dceb;position:relative;cursor:pointer;transition:.2s;margin:0}
+  .switch input:checked{background:var(--brand)}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+  .switch input:checked::after{transform:translateX(16px)}
+  .linkbtn{background:none;border:none;color:var(--sub);font-size:12.5px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:0}
+
+  /* ---- 答题页 ---- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--sub)}
+  .topbar .left{display:flex;align-items:center;gap:10px}
+  .pill{background:#eef3fb;color:#3f5c88;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600}
+  .bar{height:6px;background:#e6ebf4;border-radius:999px;overflow:hidden;margin-bottom:16px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#2a5db0,#5b9bec);border-radius:999px;transition:width .25s}
+
+  .qtext{font-size:16px;line-height:1.85;font-weight:500;margin:0 0 16px;letter-spacing:.2px}
+  .qtext .idx{color:var(--brand);font-weight:700;margin-right:6px}
+  .formula{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;white-space:nowrap}
+  .up{font-style:normal;vertical-align:super;font-size:.75em}
+  .dn{font-style:normal;vertical-align:sub;font-size:.75em}
+
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+    border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;
+    font-size:14.5px;line-height:1.65;color:var(--ink);cursor:pointer;font-family:inherit;
+    transition:.14s;
+  }
+  .opt:hover{border-color:#b9cdec;background:#fbfdff}
+  .opt .k{
+    flex:none;width:22px;height:22px;border-radius:7px;background:#f0f3f9;color:#4a6690;
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .opt.right{border-color:#8bd3b3;background:var(--ok-soft)}
+  .opt.right .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:#f0b3b0;background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.6}
+  .opt.sel{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand) inset}
+  .opt.sel .k{background:var(--brand);color:#fff}
+  .opt:disabled{cursor:default}
+  .selhint{font-size:12px;color:#8a97ac;margin:10px 0 0}
+
+  .fb{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:13.8px;line-height:1.8;display:none}
+  .fb.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .fb.good{background:var(--ok-soft);border:1px solid #bfe8d4}
+  .fb.bad{background:var(--bad-soft);border:1px solid #f6cdca}
+  .fb .res{font-weight:700;margin-bottom:6px;font-size:14px}
+  .fb.good .res{color:var(--ok)}
+  .fb.bad .res{color:var(--bad)}
+  .fb p{margin:0 0 8px}
+  .fb p:last-child{margin-bottom:0}
+  .fb .kp{color:#2f4d78}
+  .fb b{font-weight:700}
+
+  .actions{display:flex;gap:10px;margin-top:16px}
+  .btn{
+    flex:1;border:none;border-radius:11px;padding:12px 16px;font-size:14.5px;font-weight:600;
+    cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.primary:hover{background:#244f96}
+  .btn.primary:disabled{background:#c2cee0;cursor:not-allowed}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:#41506b;flex:0 0 auto;padding:12px 16px}
+  .btn.ghost:hover{border-color:#b9cdec}
+  .btn.small{flex:0 0 auto;padding:8px 13px;font-size:12.5px}
+
+  .fav{background:none;border:none;cursor:pointer;font-size:17px;color:#cfd7e6;padding:0 2px;line-height:1;font-family:inherit}
+  .fav.on{color:#f0a51e}
+
+  /* ---- 结果页 ---- */
+  .score-wrap{display:flex;align-items:baseline;gap:8px;margin:4px 0 2px}
+  .score{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1}
+  .score small{font-size:15px;font-weight:600;color:var(--sub);letter-spacing:0}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 4px}
+  .stat{background:#f7f9fd;border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:center}
+  .stat .v{font-size:19px;font-weight:700;color:#25406b}
+  .stat .l{font-size:11.5px;color:var(--sub);margin-top:1px}
+  .wronglist{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .wl-title{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .wl-item{display:flex;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px dashed #eef1f7;color:#3a4a63}
+  .wl-item:last-child{border-bottom:none}
+  .wl-item .n{color:var(--bad);font-weight:700;flex:none}
+
+  .tip{font-size:12px;color:#8a97ac;text-align:center;margin-top:18px;line-height:1.8}
+  .kbd{display:inline-block;border:1px solid #d8e0ec;border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11px;background:#fff;color:#5b6b85;font-family:inherit}
+  .hidden{display:none !important}
+
+  /* ===== 触屏适配 ===== */
+  @media (hover:none){
+    .opt:hover{border-color:var(--line);background:#fff}
+    .opt.sel:hover{border-color:var(--brand);background:var(--brand-soft)}
+    .opt.right:hover{border-color:#8bd3b3;background:var(--ok-soft)}
+    .opt.wrong:hover{border-color:#f0b3b0;background:var(--bad-soft)}
+    .mode:hover{border-color:var(--line);box-shadow:none}
+    .chip:hover{border-color:var(--line)}
+  }
+  .opt,.mode,.chip,.btn,.fav,.switch input{touch-action:manipulation}
+
+  /* ===== 手机 ===== */
+  @media (max-width:600px){
+    body{font-size:15px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+    .hd{padding:9px 14px;gap:9px}
+    .hd .logo{width:27px;height:27px;border-radius:8px;font-size:13px}
+    .hd h1{font-size:14.5px;letter-spacing:0}
+    .hd .sub{font-size:10.5px;letter-spacing:.2px}
+    main{padding:12px}
+
+    .card{padding:16px 14px 14px;border-radius:12px}
+    .card + .card{margin-top:12px}
+    .hero{padding:18px 15px 16px}
+    .hero .t{font-size:19px}
+    .hero .d{font-size:13px;margin-bottom:14px}
+    .badges{gap:6px;margin-bottom:14px}
+    .badge{font-size:11px;padding:3px 9px}
+    h2.sec{font-size:13px;margin-bottom:9px}
+
+    .modes{gap:8px}
+    .mode{padding:12px 13px}
+    .mode .mt{font-size:14px}
+    .mode .md{font-size:12px}
+
+    .topbar{font-size:12px;margin-bottom:8px}
+    .bar{margin-bottom:12px}
+    .qtext{font-size:15.5px;line-height:1.8;margin-bottom:12px}
+
+    /* 选项：加大点按面积与字母块 */
+    .opts{gap:8px}
+    .opt{padding:12px 12px;font-size:15px;border-radius:11px;gap:10px}
+    .opt .k{width:25px;height:25px;border-radius:8px;font-size:12.5px}
+    .qfig img{max-height:210px;padding:5px}
+    .opt .v img{max-height:104px}
+    .selhint{font-size:11.5px}
+
+    .fb{padding:12px 13px;font-size:13.2px;line-height:1.75;margin-top:13px}
+    .fb .res{font-size:13.5px}
+
+    /* 按钮：整行高一点，确认键更好按 */
+    .actions{gap:8px;margin-top:13px}
+    .btn{padding:14px 14px;font-size:15px;border-radius:11px}
+    .btn.ghost{flex:0 0 76px;padding:14px 8px}
+    .fav{font-size:20px;line-height:1;padding:3px 6px}
+
+    .score{font-size:40px}
+    .stat-row{gap:7px;margin:13px 0 2px}
+    .stat{padding:9px 5px;border-radius:10px}
+    .stat .v{font-size:17px}
+    .stat .l{font-size:10.5px}
+    .wl-item{font-size:12.5px}
+
+    .tip{display:none}
+  }
+
+  @media (max-width:380px){
+    .hd .sub{display:none}
+    .qtext{font-size:15px}
+    .opt{font-size:14.5px}
+    .stat .v{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="logo">Φ</div>
+    <div>
+      <h1>大学物理（下）· 选择题强化练习</h1>
+      <div class="sub">静电场 · 稳恒磁场 · 电磁感应 · 波动光学</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 视图：设置 ===== -->
+  <section id="setup">
+    <div class="card hero">
+      <h2 class="t">开始练习</h2>
+      <p class="d">题库共 <b id="totalCount">49</b> 题：原卷 <b>23 道选择题</b> + <b>26 道填空题改写</b>（同一个空拆成一小题）。两者可以分开练，也能混着练；计算题不在其中。</p>
+      <div class="badges">
+        <span class="badge">即时判分</span>
+        <span class="badge">确认后再判</span>
+        <span class="badge">原卷题图</span>
+        <span class="badge">逐题解析</span>
+        <span class="badge">知识点 + 速解</span>
+        <span class="badge">错题自动收录</span>
+        <span class="badge">可反复练</span>
+      </div>
+
+      <h2 class="sec">题型</h2>
+      <div class="chips" id="typeChips"></div>
+
+      <h2 class="sec" style="margin-top:20px">章节范围</h2>
+      <div class="chips" id="chapterChips"></div>
+
+      <h2 class="sec" style="margin-top:20px">练习模式</h2>
+      <div class="modes">
+        <button class="mode" data-mode="random">
+          <div class="mt">随机练习 <span class="num" id="num-all">0 题</span></div>
+          <div class="md">打乱顺序，每题选项也重新排列</div>
+        </button>
+        <button class="mode" data-mode="order">
+          <div class="mt">顺序练习 <span class="num" id="num-order">0 题</span></div>
+          <div class="md">按原卷题号顺序过一遍</div>
+        </button>
+        <button class="mode" data-mode="wrong" id="modeWrong">
+          <div class="mt">错题重练 <span class="num" id="num-wrong">0 题</span></div>
+          <div class="md">只做做错过的题，答对后移出错题本</div>
+        </button>
+        <button class="mode" data-mode="fav" id="modeFav">
+          <div class="mt">收藏练习 <span class="num" id="num-fav">0 题</span></div>
+          <div class="md">答过的题可点星标收藏，考前只看这些</div>
+        </button>
+      </div>
+
+      <div class="opt-line">
+        <label class="switch"><input type="checkbox" id="shuffleOpts" checked><span>打乱选项顺序</span></label>
+        <button class="linkbtn" id="resetData">清空错题与收藏</button>
+      </div>
+    </div>
+
+    <p class="tip">键盘 <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span> 选择（可改） · <span class="kbd">Enter</span> 确认／下一题 · <span class="kbd">F</span> 收藏</p>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <div class="left">
+        <span id="qPos">1 / 1</span>
+        <span class="pill" id="qChapter">静电场</span>
+      </div>
+      <div>
+        <button class="fav" id="favBtn" title="收藏本题">★</button>
+        <span id="accText" style="margin-left:6px">正确 0</span>
+      </div>
+    </div>
+    <div class="bar"><i id="barFill" style="width:0%"></i></div>
+
+    <div class="card">
+      <p class="qtext" id="qText"></p>
+      <div class="qfig hidden" id="qFig"></div>
+      <div class="opts" id="opts"></div>
+      <p class="selhint" id="selHint">选好后点「确认作答」才会判对错，确认前可随时改选。</p>
+      <div class="fb" id="fb"></div>
+      <div class="actions">
+        <button class="btn primary" id="nextBtn" disabled>下一题</button>
+        <button class="btn ghost" id="quitBtn">结束</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section id="result" class="hidden">
+    <div class="card">
+      <h2 class="t" style="font-size:15px;color:var(--sub);margin:0 0 8px;font-weight:600">本轮结果</h2>
+      <div class="score-wrap"><div class="score" id="rScore">0</div><small id="rScoreSub">分</small></div>
+      <div class="stat-row">
+        <div class="stat"><div class="v" id="rRight">0</div><div class="l">答对</div></div>
+        <div class="stat"><div class="v" id="rWrong">0</div><div class="l">答错</div></div>
+        <div class="stat"><div class="v" id="rTime">0′</div><div class="l">用时</div></div>
+      </div>
+      <div class="wronglist" id="wrongBox"></div>
+      <div class="actions" style="margin-top:18px">
+        <button class="btn primary" id="againBtn">再做一遍</button>
+        <button class="btn ghost" id="backBtn">返回首页</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   题库：23 道原卷选择题 + 25 道填空题改写（每空一题）
+   ans 为正确选项在 options 中的下标（展示时会按设置重新洗牌）
+   ========================================================= */
+const QUESTIONS = [
+/* ---------- 一、选择题（原卷第 1–23 题）---------- */
+{id:"C1",ch:"静电场",src:"选择题 1",
+ q:'在场强为 E 的均匀静电场中，取一半球面，半径 R，E 的方向与半球轴平行，电场从圆形底面射入、从曲面穿出。通过这个<b>半球面（曲面部分）</b>的电场强度通量是：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RUPJbzu24oNa6MxsL16c45xDnrd",
+ opts:["πR²E","−πR²E","4πR²E","−4πR²E"], ans:0,
+ ana:'把曲面与底圆合成闭合面，面内无电荷，总通量为零。底面外法线与 E 反向，通量 −E·πR²，故曲面通量 +πR²E（穿出为正）。',
+ kp:'高斯定理 ∮E·dS = Σq/ε₀；均匀场中“通量 = 场强 × 曲面在垂直场方向的投影面积”。',
+ tip:'半球曲面在垂直 E 方向的投影就是底圆，直接写 EπR²，不必积分。'},
+
+{id:"C2",ch:"静电场",src:"选择题 2",
+ q:'图示 E–r 曲线：r &lt; R 时 E 随 r <b>线性增大</b>，r = R 处最大，r &gt; R 时按 <b>1/r</b> 衰减。该静电场由哪种带电体产生？',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MlWAbYtYuoF77hxpu9ycYTxfnYb",
+ opts:["半径为 R 的均匀带电球面","半径为 R 的均匀带电球体","半径为 R 的无限长均匀带电圆柱面","半径为 R 的无限长均匀带电圆柱体"], ans:3,
+ ana:'柱体内部 E = ρr/(2ε₀) 线性上升，外部 E = ρR²/(2ε₀r) 按 1/r 衰减，与曲线完全吻合。球体内部也线性上升，但外部按 1/r²；球面、圆柱面内部 E ≡ 0。',
+ kp:'球对称外部 1/r²；柱对称外部 1/r；面对称 E 为常量。',
+ tip:'先看内部（是否为零、是否线性），再看外部幂次，两步锁定。'},
+
+{id:"C3",ch:"静电场",src:"选择题 3",
+ q:'电荷面密度均为 +σ 的两块“无限大”均匀带电平行平板，位于 x = −a 与 x = +a。取向右为场强正方向，各区域 E 随位置 x 的变化关系为：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T413bgF3ookR6cxJ8KKcdfYFn2c",
+ opts:["","","",""], ans:1,
+ optImgs:["https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B08WbnrvEo7NGExKR8zcFHaHnke",
+          "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vv5sbuNpDoqPb5xqxSPcJMbJnde",
+          "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RwZSbIdcxoiQQ4xhUPDcsHtcnzM",
+          "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mg69bPOiqoIQdZxJOcwcfpp9nZe"],
+ ana:'单块板在两侧各产生 σ/(2ε₀)，方向背离板面。板间两场等大反向抵消得 0；左侧（x < −a）两场都指向左、叠加为 −σ/ε₀；右侧都指向右、叠加为 +σ/ε₀。',
+ kp:'无限大带电平面 E = σ/(2ε₀)；场强叠加原理。',
+ tip:'口诀：两同号无限大板——板间为零，板外 σ/ε₀，方向由正电荷指向两侧。'},
+
+{id:"C4",ch:"静电场",src:"选择题 4",
+ q:'静电场中某点电势的数值等于：',
+ opts:["试验电荷 q₀ 在该点具有的电势能",
+       "单位试验电荷在该点具有的电势能",
+       "将试验电荷 q₀ 从该点移到零电势点时静电力所做的功",
+       "将单位<b>正</b>试验电荷从该点移到零电势点时静电力所做的功"], ans:3,
+ ana:'电势定义 V = W(该点→零势点)/q₀，必须除以 q₀（A、C 量纲是能量）；且要求正电荷（B 未限定正负，取 q₀ = −1 C 时电势能数值为 −V，不等于 V）。',
+ kp:'V_P = ∫(P→零势点) E·dl，电势是标量，数值依赖零势点的选取。',
+ tip:'记定义句：单位正电荷从该点搬到零势点，静电力做的功。'},
+
+{id:"C5",ch:"静电场",src:"选择题 5",
+ q:'孤立导体球壳内放一个点电荷，电荷<b>不在球心</b>。静电平衡时，球壳内表面与外表面上感应电荷的分布是：',
+ opts:["内表面均匀，外表面也均匀","内表面不均匀，外表面均匀","内表面均匀，外表面不均匀","内表面不均匀，外表面也不均匀"], ans:1,
+ ana:'内表面电荷必须“跟着”腔内点电荷分布，才能保证壳内场强处处为零，所以内表面不均匀（离电荷近处面密度大）；壳外无其他电荷，外表面等势且球面对称，只能均匀分布。',
+ kp:'静电平衡三条件：内部 E = 0、导体等势、表面 E 垂直表面；在导体内作高斯面可求内表面电荷。',
+ tip:'内表面“学腔内电荷”，外表面“学球壳自身”。'},
+
+{id:"C6",ch:"静电场",src:"选择题 6",
+ q:'带电量 +q 的导体球壳内，有带电量 +3q 的电荷。静电平衡时，球壳内表面与外表面的带电量分别为：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SD27bJ9E3omQIyxxL5AcStFDnAR",
+ opts:["−3q，+4q","−3q，−3q","+3q，+2q","+3q，+4q"], ans:0,
+ ana:'在壳体内作高斯面，内部 E = 0 故包围总电荷为零：q内 + 3q = 0，q内 = −3q；电荷守恒 q内 + q外 = +q，得 q外 = +4q。',
+ kp:'内表面 = −q(腔内)；外表面 = q(壳) + q(腔内)。',
+ tip:'一步写：内取反、外加壳。'},
+
+{id:"C7",ch:"静电场",src:"选择题 7",
+ q:'平行板电容器充电后<b>断开电源</b>，再把两极板间距拉大。两极板间电势差 ΔU 与场强 E 的变化是：',
+ opts:["ΔU 减小，E 减小","ΔU 增大，E 增大","ΔU 增大，E 不变","ΔU 减小，E 不变"], ans:2,
+ ana:'断电源后 Q 不变。C = ε₀S/d 减小，U = Q/C 增大；而 E = U/d = Q/(ε₀S) = σ/ε₀ 与 d 无关，保持不变。',
+ kp:'断电源：Q 恒定，E = σ/ε₀ 不变；接电源：U 恒定，E = U/d 随 d 增大而减小。',
+ tip:'看到“断开电源”，先写 Q 不变，再套 E = σ/ε₀。'},
+
+{id:"C8",ch:"静电场",src:"选择题 8",
+ q:'关于电介质极化，下列说法正确的是：',
+ opts:["极化会产生自由电荷","均匀电介质内部净极化电荷为零，极化电荷只分布在介质表面","电介质极化后可以显著提高导体的导电能力","电介质极化会改变分子本身所带电荷的总量"], ans:1,
+ ana:'极化产生的是束缚电荷（极化电荷），不是自由电荷；均匀介质内部净束缚电荷为零，只出现在表面或分界面；极化既不改变分子电荷总量，也不提高导电性。',
+ kp:'无极分子→位移极化；有极分子→取向极化；束缚面电荷密度 σ′ = P·n。'},
+
+{id:"C9",ch:"稳恒磁场",src:"选择题 9",
+ q:'两根长直载流导线相互平行、电流方向相同，它们之间的相互作用力为：',
+ opts:["引力","斥力","无作用力","无法确定"], ans:0,
+ ana:'一根导线在另一根处的磁场 B = μ₀I/(2πd)，再用 dF = I dl × B 判断，同向电流相互吸引。',
+ kp:'单位长度作用力 f = μ₀I₁I₂/(2πd)。',
+ tip:'口诀：同向相吸，反向相斥。'},
+
+{id:"C10",ch:"稳恒磁场",src:"选择题 10",
+ q:'以下哪些情况可以改变通电导线在磁场中所受安培力的大小？①改变电流大小 ②改变磁感应强度大小 ③改变导线与磁场方向的夹角 ④改变导线的长度',
+ opts:["①②","①②③","②③④","①②③④"], ans:3,
+ ana:'F = BIL sinθ，四个量中任一个改变都会改变安培力大小。',
+ kp:'θ = 0 或 π（导线与磁场平行）时 sinθ = 0，导线不受安培力。'},
+
+{id:"C11",ch:"稳恒磁场",src:"选择题 11",
+ q:'一矩形载流线圈放在匀强磁场中，当线圈<b>平面与磁场方向平行</b>时，线圈所受的磁力矩：',
+ opts:["最大","最小","为零","无法确定"], ans:0,
+ ana:'磁矩 m 垂直于线圈平面，此时 m 与 B 垂直，M = mB sin90° = mB 取最大值。',
+ kp:'M = |m × B| = NISB sinθ，θ 是<b>法线</b>与 B 的夹角。',
+ tip:'平面平行磁场 → 力矩最大；平面垂直磁场 → 力矩为零。'},
+
+{id:"C12",ch:"稳恒磁场",src:"选择题 12",
+ q:'下列说法正确的是：',
+ opts:["闭合回路上各点磁感应强度都为零时，回路内一定没有电流穿过",
+       "闭合回路上各点磁感应强度都为零时，回路内穿过电流的代数和必定为零",
+       "磁感应强度沿闭合回路的积分为零时，回路上各点的磁感应强度必定为零",
+       "磁感应强度沿闭合回路的积分不为零时，回路上任意一点的磁感应强度都不可能为零"], ans:1,
+ ana:'安培环路定理 ∮B·dl = μ₀ΣI内。环路上处处 B = 0，左端积分为零，故穿过回路的电流代数和为零；但回路内完全可以有等值反向的两股电流，A 错。C、D 把“环流”与“局部场强”混为一谈。',
+ kp:'安培环路定理只对闭合恒定电流成立，环流与回路外电流无关。'},
+
+{id:"C13",ch:"稳恒磁场",src:"选择题 13",
+ q:'在圆形电流 I 所在平面内，取一个与它同心的圆形闭合回路 L（L 在圆电流内部）。由安培环路定理可知：',
+ opts:["∮B·dl = 0，且环路上任意一点 B = 0",
+       "∮B·dl = 0，且环路上任意一点 B ≠ 0",
+       "∮B·dl ≠ 0，且环路上任意一点 B ≠ 0",
+       "∮B·dl ≠ 0，且环路上任意一点 B = 常量"], ans:1,
+ ana:'L 所围面积内没有电流穿过，故环流为零；但 L 位于圆电流产生的磁场中，环上各点 B ≠ 0（垂直纸面），只是沿 L 的环流相互抵消。',
+ kp:'区分“环流”与“场强”：环流是 B 沿回路的线积分，不是某点的 B。'},
+
+{id:"C14",ch:"电磁感应",src:"选择题 14",
+ q:'关于感生电动势和动生电动势，下列说法<b>错误</b>的是：',
+ opts:["感生电动势由磁场变化产生，其非静电力是感生电场力",
+       "动生电动势由导体在磁场中运动产生，其非静电力是洛伦兹力沿导线的分力",
+       "将一条形磁铁快速插入一个闭合线圈，线圈中产生的是动生电动势",
+       "无论感生还是动生电动势，都源于非静电性场强的线积分 ε = ∮E_k·dl"], ans:2,
+ ana:'磁铁插入时线圈不动、磁场随时间变化，产生的是<b>感生</b>电动势，非静电力来自涡旋电场，不是动生。其余三项均正确。',
+ kp:'动生：导体动、磁场静，E_k = v × B；感生：导体静、磁场变，E_k 来自涡旋电场。',
+ tip:'判据是“谁在动”，不是“有没有磁场”。'},
+
+{id:"C15",ch:"电磁感应",src:"选择题 15",
+ q:'关于自感现象，下列描述正确的是：',
+ opts:["线圈通恒定直流电流时，线圈一定产生自感电动势","自感电动势总是阻碍线圈中电流的变化","自感系数 L 与线圈中电流有关","空心线圈插入铁芯，自感系数 L 减小"], ans:1,
+ ana:'ε_L = −L dI/dt 总是阻碍电流变化（增反减同）。恒定直流 dI/dt = 0，无自感电动势；L 只由匝数、形状、尺寸和介质决定，与电流无关；插入铁芯 μ 增大，L 增大。',
+ kp:'L = Ψ/I；长直螺线管 L = μn²V。'},
+
+{id:"C16",ch:"电磁感应",src:"选择题 16",
+ q:'长为 l 的金属棒，在磁感应强度为 B 的匀强磁场中，绕其一端在垂直于磁场的平面内以角速度 ω 匀速转动。棒两端的动生电动势大小为：',
+ opts:["½Bωl²","Bωl²","Bωl","½Bωl"], ans:0,
+ ana:'距轴 x 处速度 v = ωx，ε = ∫₀ˡ Bωx dx = ½Bωl²。',
+ kp:'旋转棒速算：ε = B·dS/dt = B·½l²ω。',
+ tip:'绕<b>中点</b>转动时两半段等大反向，总电动势为零（对应填空题第 15 题）。'},
+
+{id:"C17",ch:"电磁感应",src:"选择题 17",
+ q:'一个闭合线圈放在匀强磁场中，下面哪种情况<b>一定</b>能产生感应电动势？',
+ opts:["线圈沿磁场方向平移","线圈垂直磁场方向平移","线圈以自身的直径为轴转动，转轴与磁场方向垂直","线圈保持静止不动"], ans:2,
+ ana:'感应电动势的充要条件是穿过线圈的磁通量变化。平动时面积与取向不变，Φ = BScosθ 不变；绕垂直 B 的直径转动使 θ 变化，Φ 周期变化，产生电动势。',
+ kp:'Φ = ∫B·dS，B 变、S 变、夹角变，任一变化都能引起电磁感应。'},
+
+{id:"C18",ch:"波动光学",src:"选择题 18",
+ q:'一束波长为 λ 的光投射到双缝上，屏上形成干涉条纹。紧邻中央明纹的第一条<b>暗</b>条纹对应的光程差为：',
+ opts:["2λ","λ/2","λ","λ/4"], ans:1,
+ ana:'暗纹条件 δ = (2k+1)λ/2。紧邻中央明纹（k = 0 的明纹）的第一条暗纹对应 k = 0，δ = λ/2。',
+ kp:'明纹 δ = kλ；条纹间距 Δx = Dλ/d。'},
+
+{id:"C19",ch:"波动光学",src:"选择题 19",
+ q:'频率为 ν 的单色光在介质中的波速为 u，光在此介质中传播距离 l 后，相位改变量为：',
+ opts:["2πνl/u","νl/u","2πl/(νu)","2πu/(νl)"], ans:0,
+ ana:'介质中波长 λ′ = u/ν，传播 l 的相位改变 Δφ = 2πl/λ′ = 2πlν/u。',
+ kp:'Δφ = (2π/λ)δ，δ = nl 为光程；也可写 Δφ = 2πnl/λ₀。'},
+
+{id:"C20",ch:"波动光学",src:"选择题 20",
+ q:'光从光疏介质垂直入射到光密介质，当它在界面<b>反射</b>时，其：',
+ opts:["相位不变","相位突变 π（半波损失）","频率增大","频率减小"], ans:1,
+ ana:'n₁ &lt; n₂ 时反射光有半波损失，相位突变 π；折射光无突变。频率由光源决定，反射折射都不改变频率。',
+ kp:'半波损失条件：光疏→光密 + 反射。薄膜干涉中要判断上下表面反射是否“一有一无”。'},
+
+{id:"C21",ch:"波动光学",src:"选择题 21",
+ q:'在单缝夫琅禾费衍射中，若屏上某点对应的衍射角满足 a sinθ = 5λ/2，则该点处为：',
+ opts:["第 2 级暗纹","第 5 级暗纹","第 2 级明纹","第 5 级明纹"], ans:2,
+ ana:'单缝明纹条件 a sinθ = (2k+1)λ/2，k = 0 为中央明纹，k = 1,2,… 为第 1、2 级明纹。5λ/2 = (2×2+1)λ/2，故为第 2 级明纹。',
+ kp:'暗纹 a sinθ = kλ（k = ±1,±2,…）；明纹 a sinθ = (2k+1)λ/2。',
+ tip:'5λ/2 不是 λ 的整数倍，所以不是暗纹——别顺手选“第 5 级暗纹”。'},
+
+{id:"C22",ch:"波动光学",src:"选择题 22",
+ q:'单色平行光垂直照射宽度 a = 1.0 mm 的单缝，缝后放焦距 f = 2.0 m 的会聚透镜，屏上中央明条纹宽度为 2.0 mm。入射光波长约为：',
+ opts:["100 nm","400 nm","500 nm","600 nm"], ans:2,
+ ana:'中央明纹宽度 Δx₀ = 2fλ/a，故 λ = aΔx₀/(2f) = (1.0×10⁻³ × 2.0×10⁻³)/(2×2.0) = 5.0×10⁻⁷ m = 500 nm。',
+ kp:'中央明纹宽度是其他明纹宽度的两倍；半角宽度 θ₁ ≈ λ/a。'},
+
+{id:"C23",ch:"波动光学",src:"选择题 23",
+ q:'一束白光垂直照射在透射光栅上，在形成的同一级光栅光谱中，偏离中央明纹最远的是：',
+ opts:["紫光","绿光","黄光","红光"], ans:3,
+ ana:'光栅方程 d sinθ = kλ，同级下 sinθ ∝ λ。红光波长最长，偏角最大，所以离中央明纹最远。',
+ kp:'光栅光谱“紫近红远”；棱镜色散相反（紫光偏折最大）。',
+ tip:'这两种色散方向常被拿来对比命题，别记反。'},
+
+/* ---------- 二、填空题改写 ---------- */
+{id:"F1a",ch:"静电场",src:"填空题 1（第 1 空）",
+ q:'真空中点电荷 q 位于边长 a 的立方体高斯面<b>中心</b>，通过此整个高斯面的电场强度通量为：',
+ opts:["q/ε₀","q/(6ε₀)","0","6q/ε₀"], ans:0,
+ ana:'高斯定理：闭合曲面总通量只由面内电荷决定，Φ = q/ε₀，与曲面形状、电荷位置无关。',
+ kp:'∮E·dS = Σq内/ε₀。'},
+
+{id:"F1b",ch:"静电场",src:"填空题 1（第 2 空）",
+ q:'真空中点电荷 q 位于边长 a 的立方体高斯面中心，通过立方体<b>某一个表面</b>的电场强度通量为：',
+ opts:["q/ε₀","q/(6ε₀)","q/(3ε₀)","0"], ans:1,
+ ana:'电荷在中心时六个面完全等价，每面分得总通量的 1/6，即 q/(6ε₀)。',
+ kp:'对称性可用于分配通量——前提是电荷位置具有相应对称性。'},
+
+{id:"F1c",ch:"静电场",src:"填空题 1（第 3 空）",
+ q:'把该点电荷移到立方体高斯面<b>外部</b>后，通过此高斯面的电场强度通量为：',
+ opts:["q/ε₀","q/(6ε₀)","0","−q/ε₀"], ans:2,
+ ana:'面内电荷为零，总通量为零。注意面上各点场强并不为零，只是“进多少出多少”。',
+ kp:'通量只看面内电荷；场强看全部电荷。'},
+
+{id:"F2",ch:"静电场",src:"填空题 2",
+ q:'三个点电荷位于边长 a 的等腰直角三角形顶点（上顶点 q、直角顶点 2q、右下顶点 q）。P 为直角顶点向斜边所作垂足。P 点的电场强度大小为：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jc7XbkA3Po7uxxx7A9ycLK5tnVd",
+ opts:["q/(πε₀a²)","2q/(πε₀a²)","q/(2πε₀a²)","0"], ans:0,
+ ana:'P 到三个电荷的距离都是 r = a/√2。两个 q 的场互相垂直且等大（2kq/a²），合成为零；只剩 2q 的贡献 E = k·2q/r² = 4kq/a² = q/(πε₀a²)，方向由 2q 指向 P。',
+ kp:'E = kq/r²，k = 1/(4πε₀)；矢量叠加先看能否两两抵消。',
+ tip:'对称位置放等量同号电荷，先找抵消对，常常只需算一个。'},
+
+{id:"F3",ch:"静电场",src:"填空题 3",
+ q:'半径 R 的均匀带电球面，电荷面密度 σ，取无穷远为零电势。球面上的电势 V = ',
+ opts:["σR/ε₀","σR/(2ε₀)","σ/(4πε₀R)","σR²/(2ε₀)"], ans:0,
+ ana:'总电荷 Q = 4πR²σ，球面上 V = Q/(4πε₀R) = 4πR²σ/(4πε₀R) = σR/ε₀。球面内部是等势区，处处等于该值。',
+ kp:'球面：V内 = V面 = Q/(4πε₀R)，V外 = Q/(4πε₀r)。'},
+
+{id:"F4",ch:"静电场",src:"填空题 4",
+ q:'静电场力对试探电荷做功，只取决于什么？与什么无关？',
+ opts:["只取决于始末位置，与移动路径无关","只取决于路径，与始末位置无关","取决于移动的快慢","取决于电荷的质量"], ans:0,
+ ana:'静电力是保守力，W_ab = q(V_a − V_b) = E_pa − E_pb，只由始末位置决定，与路径无关；电场力做正功等于电势能的减少量。',
+ kp:'环路定理 ∮E·dl = 0 正是“与路径无关”的数学表达。'},
+
+{id:"F5",ch:"静电场",src:"填空题 5",
+ q:'导体处于静电平衡时，其表面之外紧邻表面处的电场强度大小 E 与该处自由电荷面密度 σ 的关系为：',
+ opts:["E = σ/ε₀","E = σ/(2ε₀)","E = 2σ/ε₀","E = 0"], ans:0,
+ ana:'取扁柱形高斯面（一面在导体外、一面在导体内），导体内 E = 0、侧面无通量，得 EΔS = σΔS/ε₀，E = σ/ε₀。方向沿表面法线（σ &gt; 0 时指向外）。',
+ kp:'与无限大带电面 E = σ/(2ε₀) 的区别：导体只有外侧有场，故是带电面的两倍。',
+ tip:'这一组“σ/ε₀ 与 σ/2ε₀”几乎年年考，务必分清对象。'},
+
+{id:"F6",ch:"静电场",src:"填空题 6",
+ q:'电介质中，在没有外电场时分子正负电荷中心<b>重合</b>的分子称为：',
+ opts:["无极（非极性）分子","有极（极性）分子","自由电荷","束缚电荷"], ans:0,
+ ana:'正负电荷中心重合的是无极分子（如 CO₂、H₂），外场下发生位移极化；不重合的是有极分子（如 H₂O、NH₃），主要发生取向极化。',
+ kp:'位移极化 vs 取向极化；极化强度 P，束缚面电荷 σ′ = P·n。'},
+
+{id:"F7a",ch:"静电场",src:"填空题 7（串联）",
+ q:'两个电容器 C₁ = 2 μF、C₂ = 3 μF 串联，等效电容为：',
+ opts:["1.2 μF","2.5 μF","5 μF","6 μF"], ans:0,
+ ana:'串联 1/C = 1/C₁ + 1/C₂，C = C₁C₂/(C₁+C₂) = 6/5 = 1.2 μF。',
+ kp:'电容串并联规律与电阻相反：串联变小，并联变大。',
+ tip:'串联结果必然小于任一分电容，可用来自检（1.2 &lt; 2 ✓）。'},
+
+{id:"F7b",ch:"静电场",src:"填空题 7（并联）",
+ q:'两个电容器 C₁ = 2 μF、C₂ = 3 μF 并联，等效电容为：',
+ opts:["1.2 μF","5 μF","2.5 μF","6 μF"], ans:1,
+ ana:'并联 C = C₁ + C₂ = 5 μF。',
+ kp:'并联各电容电压相同、电荷相加；串联各电容电荷相同、电压相加。'},
+
+{id:"F8",ch:"静电场",src:"填空题 8",
+ q:'电场能量密度 w_e 的表达式为：',
+ opts:["w_e = ½ε₀E²","w_e = ε₀E²","w_e = ½ε₀E","w_e = ½E²/ε₀"], ans:0,
+ ana:'w_e = ½ε₀E²，总能量 W = ∫w_e dV；介质中 w_e = ½εE² = ½E·D。',
+ kp:'平行板电容器 W = Q²/(2C) = ½CU² 是它的特例。'},
+
+{id:"F9",ch:"稳恒磁场",src:"填空题 9",
+ q:'一根无限长载流导线（电流 I）弯成“两个半无限长直导线 + 半径 R 的 1/4 圆弧”，圆心 O 处的磁感应强度大小为：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RoAFbhe7XoXXtvxnaXccRwmZnGh",
+ opts:["μ₀I(2+π)/(8πR)","μ₀I(2+π)/(4πR)","μ₀I/(8R)","μ₀I(1+π)/(8πR)"], ans:2,
+ ana:'按你文档里的答案口径：磁场只由 1/4 圆弧贡献，B = (1/4)·μ₀I/(2R) = μ₀I/(8R)，方向垂直纸面向里（图上电流自左向右进入圆弧、再向右流出，绕行为顺时针）。下方的半无限长直导线沿 y = 0 延伸到无穷远，其延长线过 O，贡献为零。',
+ kp:'圆弧圆心 B = (θ/2π)·μ₀I/(2R)；半无限长直导线在端点垂足处 B = μ₀I/(4πr)。',
+ tip:'⚠ 本题按你文档改动后的答案（μ₀I/(8R)）为准。若把上方那条半无限长直导线也计入（O 在它的端点垂足处，贡献 μ₀I/(4πR)），总量为 μ₀I/(4πR) + μ₀I/(8R) = μ₀I(2+π)/(8πR)。两种口径我都列出来，考试以老师讲法为准。'},
+
+{id:"F10",ch:"稳恒磁场",src:"填空题 10",
+ q:'真空中半径 a 的 3/4 圆弧形导线通以稳恒电流 I，圆心 O 处磁感应强度大小为：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L7jpbCuGBoPGvtx0KRfc20NTnsh",
+ opts:["3μ₀I/(8a)","3μ₀I/(4a)","μ₀I/(2a)","3μ₀I/(2πa)"], ans:0,
+ ana:'完整圆环圆心 B = μ₀I/(2a)，3/4 圆弧按比例折算：(3/4)·μ₀I/(2a) = 3μ₀I/(8a)。',
+ kp:'圆弧圆心 B = (θ/2π)·μ₀I/(2R)，θ 为圆心角。'},
+
+{id:"F11a",ch:"稳恒磁场",src:"填空题 11（环路 b）",
+ q:'两根长直导线通有等大反向的电流 I。若一个闭合环路把<b>两根导线都套住</b>，则 ∮B·dl 等于：',
+ opts:["0","μ₀I","2μ₀I","μ₀I/2"], ans:0,
+ ana:'安培环路定理 ∮B·dl = μ₀ΣI内。两电流等大反向，代数和为零，环流为零。',
+ kp:'环流代数和要按右手螺旋定则带符号相加。'},
+
+{id:"F11b",ch:"稳恒磁场",src:"填空题 11（环路 c）",
+ q:'两根长直导线通有等大反向的电流 I。若环路呈“8”字形，两部分分别套住一根导线、绕行方向使两段环流同号相加，则 ∮B·dl 等于：',
+ opts:["0","μ₀I","2μ₀I","4μ₀I"], ans:2,
+ ana:'“8”字形环路两次分别套住一根导线，且绕行方向使两段环流同号，故 ΣI内 = I + I = 2I，∮B·dl = 2μ₀I。',
+ kp:'环流的符号由环路绕行方向与电流方向的右手螺旋关系决定。'},
+
+{id:"F12",ch:"稳恒磁场",src:"填空题 12",
+ q:'载流导线形状如图：一根直导线沿直径方向穿过半径 R 的圆环、通向无穷远，圆环中通电流 I。O（圆心，在直导线上）处磁感应强度大小为：',
+ img:"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FxZRbfnDqopd8yxZI3sc1QbYncf",
+ opts:["μ₀I/(2R)","μ₀I/(2πR)","μ₀I/R","0"], ans:0,
+ ana:'直导线在 O 处（电流元与位矢共线，dl × r = 0）贡献为零；磁场全部来自圆环，B = μ₀I/(2R)。',
+ kp:'直导线延长线上 B = 0；圆环圆心 B = μ₀I/(2R)。',
+ tip:'若直导线与圆心有偏心距 h，还要叠加 μ₀I/(2πh)，请以课堂模型为准。'},
+
+{id:"F13a",ch:"电磁感应",src:"填空题 13（第 1、2 空）",
+ q:'产生动生电动势的非静电力是什么？其对应的非静电场强 E_k = ',
+ opts:["洛伦兹力，E_k = v × B","静电力，E_k = E","感生电场力，E_k = −∂A/∂t","安培力，E_k = I l × B"], ans:0,
+ ana:'动生电动势的非静电力是洛伦兹力，单位电荷受力即非静电场强 E_k = F_L/q = v × B。',
+ kp:'ε = ∫(v × B)·dl。'},
+
+{id:"F13b",ch:"电磁感应",src:"填空题 13（第 3 空）",
+ q:'感生电动势中，非静电力来自：',
+ opts:["变化磁场激发的感生电场（涡旋电场）","静电荷产生的库仑场","导体内部的自感电流","洛伦兹力"], ans:0,
+ ana:'变化磁场激发涡旋电场，其电场线闭合，∮E_k·dl = −dΦ/dt，这就是感生电动势的来源。',
+ kp:'涡旋电场不是保守场，不能定义电势。'},
+
+{id:"F14",ch:"电磁感应",src:"填空题 14",
+ q:'一闭合回路的磁通量 Φ = 2t² + 3（SI 单位），则 t = 2 s 时刻回路感应电动势大小为：',
+ opts:["8 V","11 V","4 V","16 V"], ans:0,
+ ana:'ε = |dΦ/dt| = |4t|，t = 2 s 时为 8 V。常数项 3 求导后消失，对电动势没有贡献。',
+ kp:'法拉第定律 ε = −dΦ/dt（单匝）。'},
+
+{id:"F15",ch:"电磁感应",src:"填空题 15",
+ q:'金属棒长 l，绕<b>中点</b>在垂直磁场的平面内以角速度 ω 转动，磁感应强度 B，则棒<b>两端</b>的动生电动势大小为：',
+ opts:["0","½Bωl²","Bωl²","¼Bωl²"], ans:0,
+ ana:'两半段各自产生 ½Bω(l/2)²，大小相等但把电荷推向相反方向，沿整根棒串联时相互抵消，两端电势差为零（中点与两端之间仍有电势差）。',
+ kp:'旋转棒 ε = ½BωL²，L 是“有效切割长度”。',
+ tip:'绕端点 → ½Bωl²；绕中点 → 0。这是最容易被忽略的对比。'},
+
+{id:"F16",ch:"电磁感应",src:"填空题 16",
+ q:'闭合回路磁通量 Φ = 5sin10t（SI），回路匝数 N = 2，则感应电动势表达式为：',
+ opts:["−100cos10t（V）","−10cos10t（V）","100cos10t（V）","−50cos10t（V）"], ans:0,
+ ana:'ε = −N dΦ/dt = −2 × 5 × 10 cos10t = −100cos10t V。大小 100|cos10t|，最大值 100 V。',
+ kp:'多匝线圈 ε = −N dΦ/dt。',
+ tip:'求导别漏 N，也别把 10 漏掉（链式法则）。'},
+
+{id:"F17a",ch:"波动光学",src:"填空题 17（第 1 空）",
+ q:'获得相干光的两种途径中，杨氏双缝干涉用的是：',
+ opts:["分波前法","分振幅法","分偏振法","分频率法"], ans:0,
+ ana:'杨氏双缝把同一光源的波前分成两束，属分波前法。',
+ kp:'分波前：双缝、菲涅耳双镜；分振幅：薄膜、迈克尔孙干涉仪。'},
+
+{id:"F17b",ch:"波动光学",src:"填空题 17（第 2 空）",
+ q:'获得相干光的两种途径中，薄膜干涉用的是：',
+ opts:["分波前法","分振幅法","分偏振法","分频率法"], ans:1,
+ ana:'同一束光在薄膜上下表面分别反射，被分成两束，属分振幅法。',
+ kp:'薄膜干涉的光程差还要判断有无半波损失。'},
+
+{id:"F19",ch:"波动光学",src:"填空题 19",
+ q:'波长 λ 的单色光在折射率 n 的介质中，由 a 传到 b 相位改变了 π，则对应的<b>几何路程</b>为：',
+ opts:["λ/(2n)","λ/2","λ/(2n²)","2nλ"], ans:0,
+ ana:'相位改变 π 对应光程差 δ = λ/2（Δφ = 2πδ/λ）；而光程 δ = nl，故 l = δ/n = λ/(2n)。',
+ kp:'光程 = 折射率 × 几何路程；Δφ = 2πδ/λ，λ 取真空中波长。'},
+
+{id:"F20",ch:"波动光学",src:"填空题 20",
+ q:'单色平行光垂直入射到光栅常数 d = 9×10⁻⁶ m 的光栅上，第三级明纹出现在 sinθ = 0.2 处，则波长 λ = ',
+ opts:["600 nm","300 nm","540 nm","450 nm"], ans:0,
+ ana:'光栅方程 d sinθ = kλ，k = 3：λ = d sinθ/3 = 9×10⁻⁶ × 0.2/3 = 6.0×10⁻⁷ m = 600 nm。',
+ kp:'d sinθ = kλ；缺级条件 d/a = k/k′。'},
+
+{id:"F21",ch:"波动光学",src:"填空题 21",
+ q:'三个偏振片 P₁、P₂、P₃ 堆叠，P₁ 与 P₃ 偏振化方向垂直，P₂ 与 P₁ 成 30°。强度 I₀ 的自然光入射 P₁，依次透过三片后光强为：',
+ opts:["3I₀/32","I₀/8","3I₀/16","I₀/4"], ans:0,
+ ana:'自然光过 P₁ 减半：I₁ = I₀/2；过 P₂（夹角 30°）：I₂ = (I₀/2)cos²30° = 3I₀/8；P₂ 与 P₃ 夹角 60°，I₃ = (3I₀/8)cos²60° = 3I₀/32。',
+ kp:'马吕斯定律 I = I₀cos²α，α 是“入射光偏振方向与该片透振方向”的夹角。',
+ tip:'不能直接拿 P₁、P₃ 的 90° 算，必须逐片递推。'}
+];
+
+/* =========================================================
+   本地存储：错题本 / 收藏
+   ========================================================= */
+const LS_WRONG = "phy_mc_wrong_v1";
+const LS_FAV   = "phy_mc_fav_v1";
+const load = (k) => { try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); } catch (e) { return new Set(); } };
+const save = (k, s) => { try { localStorage.setItem(k, JSON.stringify([...s])); } catch (e) {} };
+
+let wrongSet = load(LS_WRONG);
+let favSet   = load(LS_FAV);
+
+/* =========================================================
+   状态与工具
+   ========================================================= */
+const CHAPTERS = ["静电场","稳恒磁场","电磁感应","波动光学"];
+const state = {
+  activeChapters: new Set(CHAPTERS),
+  activeKind: "all",   // all | choice | fill
+  queue: [],        // [{q, optOrder:[...]}]
+  idx: 0,
+  answered: [],     // 每题 {picked, correct}
+  mode: "random",
+  shuffleOpts: true,
+  startAt: 0,
+  locked: false,    // 当前题是否已作答
+  sel: null         // 当前题已选但未确认的选项
+};
+
+const $ = (s) => document.querySelector(s);
+const shuffle = (arr) => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+// 把公式里的上下标包一层，让 μ₀、R² 这类字符显示更统一
+const fmt = (s) => s;
+
+// 题型：原卷选择题 / 由填空题改写
+QUESTIONS.forEach(q => { q.kind = q.src.indexOf("填空题") === 0 ? "fill" : "choice"; });
+const KIND_LABEL = { choice: "选择题", fill: "填空题" };
+
+const pool = () => QUESTIONS.filter(q =>
+  state.activeChapters.has(q.ch) && (state.activeKind === "all" || q.kind === state.activeKind)
+);
+const countOf = (kind) => QUESTIONS.filter(q => q.kind === kind).length;
+
+/* =========================================================
+   设置页
+   ========================================================= */
+function renderSetup() {
+  $("#totalCount").textContent = QUESTIONS.length;
+
+  // ---- 题型（单选）----
+  const tbox = $("#typeChips");
+  tbox.innerHTML = "";
+  const tmk = (label, key) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.activeKind === key ? " on" : "");
+    b.textContent = label;
+    b.onclick = () => { state.activeKind = key; renderSetup(); };
+    tbox.appendChild(b);
+  };
+  tmk("全部 " + QUESTIONS.length, "all");
+  tmk("选择题 " + countOf("choice"), "choice");
+  tmk("填空题 " + countOf("fill"), "fill");
+
+  const box = $("#chapterChips");
+  box.innerHTML = "";
+  const allOn = state.activeChapters.size === CHAPTERS.length;
+  const mk = (label, key, isAll) => {
+    const b = document.createElement("button");
+    b.className = "chip" + ((isAll ? allOn : state.activeChapters.has(key)) ? " on" : "");
+    b.textContent = label;
+    b.onclick = () => {
+      if (isAll) {
+        state.activeChapters = new Set(CHAPTERS);
+      } else {
+        if (state.activeChapters.has(key) && state.activeChapters.size === 1) return;
+        state.activeChapters.has(key) ? state.activeChapters.delete(key) : state.activeChapters.add(key);
+      }
+      renderSetup();
+    };
+    box.appendChild(b);
+  };
+  mk("全部", null, true);
+  CHAPTERS.forEach(c => mk(c, c, false));
+
+  const n = pool().length;
+  $("#num-all").textContent   = n + " 题";
+  $("#num-order").textContent = n + " 题";
+
+  const wrongIn = pool().filter(q => wrongSet.has(q.id)).length;
+  const favIn   = pool().filter(q => favSet.has(q.id)).length;
+  $("#num-wrong").textContent = wrongIn + " 题";
+  $("#num-fav").textContent   = favIn + " 题";
+  $("#modeWrong").disabled = wrongIn === 0;
+  $("#modeFav").disabled   = favIn === 0;
+}
+
+/* =========================================================
+   开始一轮
+   ========================================================= */
+function buildQueue(mode) {
+  let list;
+  if (mode === "wrong") list = pool().filter(q => wrongSet.has(q.id));
+  else if (mode === "fav") list = pool().filter(q => favSet.has(q.id));
+  else list = pool();
+
+  if (mode === "random") list = shuffle(list);
+  if (mode === "wrong" || mode === "fav") list = shuffle(list);
+
+  return list.map(q => ({
+    q,
+    optOrder: state.shuffleOpts ? shuffle(q.opts.map((_, i) => i)) : q.opts.map((_, i) => i)
+  }));
+}
+
+function startRound(mode) {
+  state.mode = mode;
+  state.shuffleOpts = $("#shuffleOpts").checked;
+  state.queue = buildQueue(mode);
+  if (state.queue.length === 0) { alert("这个范围里还没有题目。"); return; }
+  state.idx = 0;
+  state.answered = new Array(state.queue.length).fill(null);
+  state.startAt = Date.now();
+  state.locked = false;
+  $("#setup").classList.add("hidden");
+  $("#result").classList.add("hidden");
+  $("#quiz").classList.remove("hidden");
+  renderQuestion();
+}
+
+/* =========================================================
+   答题页
+   ========================================================= */
+function renderQuestion() {
+  const item = state.queue[state.idx];
+  const q = item.q;
+
+  $("#qPos").textContent = (state.idx + 1) + " / " + state.queue.length;
+  $("#qChapter").textContent = KIND_LABEL[q.kind] + " · " + q.ch;
+  $("#barFill").style.width = ((state.idx) / state.queue.length * 100) + "%";
+
+  const rightCount = state.answered.filter(a => a && a.correct).length;
+  $("#accText").textContent = "正确 " + rightCount;
+
+  $("#favBtn").classList.toggle("on", favSet.has(q.id));
+
+  $("#qText").innerHTML = '<span class="idx">' + (state.idx + 1) + '.</span>' + q.q;
+
+  const fig = $("#qFig");
+  if (q.img) {
+    fig.classList.remove("hidden");
+    fig.innerHTML = '<img src="' + q.img + '" alt="题图">';
+  } else {
+    fig.classList.add("hidden");
+    fig.innerHTML = "";
+  }
+
+  const optsBox = $("#opts");
+  optsBox.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  item.optOrder.forEach((origIdx, pos) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.dataset.pos = pos;
+    let inner = "";
+    if (q.opts[origIdx]) inner += '<span class="vt">' + q.opts[origIdx] + '</span>';
+    if (q.optImgs && q.optImgs[origIdx]) inner += '<img src="' + q.optImgs[origIdx] + '" alt="选项图">';
+    b.innerHTML = '<span class="k">' + letters[pos] + '</span><span class="v">' + inner + '</span>';
+    b.onclick = () => select(pos);
+    optsBox.appendChild(b);
+  });
+
+  const fb = $("#fb");
+  fb.className = "fb";
+  fb.innerHTML = "";
+  state.sel = null;
+  state.locked = false;
+  $("#selHint").classList.remove("hidden");
+  $("#nextBtn").disabled = true;
+  $("#nextBtn").textContent = "确认作答";
+}
+
+function select(pos) {
+  if (state.locked) return;
+  state.sel = pos;
+  document.querySelectorAll(".opt").forEach(b => {
+    b.classList.toggle("sel", Number(b.dataset.pos) === pos);
+  });
+  $("#nextBtn").disabled = false;
+}
+
+function judge() {
+  if (state.locked || state.sel === null) return;
+  const item = state.queue[state.idx];
+  const q = item.q;
+  const pos = state.sel;
+  const origIdx = item.optOrder[pos];
+  const isRight = (origIdx === q.ans);
+  state.locked = true;
+
+  // 标记选项
+  const btns = [...document.querySelectorAll(".opt")];
+  btns.forEach(b => {
+    const p = Number(b.dataset.pos);
+    const oi = item.optOrder[p];
+    b.disabled = true;
+    b.classList.remove("sel");
+    if (oi === q.ans) b.classList.add("right");
+    else if (p === pos) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  // 记录
+  state.answered[state.idx] = { picked: pos, correct: isRight, id: q.id };
+  if (isRight) {
+    if (state.mode === "wrong") { wrongSet.delete(q.id); save(LS_WRONG, wrongSet); }
+  } else {
+    wrongSet.add(q.id); save(LS_WRONG, wrongSet);
+  }
+
+  const letters = ["A", "B", "C", "D"];
+  const rightLetter = letters[item.optOrder.indexOf(q.ans)];
+  const rightText = q.opts[q.ans] || "（见选项图）";
+
+  const fb = $("#fb");
+  fb.className = "fb show " + (isRight ? "good" : "bad");
+  fb.innerHTML =
+    '<div class="res">' + (isRight ? "✓ 正确" : "✗ 错了，正确答案是 " + rightLetter + "．" + rightText) + '</div>' +
+    '<p><b>解析：</b>' + q.ana + '</p>' +
+    '<p class="kp"><b>知识点：</b>' + q.kp + '</p>' +
+    (q.tip ? '<p class="kp"><b>速解／易错：</b>' + q.tip + '</p>' : '');
+
+  $("#selHint").classList.add("hidden");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").textContent = (state.idx === state.queue.length - 1) ? "查看结果" : "下一题";
+  const rightCount = state.answered.filter(a => a && a.correct).length;
+  $("#accText").textContent = "正确 " + rightCount;
+  $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+
+  // 手机上把解析带到眼前，省得来回滑
+  if (window.innerWidth <= 600) {
+    setTimeout(() => { fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
+  }
+}
+
+function next() {
+  if (!state.locked) return;
+  if (state.idx === state.queue.length - 1) { finish(); return; }
+  state.idx++;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   结果页
+   ========================================================= */
+function finish() {
+  const total = state.answered.filter(Boolean).length;
+  const right = state.answered.filter(a => a && a.correct).length;
+  const score = total ? Math.round(right / total * 100) : 0;
+  const secs = Math.round((Date.now() - state.startAt) / 1000);
+  const mm = Math.floor(secs / 60), ss = secs % 60;
+
+  $("#rScore").textContent = score;
+  $("#rRight").textContent = right;
+  $("#rWrong").textContent = total - right;
+  $("#rTime").textContent = mm + "′" + String(ss).padStart(2, "0") + "″";
+
+  const wrongs = state.answered.map((a, i) => ({ a, i })).filter(x => x.a && !x.a.correct);
+  const box = $("#wrongBox");
+  if (wrongs.length === 0) {
+    box.innerHTML = '<div class="wl-title">这一轮全对，继续保持。</div>';
+  } else {
+    box.innerHTML = '<div class="wl-title">本轮错题（' + wrongs.length + ' 题，已收进错题本）</div>' +
+      wrongs.map(x => {
+        const q = state.queue[x.i].q;
+        const short = q.q.replace(/<[^>]+>/g, "").slice(0, 34);
+        return '<div class="wl-item"><span class="n">' + (x.i + 1) + '.</span><span>' + short + '…（' + q.src + '）</span></div>';
+      }).join("");
+  }
+
+  $("#quiz").classList.add("hidden");
+  $("#result").classList.remove("hidden");
+  renderSetup();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   事件绑定
+   ========================================================= */
+document.querySelectorAll(".mode").forEach(b => {
+  b.onclick = () => startRound(b.dataset.mode);
+});
+
+$("#nextBtn").onclick = () => {
+  if (state.locked) next();
+  else judge();
+};
+$("#quitBtn").onclick = () => {
+  if (state.answered.filter(Boolean).length === 0) { backHome(); return; }
+  if (confirm("结束本轮并查看成绩？")) finish();
+};
+
+$("#againBtn").onclick = () => {
+  startRound(state.mode);
+};
+$("#backBtn").onclick = backHome;
+
+function backHome() {
+  $("#quiz").classList.add("hidden");
+  $("#result").classList.add("hidden");
+  $("#setup").classList.remove("hidden");
+  renderSetup();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("#favBtn").onclick = () => {
+  const q = state.queue[state.idx].q;
+  favSet.has(q.id) ? favSet.delete(q.id) : favSet.add(q.id);
+  save(LS_FAV, favSet);
+  $("#favBtn").classList.toggle("on", favSet.has(q.id));
+  renderSetup();
+};
+
+$("#resetData").onclick = () => {
+  if (!confirm("清空所有错题记录和收藏？")) return;
+  wrongSet = new Set(); favSet = new Set();
+  save(LS_WRONG, wrongSet); save(LS_FAV, favSet);
+  renderSetup();
+};
+
+$("#shuffleOpts").onchange = (e) => { state.shuffleOpts = e.target.checked; };
+
+document.addEventListener("keydown", (e) => {
+  if ($("#quiz").classList.contains("hidden")) return;
+  const k = e.key.toLowerCase();
+  if (["1", "2", "3", "4"].includes(k) && !state.locked) {
+    const btn = document.querySelector('.opt[data-pos="' + (Number(k) - 1) + '"]');
+    if (btn) { e.preventDefault(); select(Number(k) - 1); }
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    if (state.locked) next();
+    else if (state.sel !== null) judge();
+  } else if (k === "f") {
+    $("#favBtn").click();
+  }
+});
+
+/* 初始化 */
+state.shuffleOpts = $("#shuffleOpts").checked;
+renderSetup();
+</script>
+</body>
+</html>
