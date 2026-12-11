@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>大学物理（下）· 选择题强化练习</title>
+<title>期末刷题 · 大学物理 / 概率论</title>
 <style>
   :root{
     --bg:#f4f6fa; --card:#ffffff; --ink:#1b2430; --sub:#67748c;
@@ -244,8 +244,8 @@
   <div class="hd">
     <div class="logo">Φ</div>
     <div>
-      <h1>大学物理（下）· 选择题强化练习</h1>
-      <div class="sub">静电场 · 稳恒磁场 · 电磁感应 · 波动光学</div>
+      <h1>期末刷题 · 大学物理 / 概率论</h1>
+      <div class="sub">静电场 · 稳恒磁场 · 电磁感应 · 波动光学 ｜ 概率论 选择 6 + 填空 8</div>
     </div>
   </div>
 </header>
@@ -255,7 +255,7 @@
   <section id="setup">
     <div class="card hero">
       <h2 class="t">开始练习</h2>
-      <p class="d">题库共 <b id="totalCount">49</b> 题：原卷 <b>23 道选择题</b> + <b>26 道填空题改写</b>（同一个空拆成一小题）。两者可以分开练，也能混着练；计算题不在其中。</p>
+      <p class="d">题库共 <b>63</b> 题：<b>大学物理 49 题</b>（选择 23 + 填空 26）、<b>概率论 14 题</b>（选择 6 + 填空 8）。先选科目，再选题型，两科各自单独成轮；选择题与填空题也各自分开练。计算题、解答题不在其中。</p>
       <div class="badges">
         <span class="badge">即时判分</span>
         <span class="badge">确认后再判</span>
@@ -266,7 +266,10 @@
         <span class="badge">可反复练</span>
       </div>
 
-      <h2 class="sec">题型</h2>
+      <h2 class="sec">科目</h2>
+      <div class="chips" id="subChips"></div>
+
+      <h2 class="sec" style="margin-top:20px">题型</h2>
       <div class="chips" id="typeChips"></div>
 
       <h2 class="sec" style="margin-top:20px">章节范围</h2>
@@ -692,7 +695,107 @@ const QUESTIONS = [
  opts:["3I₀/32","I₀/8","3I₀/16","I₀/4"], ans:0,
  ana:'自然光过 P₁ 减半：I₁ = I₀/2；过 P₂（夹角 30°）：I₂ = (I₀/2)cos²30° = 3I₀/8；P₂ 与 P₃ 夹角 60°，I₃ = (3I₀/8)cos²60° = 3I₀/32。',
  kp:'马吕斯定律 I = I₀cos²α，α 是“入射光偏振方向与该片透振方向”的夹角。',
- tip:'不能直接拿 P₁、P₃ 的 90° 算，必须逐片递推。'}
+ tip:'不能直接拿 P₁、P₃ 的 90° 算，必须逐片递推。'},
+/* ---------- 概率论：选择题（原卷 6 题）---------- */
+{id:"P1",sub:"概率",ch:"事件与概率",src:"选择题 1",
+ q:'设 A、B 为相互独立的随机事件，且 P(B)=1/3，P(A∪B̄)=3/4，则 P(ĀB∪AB̄)=',
+ opts:["1/3","5/12","1/4","2/3"], ans:1,
+ ana:'由独立性 P(AB̄)=P(A)P(B̄)=(2/3)P(A)。代入加法公式 P(A∪B̄)=P(A)+P(B̄)−P(AB̄)，得 3/4=P(A)+2/3−(2/3)P(A)，即 (1/3)P(A)=1/12，解得 P(A)=1/4。所求是 A、B 的对称差：P(ĀB∪AB̄)=P(A)+P(B)−2P(AB)=1/4+1/3−2×(1/4)×(1/3)=7/12−1/6=5/12。',
+ kp:'加法公式 P(A∪B)=P(A)+P(B)−P(AB)；独立则 P(AB)=P(A)P(B)；对称差 P(A△B)=P(A)+P(B)−2P(AB)。',
+ tip:'套路固定：先用独立 + 加法公式解出一元一次方程求 P(A)，再套对称差公式。'},
+
+{id:"P2",sub:"概率",ch:"事件与概率",src:"选择题 2",
+ q:'设 A、B、C 为两两独立的随机事件，且 P(ABC)=0，P(A∪B∪C)=9/16，P(A)=P(B)=P(C)&lt;1/2，则 P(A)=',
+ opts:["1/4","2/3","1/3","5/12"], ans:0,
+ ana:'记 p=P(A)。两两独立给出 P(AB)=P(BC)=P(CA)=p²，又 P(ABC)=0，由三事件容斥 9/16=3p−3p²，即 p²−p+3/16=0，解得 p=(1±1/2)/2，即 3/4 或 1/4；由 p&lt;1/2 取 1/4。',
+ kp:'三事件容斥：P(A∪B∪C)=ΣP−ΣP(两两交)+P(ABC)。',
+ tip:'两两独立只能推出两两之交等于概率相乘，推不出三事件独立；P(ABC)=0 必须单独代入。'},
+
+{id:"P3",sub:"概率",ch:"一维随机变量",src:"选择题 3",
+ q:'设随机变量 X 服从参数为 λ 的泊松分布，且 P(X=1)=P(X=2)，则 D(X)=',
+ opts:["1","2","3","4"], ans:1,
+ ana:'P(X=k)=λ<sup>k</sup>e<sup>−λ</sup>/k!。由 P(X=1)=P(X=2) 得 λe<sup>−λ</sup>=(λ²/2)e<sup>−λ</sup>，λ&gt;0 时约去得 λ=2。泊松分布 E(X)=D(X)=λ，故 D(X)=2。',
+ kp:'X~P(λ)：P(X=k)=λ^k·e^(−λ)/k!，E(X)=D(X)=λ。',
+ tip:'泊松的期望与方差都等于 λ，求出 λ 就一次拿到两个量。'},
+
+{id:"P4",sub:"概率",ch:"一维随机变量",src:"选择题 4",
+ q:'设随机变量 X 服从指数分布，期望为 1/λ，分布函数记为 F(x)。若 P(0&lt;X&lt;1)=1/2，则 F(2)=',
+ opts:["1","3/4","2/3","0"], ans:1,
+ ana:'指数分布 F(x)=1−e<sup>−λx</sup>（x&gt;0）。P(0&lt;X&lt;1)=F(1)=1−e<sup>−λ</sup>=1/2，故 e<sup>−λ</sup>=1/2。于是 F(2)=1−e<sup>−2λ</sup>=1−(1/2)²=3/4。',
+ kp:'指数分布：f(x)=λe^(−λx)，E=1/λ，D=1/λ²，F(x)=1−e^(−λx)；有记忆性（无记忆性）。',
+ tip:'不必真的求 λ=ln2：先解出 e^(−λ)，再平方即可；从 F(1) 到 F(2) 正好是"再乘一次"。'},
+
+{id:"P5",sub:"概率",ch:"抽样与统计量",src:"选择题 5",
+ q:'设总体 X~N(2,4)，(X₁,X₂,…,X₉) 为其样本，X̄ 为样本均值，则下列统计量中服从标准正态分布的是',
+ opts:["X̄","(3/2)(X̄−2)","(3/4)(X̄−2)","(9/2)(X̄−2)"], ans:1,
+ ana:'X̄~N(μ,σ²/n)=N(2,4/9)，标准差为 2/3。标准化得 (X̄−2)/(2/3)=(3/2)(X̄−2)~N(0,1)。',
+ kp:'样本均值 X̄~N(μ,σ²/n)；标准化的分母是 σ/√n。',
+ tip:'N(2,4) 里的 4 是方差：σ=2、σ/√n=2/3。把 4 直接当标准差是最常见的错法。'},
+
+{id:"P6",sub:"概率",ch:"抽样与统计量",src:"选择题 6",
+ q:'设总体 X~N(0,1)，(X₁,…,X₅) 为其样本，令 T=3(X₁+X₂)²/[2(X₃+X₄+X₅)²]，则 T 服从',
+ opts:["t(5)","F(1,1)","F(2,3)","F(3,2)"], ans:1,
+ ana:'X₁+X₂~N(0,2)，故 (X₁+X₂)²/2~χ²(1)；X₃+X₄+X₅~N(0,3)，故 (X₃+X₄+X₅)²/3~χ²(1)。两式各自除自由度后相比：[(X₁+X₂)²/2]/[(X₃+X₄+X₅)²/3]=3(X₁+X₂)²/[2(X₃+X₄+X₅)²]=T，所以 T~F(1,1)。',
+ kp:'F 分布：F=(χ²(n₁)/n₁)/(χ²(n₂)/n₂)；标准正态的平方就是 χ²(1)。',
+ tip:'分子分母各是一块"标准正态的平方"，自由度都是 1，所以是 F(1,1)。原卷 C、D 两项都印作 F(2,3)，此处把 D 写作 F(3,2) 以凑成四个不同选项。'},
+
+/* ---------- 概率论：填空题改写（原卷 8 题）---------- */
+{id:"PF1",sub:"概率",ch:"事件与概率",src:"填空题 1",
+ q:'设 A、B、C 为三个事件，且 P(Ā∪B̄)=0.9，P(Ā∪B̄∪C̄)=0.97，则 P(AB−C)=',
+ opts:["0.03","0.10","0.07","0.13"], ans:2,
+ ana:'由德摩根律，Ā∪B̄ 是 AB 的对立事件，故 P(AB)=1−0.9=0.10；Ā∪B̄∪C̄ 是 ABC 的对立事件，故 P(ABC)=1−0.97=0.03。于是 P(AB−C)=P(AB)−P(ABC)=0.10−0.03=0.07。',
+ kp:'德摩根律：A∪B 的对立是 ĀB̄，AB 的对立是 Ā∪B̄；P(A−B)=P(A)−P(AB)。',
+ tip:'看到"并集再取非"，立刻翻成"交事件的对立"，条件就能一步变成具体概率。'},
+
+{id:"PF2",sub:"概率",ch:"事件与概率",src:"填空题 2",
+ q:'三人独立破译一密码，他们能单独译出的概率分别为 1/5、1/3、1/4，则此密码被译出的概率为',
+ opts:["2/5","3/4","11/20","3/5"], ans:3,
+ ana:'独立事件同时不发生：P(三人都没译出)=(1−1/5)(1−1/3)(1−1/4)=(4/5)(2/3)(3/4)=2/5，故密码被译出的概率为 1−2/5=3/5。',
+ kp:'"至少一个发生"用对立事件：P=1−Π(1−pᵢ)。',
+ tip:'先约分再乘：(4/5)(2/3)(3/4)=2/5，口算就能出结果。'},
+
+{id:"PF3",sub:"概率",ch:"一维随机变量",src:"填空题 3",
+ q:'设随机变量 k 在 (0,5) 上服从均匀分布，则关于 x 的方程 4x²+4kx+k+2=0 有实根的概率为',
+ opts:["2/5","3/5","1/5","4/5"], ans:1,
+ ana:'有实根 ⇔ Δ=(4k)²−4·4·(k+2)≥0 ⇔ 16k²−16k−32≥0 ⇔ k²−k−2≥0 ⇔ (k−2)(k+1)≥0 ⇔ k≥2 或 k≤−1。在 (0,5) 内只有 k∈[2,5)，区间长 3，故概率 3/5。',
+ kp:'均匀分布用区间长度比求概率；一元二次方程有实根 ⇔ 判别式 Δ≥0。',
+ tip:'解完不等式一定回到取值区间截取，别把 k≤−1 那段也算进去。'},
+
+{id:"PF4",sub:"概率",ch:"一维随机变量",src:"填空题 4",
+ q:'设随机变量 X 表示两次独立试验中事件 A 发生的次数，若每次试验中 A 发生的概率相同，且 E(X)=0.8，则 D(X)=',
+ opts:["0.32","0.48","0.8","0.16"], ans:1,
+ ana:'X~B(2,p)。由 E(X)=2p=0.8 得 p=0.4，故 D(X)=2p(1−p)=2×0.4×0.6=0.48。',
+ kp:'二项分布 E(X)=np，D(X)=np(1−p)。',
+ tip:'"两次独立试验"即 n=2，先用期望反解 p，再算方差。'},
+
+{id:"PF5",sub:"概率",ch:"数字特征",src:"填空题 5",
+ q:'设 X 和 Y 是两个相互独立的随机变量，X 服从标准正态分布，Y 服从参数为 2 的泊松分布，则 Cov(X,Y)=',
+ opts:["1","0","2","−1"], ans:1,
+ ana:'独立 ⇒ Cov(X,Y)=0。也可直接算：Cov(X,Y)=E(XY)−E(X)E(Y)=E(X)E(Y)−E(X)E(Y)=0。',
+ kp:'独立必不相关，即 Cov=0；反之不成立。Cov(X,Y)=E(XY)−E(X)E(Y)。',
+ tip:'题干出现"相互独立"，协方差直接写 0，后面的分布类型全是干扰信息。'},
+
+{id:"PF6",sub:"概率",ch:"数字特征",src:"填空题 6",
+ q:'设随机变量 X 和 Y 方差相等，随机变量 ξ=X+Y 与 η=X−Y 的相关系数为',
+ opts:["1","−1","0","0.5"], ans:2,
+ ana:'Cov(ξ,η)=Cov(X+Y,X−Y)=D(X)−Cov(X,Y)+Cov(Y,X)−D(Y)=D(X)−D(Y)=0（方差相等）。相关系数 ρ=Cov(ξ,η)/(σξ·ση)=0。',
+ kp:'协方差的双线性：Cov(X+Y,X−Y)=D(X)−D(Y)；ρ=Cov(X,Y)/(σ₁σ₂)。',
+ tip:'把协方差按双线性展开成四项，中间两项抵消，是这类题唯一要动的手。'},
+
+{id:"PF7",sub:"概率",ch:"二维随机变量",src:"填空题 7",
+ q:'设二维随机变量 (X,Y) 服从正态分布 N(1,1;1,1;0)，则 E(XY²)=',
+ opts:["1","2","0","3"], ans:1,
+ ana:'N(μ₁,μ₂;σ₁²,σ₂²;ρ) 中 ρ=0，二维正态下 ρ=0 与独立等价，故 E(XY²)=E(X)E(Y²)=1×[D(Y)+E(Y)²]=1×(1+1)=2。',
+ kp:'二维正态中 ρ=0 ⇔ X、Y 独立；E(Y²)=D(Y)+[E(Y)]²。',
+ tip:'记号 N(1,1;1,1;0) 前两个是均值、后两个是方差、最后是 ρ；别把方差当标准差。'},
+
+{id:"PF8",sub:"概率",ch:"二维随机变量",src:"填空题 8",
+ q:'设二维随机变量 (X,Y) 服从正态分布 N(1,1;1,1;0)，则 P(X+Y≤2)=',
+ opts:["3/4","1/2","0.8413","1/4"], ans:1,
+ ana:'ρ=0 的二维正态说明 X、Y 独立，故 X+Y~N(1+1, 1+1)=N(2,2)。正态分布关于均值对称，P(X+Y≤2)=1/2。',
+ kp:'独立正态可加：μ=μ₁+μ₂，σ²=σ₁²+σ₂²；正态分布的中位数等于均值。',
+ tip:'取到均值以下的概率恒为 1/2，连 σ 都不用算。'}
+
 ];
 
 /* =========================================================
@@ -709,9 +812,14 @@ let favSet   = load(LS_FAV);
 /* =========================================================
    状态与工具
    ========================================================= */
-const CHAPTERS = ["静电场","稳恒磁场","电磁感应","波动光学"];
+const SUBJECTS = {
+  "物理": { name: "大学物理", chapters: ["静电场","稳恒磁场","电磁感应","波动光学"] },
+  "概率": { name: "概率论", chapters: ["事件与概率","一维随机变量","二维随机变量","数字特征","抽样与统计量"] }
+};
+let CHAPTERS = SUBJECTS["物理"].chapters;
 const state = {
-  activeChapters: new Set(CHAPTERS),
+  activeSub: "物理",
+  activeChapters: new Set(SUBJECTS["物理"].chapters),
   activeKind: "all",   // all | choice | fill
   queue: [],        // [{q, optOrder:[...]}]
   idx: 0,
@@ -737,19 +845,46 @@ const shuffle = (arr) => {
 const fmt = (s) => s;
 
 // 题型：原卷选择题 / 由填空题改写
-QUESTIONS.forEach(q => { q.kind = q.src.indexOf("填空题") === 0 ? "fill" : "choice"; });
+QUESTIONS.forEach(q => {
+  q.kind = q.src.indexOf("填空题") === 0 ? "fill" : "choice";
+  if (!q.sub) q.sub = "物理";
+});
 const KIND_LABEL = { choice: "选择题", fill: "填空题" };
 
+const inSub = (q, sub) => q.sub === sub;
+const subCount = (sub) => QUESTIONS.filter(q => inSub(q, sub)).length;
 const pool = () => QUESTIONS.filter(q =>
-  state.activeChapters.has(q.ch) && (state.activeKind === "all" || q.kind === state.activeKind)
+  q.sub === state.activeSub &&
+  state.activeChapters.has(q.ch) &&
+  (state.activeKind === "all" || q.kind === state.activeKind)
 );
-const countOf = (kind) => QUESTIONS.filter(q => q.kind === kind).length;
+const countOf = (kind) => QUESTIONS.filter(q => q.kind === kind && q.sub === state.activeSub).length;
 
 /* =========================================================
    设置页
    ========================================================= */
 function renderSetup() {
-  $("#totalCount").textContent = QUESTIONS.length;
+  CHAPTERS = SUBJECTS[state.activeSub].chapters;
+  const tcEl = $("#totalCount"); if (tcEl) tcEl.textContent = subCount(state.activeSub);
+
+  // ---- 科目（单选）----
+  const sbox = $("#subChips");
+  sbox.innerHTML = "";
+  const smk = (label, key) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.activeSub === key ? " on" : "");
+    b.textContent = label;
+    b.onclick = () => {
+      if (state.activeSub === key) return;
+      state.activeSub = key;
+      CHAPTERS = SUBJECTS[key].chapters;
+      state.activeChapters = new Set(CHAPTERS);
+      state.activeKind = "all";
+      renderSetup();
+    };
+    sbox.appendChild(b);
+  };
+  Object.keys(SUBJECTS).forEach(k => smk(SUBJECTS[k].name + " " + subCount(k), k));
 
   // ---- 题型（单选）----
   const tbox = $("#typeChips");
@@ -761,7 +896,7 @@ function renderSetup() {
     b.onclick = () => { state.activeKind = key; renderSetup(); };
     tbox.appendChild(b);
   };
-  tmk("全部 " + QUESTIONS.length, "all");
+  tmk("全部 " + subCount(state.activeSub), "all");
   tmk("选择题 " + countOf("choice"), "choice");
   tmk("填空题 " + countOf("fill"), "fill");
 
@@ -839,7 +974,7 @@ function renderQuestion() {
   const q = item.q;
 
   $("#qPos").textContent = (state.idx + 1) + " / " + state.queue.length;
-  $("#qChapter").textContent = KIND_LABEL[q.kind] + " · " + q.ch;
+  $("#qChapter").textContent = SUBJECTS[q.sub].name + " · " + KIND_LABEL[q.kind] + " · " + q.ch;
   $("#barFill").style.width = ((state.idx) / state.queue.length * 100) + "%";
 
   const rightCount = state.answered.filter(a => a && a.correct).length;
