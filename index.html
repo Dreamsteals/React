@@ -1139,7 +1139,7 @@ function examInfo(sub) {
   else remain = "剩" + days + "天";
   return {
     open: true,
-    label: md + " 23:59 截止 · " + remain,
+    label: md + " 23:59前可练 · " + remain,
     short: shortMd + " · " + remain,
     urgent: diff < 86400000
   };
