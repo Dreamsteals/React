@@ -88,6 +88,19 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--sub)}
   .topbar .left{display:flex;align-items:center;gap:10px}
   .pill{background:#eef3fb;color:#3f5c88;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600}
+  .topbar{flex-wrap:wrap;row-gap:6px}
+  .topbar .left{flex-wrap:wrap;row-gap:6px}
+  .exam-pill{background:#eef3fb;color:#3f5c88;white-space:nowrap}
+  .exam-pill.urgent{background:#fff0f0;color:#b42318}
+  .exam-pill.done{background:#f1f3f7;color:#7a8494}
+  .exam-schedule{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:#5d6b82}
+  .exam-item{display:inline-block;margin-right:14px;white-space:nowrap}
+  .exam-item.done{color:#98a2b3;text-decoration:line-through}
+  .chip{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+  .chip .exam-date{font-size:10.5px;font-weight:600;opacity:.72}
+  .chip.expired{opacity:.58;cursor:not-allowed}
+  .chip.expired .exam-date{color:#b42318;opacity:.9}
+  .chip:disabled{cursor:not-allowed}
   .bar{height:6px;background:#e6ebf4;border-radius:999px;overflow:hidden;margin-bottom:16px}
   .bar > i{display:block;height:100%;background:linear-gradient(90deg,#2a5db0,#5b9bec);border-radius:999px;transition:width .25s}
 
@@ -282,6 +295,7 @@
     <div class="card hero">
       <h2 class="t">开始练习</h2>
       <p class="d" id="heroDesc">题库加载中…</p>
+  <p class="exam-schedule" id="examSchedule"></p>
       <div class="badges">
         <span class="badge">即时判分</span>
         <span class="badge">确认后再判</span>
@@ -336,6 +350,7 @@
       <div class="left">
         <span id="qPos">1 / 1</span>
         <span class="pill" id="qChapter">静电场</span>
+        <span class="pill exam-pill" id="examPill"></span>
       </div>
       <div>
         <button class="fav" id="favBtn" title="收藏本题">★</button>
@@ -355,7 +370,8 @@
       <p class="selhint" id="selHint">选好后点「确认作答」才会判对错，确认前可随时改选。</p>
       <div class="fb" id="fb"></div>
       <div class="actions">
-        <button class="btn primary" id="nextBtn" disabled>下一题</button>
+        <button class="btn ghost" id="prevBtn" disabled>上一题</button>
+        <button class="btn primary" id="nextBtn" disabled>确认作答</button>
         <button class="btn ghost" id="quitBtn">结束</button>
       </div>
     </div>
@@ -967,7 +983,8 @@ const state = {
   shuffleOpts: true,
   startAt: 0,
   locked: false,    // 当前题是否已作答
-  sel: null         // 当前题已选但未确认的选项
+  sel: null,        // 当前题已选但未确认的选项
+  drafts: {}        // 未确认的选择/填空草稿
 };
 
 const $ = (s) => document.querySelector(s);
@@ -1099,36 +1116,89 @@ function updateFillBtn() {
 }
 const KIND_LABEL = { choice: "选择题", fill: "填空题" };
 
+const EXAM_DATES = {
+  "电工": new Date(2026, 11, 15, 23, 59, 59),
+  "概率": new Date(2026, 11, 23, 23, 59, 59),
+  "物理": new Date(2026, 11, 30, 23, 59, 59)
+};
+
+function examInfo(sub) {
+  const d = EXAM_DATES[sub];
+  if (!d) return { open: true, label: "考试时间未安排", short: "未安排", urgent: false };
+  const md = (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  const shortMd = (d.getMonth() + 1) + "." + d.getDate();
+  const diff = d.getTime() - Date.now();
+  if (diff <= 0) {
+    return { open: false, label: md + " 23:59 已截止", short: shortMd + " 已结束", urgent: false };
+  }
+  const days = Math.floor(diff / 86400000);
+  let remain;
+  if (diff < 3600000) remain = "剩" + Math.max(1, Math.ceil(diff / 60000)) + "分钟";
+  else if (diff < 86400000) remain = "剩" + Math.floor(diff / 3600000) + "小时";
+  else if (days === 1) remain = "明天截止";
+  else remain = "剩" + days + "天";
+  return {
+    open: true,
+    label: md + " 23:59 截止 · " + remain,
+    short: shortMd + " · " + remain,
+    urgent: diff < 86400000
+  };
+}
+const isExamOpen = (sub) => {
+  const d = EXAM_DATES[sub];
+  return !d || Date.now() < d.getTime();
+};
+const activeQuestions = () => QUESTIONS.filter(q => isExamOpen(q.sub));
 const inSub = (q, sub) => q.sub === sub;
-const subCount = (sub) => QUESTIONS.filter(q => inSub(q, sub)).length;
-const pool = () => QUESTIONS.filter(q =>
+const subCount = (sub) => activeQuestions().filter(q => inSub(q, sub)).length;
+const pool = () => activeQuestions().filter(q =>
   q.sub === state.activeSub &&
   state.activeChapters.has(q.ch) &&
   (state.activeKind === "all" || q.kind === state.activeKind)
 );
-const countOf = (kind) => QUESTIONS.filter(q => q.kind === kind && q.sub === state.activeSub).length;
+const countOf = (kind) => activeQuestions().filter(q => q.kind === kind && q.sub === state.activeSub).length;
 
 /* =========================================================
    设置页
    ========================================================= */
 function renderSetup() {
+  if (!isExamOpen(state.activeSub)) {
+    const firstOpen = Object.keys(SUBJECTS).find(isExamOpen);
+    if (firstOpen) {
+      state.activeSub = firstOpen;
+      CHAPTERS = SUBJECTS[firstOpen].chapters;
+      state.activeChapters = new Set(CHAPTERS);
+      state.activeKind = "all";
+    }
+  }
   CHAPTERS = SUBJECTS[state.activeSub].chapters;
   const tcEl = $("#totalCount"); if (tcEl) tcEl.textContent = subCount(state.activeSub);
   const hero = $("#heroDesc");
   if (hero) {
     const parts = Object.keys(SUBJECTS).map(k => SUBJECTS[k].name + " " + subCount(k) + " 题");
-    hero.innerHTML = "题库共 <b>" + QUESTIONS.length + "</b> 题：" + parts.join("、") + "。先选科目，再选题型；选择题与填空题分开练。电工电子为基础模拟题，大学物理、概率论为原卷题；计算题、解答题不在其中。";
+    hero.innerHTML = "当前可练 <b>" + activeQuestions().length + "</b> 题：" + parts.join("、") + "。先选科目，再选题型；选择题与填空题分开练。电工电子为基础模拟题，大学物理、概率论为原卷题；计算题、解答题不在其中。";
+  }
+  const schedule = $("#examSchedule");
+  if (schedule) {
+    schedule.innerHTML = Object.keys(SUBJECTS).map(k => {
+      const info = examInfo(k);
+      return '<span class="exam-item' + (info.open ? "" : " done") + '">' +
+        SUBJECTS[k].name + "：" + info.label + "</span>";
+    }).join("");
   }
 
   // ---- 科目（单选）----
   const sbox = $("#subChips");
   sbox.innerHTML = "";
-  const smk = (label, key) => {
+  const smk = (key) => {
+    const info = examInfo(key);
     const b = document.createElement("button");
-    b.className = "chip" + (state.activeSub === key ? " on" : "");
-    b.textContent = label;
+    b.className = "chip" + (state.activeSub === key ? " on" : "") + (info.open ? "" : " expired");
+    b.disabled = !info.open;
+    b.innerHTML = "<span>" + SUBJECTS[key].name + " " + subCount(key) + "</span>" +
+      '<span class="exam-date">' + info.short + "</span>";
     b.onclick = () => {
-      if (state.activeSub === key) return;
+      if (!isExamOpen(key) || state.activeSub === key) return;
       state.activeSub = key;
       CHAPTERS = SUBJECTS[key].chapters;
       state.activeChapters = new Set(CHAPTERS);
@@ -1137,7 +1207,7 @@ function renderSetup() {
     };
     sbox.appendChild(b);
   };
-  Object.keys(SUBJECTS).forEach(k => smk(SUBJECTS[k].name + " " + subCount(k), k));
+  Object.keys(SUBJECTS).forEach(k => smk(k));
 
   // ---- 题型（单选）----
   const tbox = $("#typeChips");
@@ -1205,12 +1275,18 @@ function buildQueue(mode) {
 }
 
 function startRound(mode) {
+  if (!isExamOpen(state.activeSub)) {
+    alert(SUBJECTS[state.activeSub].name + "已到考试截止时间，题目已自动下线。");
+    backHome();
+    return;
+  }
   state.mode = mode;
   state.shuffleOpts = $("#shuffleOpts").checked;
   state.queue = buildQueue(mode);
   if (state.queue.length === 0) { alert("这个范围里还没有题目。"); return; }
   state.idx = 0;
   state.answered = new Array(state.queue.length).fill(null);
+  state.drafts = {};
   state.startAt = Date.now();
   state.locked = false;
   $("#setup").classList.add("hidden");
@@ -1228,6 +1304,10 @@ function renderQuestion() {
 
   $("#qPos").textContent = (state.idx + 1) + " / " + state.queue.length;
   $("#qChapter").textContent = (q.mock ? "模拟 · " : "") + SUBJECTS[q.sub].name + " · " + KIND_LABEL[q.kind] + " · " + q.ch;
+  const examPill = $("#examPill");
+  const info = examInfo(q.sub);
+  examPill.textContent = info.label;
+  examPill.className = "pill exam-pill" + (info.open ? (info.urgent ? " urgent" : "") : " done");
   $("#barFill").style.width = ((state.idx) / state.queue.length * 100) + "%";
 
   const rightCount = state.answered.filter(a => a && a.correct).length;
@@ -1288,6 +1368,56 @@ function renderQuestion() {
   $("#selHint").classList.remove("hidden");
   $("#nextBtn").disabled = true;
   $("#nextBtn").textContent = "确认作答";
+
+  const answered = state.answered[state.idx];
+  if (answered) restoreAnswered(answered);
+  else restoreDraft(state.drafts[state.idx]);
+  updatePrevButton();
+}
+
+function updatePrevButton() {
+  const b = $("#prevBtn");
+  if (b) b.disabled = state.idx === 0;
+}
+
+function saveDraft(i) {
+  const item = state.queue[i];
+  if (!item) return;
+  if (item.q.kind === "fill") {
+    const el = $("#fillInput");
+    if (el) state.drafts[i] = { kind: "fill", text: el.value };
+  } else if (state.sel !== null) {
+    state.drafts[i] = { kind: "choice", sel: state.sel };
+  }
+}
+
+function restoreDraft(d) {
+  if (!d) return;
+  if (d.kind === "fill") {
+    const el = $("#fillInput");
+    if (el) { el.value = d.text || ""; updateFillBtn(); }
+  } else if (d.kind === "choice") {
+    select(d.sel);
+  }
+}
+
+function restoreAnswered(a) {
+  const item = state.queue[state.idx];
+  const q = item.q;
+  state.locked = true;
+  if (q.kind === "fill") {
+    const inp = $("#fillInput");
+    inp.value = a.picked;
+    inp.disabled = true;
+    $("#fillBox").classList.add(a.correct ? "right" : "wrong");
+  } else {
+    paintChoiceResult(a.picked, a.correct);
+  }
+  showFeedback(a.correct, a.picked);
+  $("#selHint").classList.add("hidden");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "查看结果" : "下一题";
+  $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
 }
 
 function select(pos) {
@@ -1297,6 +1427,44 @@ function select(pos) {
     b.classList.toggle("sel", Number(b.dataset.pos) === pos);
   });
   $("#nextBtn").disabled = false;
+}
+
+function paintChoiceResult(pos, isRight) {
+  const item = state.queue[state.idx];
+  const q = item.q;
+  const btns = [...document.querySelectorAll(".opt")];
+  btns.forEach(b => {
+    const p = Number(b.dataset.pos);
+    const oi = item.optOrder[p];
+    b.disabled = true;
+    b.classList.remove("sel");
+    if (oi === q.ans) b.classList.add("right");
+    else if (p === pos) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+
+function showFeedback(isRight, userText) {
+  const item = state.queue[state.idx];
+  const q = item.q;
+  const letters = ["A", "B", "C", "D"];
+  const rightText = q.opts[q.ans] || "（见选项图）";
+  let head;
+  if (isRight) {
+    head = "✓ 正确";
+  } else if (q.kind === "fill") {
+    head = "✗ 正确答案：<b>" + rightText + "</b>（你写的是 " + escapeHtml(userText) + "）";
+  } else {
+    head = "✗ 错了，正确答案是 " + letters[item.optOrder.indexOf(q.ans)] + "．" + rightText;
+  }
+
+  const fb = $("#fb");
+  fb.className = "fb show " + (isRight ? "good" : "bad");
+  fb.innerHTML =
+    '<div class="res">' + head + '</div>' +
+    '<p><b>解析：</b>' + q.ana + '</p>' +
+    '<p class="kp"><b>知识点：</b>' + q.kp + '</p>' +
+    (q.tip ? '<p class="kp"><b>速解／易错：</b>' + q.tip + '</p>' : '');
 }
 
 function judge() {
@@ -1318,16 +1486,7 @@ function judge() {
     const pos = state.sel;
     const origIdx = item.optOrder[pos];
     isRight = (origIdx === q.ans);
-    const btns = [...document.querySelectorAll(".opt")];
-    btns.forEach(b => {
-      const p = Number(b.dataset.pos);
-      const oi = item.optOrder[p];
-      b.disabled = true;
-      b.classList.remove("sel");
-      if (oi === q.ans) b.classList.add("right");
-      else if (p === pos) b.classList.add("wrong");
-      else b.classList.add("dim");
-    });
+    paintChoiceResult(pos, isRight);
   }
 
   state.locked = true;
@@ -1340,24 +1499,7 @@ function judge() {
     wrongSet.add(q.id); save(LS_WRONG, wrongSet);
   }
 
-  const letters = ["A", "B", "C", "D"];
-  const rightText = q.opts[q.ans] || "（见选项图）";
-  let head;
-  if (isRight) {
-    head = "✓ 正确";
-  } else if (isFill) {
-    head = "✗ 正确答案：<b>" + rightText + "</b>（你写的是 " + escapeHtml(userText) + "）";
-  } else {
-    head = "✗ 错了，正确答案是 " + letters[item.optOrder.indexOf(q.ans)] + "．" + rightText;
-  }
-
-  const fb = $("#fb");
-  fb.className = "fb show " + (isRight ? "good" : "bad");
-  fb.innerHTML =
-    '<div class="res">' + head + '</div>' +
-    '<p><b>解析：</b>' + q.ana + '</p>' +
-    '<p class="kp"><b>知识点：</b>' + q.kp + '</p>' +
-    (q.tip ? '<p class="kp"><b>速解／易错：</b>' + q.tip + '</p>' : '');
+  showFeedback(isRight, userText);
 
   $("#selHint").classList.add("hidden");
   $("#nextBtn").disabled = false;
@@ -1368,7 +1510,7 @@ function judge() {
 
   // 手机上把解析带到眼前，省得来回滑
   if (window.innerWidth <= 600) {
-    setTimeout(() => { fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
+    setTimeout(() => { $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
   }
 }
 
@@ -1376,6 +1518,14 @@ function next() {
   if (!state.locked) return;
   if (state.idx === state.queue.length - 1) { finish(); return; }
   state.idx++;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function prev() {
+  if (state.idx === 0) return;
+  if (!state.locked) saveDraft(state.idx);
+  state.idx--;
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1425,6 +1575,7 @@ $("#nextBtn").onclick = () => {
   if (state.locked) next();
   else judge();
 };
+$("#prevBtn").onclick = prev;
 $("#quitBtn").onclick = () => {
   if (state.answered.filter(Boolean).length === 0) { backHome(); return; }
   if (confirm("结束本轮并查看成绩？")) finish();
@@ -1476,6 +1627,11 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
+  if (e.key === "ArrowLeft" && !typing) {
+    e.preventDefault();
+    prev();
+    return;
+  }
   if (typing) return;
   if (["1", "2", "3", "4"].includes(k) && !state.locked) {
     const btn = document.querySelector('.opt[data-pos="' + (Number(k) - 1) + '"]');
@@ -1490,6 +1646,16 @@ $("#fillInput").addEventListener("input", updateFillBtn);
 /* 初始化 */
 state.shuffleOpts = $("#shuffleOpts").checked;
 renderSetup();
+
+// 页面一直开着时，到考试截止时间也自动下线当前科目
+setInterval(() => {
+  if ($("#quiz").classList.contains("hidden")) return;
+  const cur = state.queue[state.idx];
+  if (cur && !isExamOpen(cur.q.sub)) {
+    alert(SUBJECTS[cur.q.sub].name + "已到考试截止时间，题目已自动下线。");
+    backHome();
+  }
+}, 30000);
 </script>
 </body>
 </html>
