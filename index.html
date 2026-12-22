@@ -290,6 +290,19 @@
   .fillbox input:disabled{background:#f7f9fc;color:var(--sub)}
   .fillbox.right input{border-color:#8bd3b3;background:var(--ok-soft);color:#1d6b4e}
   .fillbox.wrong input{border-color:#f0b3b0;background:#fdf1f0;color:#a13b36}
+  .essaybox{margin:2px 0 4px}
+  .essaybox textarea{
+    width:100%;min-height:130px;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:11px;font-family:inherit;background:#fff;color:var(--ink);line-height:1.7;
+    -webkit-appearance:none;appearance:none;resize:vertical;
+  }
+  .essaybox textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(42,93,176,.10)}
+  .essaybox textarea:disabled{background:#f7f9fc;color:var(--sub)}
+  .essay-ans{background:var(--brand-soft);border:1px solid #c9dcf5;border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.85}
+  .essay-ans .ea-title{font-weight:700;color:var(--brand);margin-bottom:8px;font-size:14px}
+  .essay-ans p{margin:0 0 8px}
+  .essay-ans p:last-child{margin-bottom:0}
+  .essay-ans .ea-part{margin:0 0 6px}
   .palette{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
   .palette .psep{width:1px;height:22px;background:var(--line);margin:0 3px;flex:none}
   .palette button{
@@ -397,6 +410,9 @@
           <div id="fillBox" class="fillbox hidden">
             <input id="fillInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在此作答，可直接打字，也可点下面的符号">
             <div class="palette" id="palette"></div>
+          </div>
+          <div id="essayBox" class="essaybox hidden">
+            <textarea id="essayInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="可先在这里写下你的作答思路（选填），再点「提交答案」查看参考答案。本题不判对错。"></textarea>
           </div>
           <p class="selhint" id="selHint">选好后点「确认作答」才会判对错，确认前可随时改选。</p>
           <div class="fb" id="fb"></div>
@@ -1673,6 +1689,15 @@ const QUESTIONS = [
 {id:"PH238",sub:"生理",ch:"模拟卷一",src:"生理学·模拟卷一·多选题",kind:"multi",q:"机体进行功能活动所消耗的能量，最终转化为体热的是",opts:["血液流动", "胃液分泌", "神经传导", "激素分泌", "肌肉做功"],ans:[0, 1, 2, 3],ana:"",kp:""},
 {id:"PH239",sub:"生理",ch:"模拟卷一",src:"生理学·模拟卷一·多选题",kind:"multi",q:"气体交换功能障碍可导致机体发生缺氧和二氧化碳潴留，但缺氧更明显，这是因为",opts:["动静脉血液之间氧分压差较二氧化碳分压差大", "受氧与二氧化碳解离曲线特性的影响", "二氧化碳的扩散系数较氧气的大", "肺通气增加时，二氧化碳排出较多，而摄氧较少", "血液运输O₂的能力小于运输CO₂的能力"],ans:[0, 1, 2, 3],ana:"",kp:""},
 {id:"PH240",sub:"生理",ch:"模拟卷一",src:"生理学·模拟卷一·多选题",kind:"multi",q:"在消化道内，与蛋白质消化有关的酶是",opts:["胰蛋白酶", "糜蛋白酶", "胰淀粉酶", "羧基肽酶", "核糖核酸酶"],ans:[0, 1, 3],ana:"",kp:""},
+{id:"PH241",sub:"生理",ch:"模拟卷一",src:"生理学·模拟卷一·问答",kind:"essay",q:"简述下丘脑-腺垂体-肾上腺皮质轴的正常激素调节及负反馈调节过程，可用简图表示。并简述糖皮质激素对糖、蛋白质、脂肪的生理作用。",ans:"1. 下丘脑-腺垂体-肾上腺皮质轴调节及负反馈\n正向调节： ① 下丘脑室旁核分泌促肾上腺皮质激素释放激素（CRH），经垂体门脉系统作用于腺垂体，促进促肾上腺皮质激素（ACTH）的合成与释放； ② ACTH经血液循环作用于肾上腺皮质束状带，促进糖皮质激素（皮质醇）的合成与分泌。\n负反馈调节： 血液中糖皮质激素浓度升高时，可负反馈抑制腺垂体ACTH的分泌，同时抑制下丘脑CRH的分泌（长反馈）；ACTH也可负反馈抑制下丘脑CRH分泌（短反馈），从而维持血中糖皮质激素水平的相对稳定。\n简图示意：\n下丘脑 → CRH → 腺垂体 → ACTH → 肾上腺皮质 → 糖皮质激素\n↖——————短负反馈—————↙\n↖———————————长负反馈———————————↙\n2. 糖皮质激素对三大物质代谢的生理作用\n糖代谢：促进肝糖异生，增加肝糖原储存；同时抑制外周组织对葡萄糖的摄取和利用，升高血糖。\n蛋白质代谢：促进肝外组织（尤其是肌肉组织）蛋白质分解，抑制蛋白质合成，长期过量可导致肌肉消瘦、皮肤变薄、骨质疏松。\n脂肪代谢：促进脂肪分解，增强脂肪酸氧化；同时使脂肪重新分布（四肢脂肪减少，躯干、面部脂肪增多），形成向心性肥胖。",ana:"",kp:""},
+{id:"PH242",sub:"生理",ch:"模拟卷一",src:"生理学·模拟卷一·问答",kind:"essay",q:"内脏痛有何特点？",ans:"内脏痛是临床常见症状，具有以下特点：\n定位不准确：最主要的特点。内脏感觉纤维分布稀疏，感受器数量少，传入通路分散，因此疼痛定位模糊，难以明确指出具体部位。\n发生缓慢，持续时间长：常呈渐进性增强，多为慢痛，持续时间较久。\n对刺激的敏感性具有特殊性：对切割、烧灼等皮肤痛敏感的刺激不敏感；但对机械性牵拉、痉挛、缺血、炎症等刺激十分敏感。\n常伴有不愉快的情绪反应：可伴随恶心、呕吐、出汗、血压及呼吸改变等自主神经反应。\n可伴有牵涉痛：某些内脏疾病可引起远隔的体表部位发生疼痛或痛觉过敏，例如心肌缺血时出现心前区、左肩疼痛。",ana:"",kp:""},
+{id:"PH243",sub:"生理",ch:"模拟卷一",src:"生理学·模拟卷一·论述",kind:"essay",q:"某40岁男性患者进行心导管检查以评估左心室功能。其左心室压力-容积曲线如图，计算他的射血分数。",ans:"1. 左心室压力-容积环的基本构成\n一个完整的心动周期对应一个压力-容积环，包含4个时期：\n等容舒张期：容积不变，压力快速下降（房室瓣开放前）\n心室充盈期：压力基本不变，容积逐渐增大（房室瓣开放→房室瓣关闭）\n等容收缩期：容积不变，压力快速升高（房室瓣关闭→动脉瓣开放）\n射血期：容积减小，压力先升后降（动脉瓣开放→动脉瓣关闭）\n2. 核心指标与射血分数公式\n心室舒张末期容积（EDV）：房室瓣关闭、射血开始前的最大容积，本题为130ml\n心室收缩末期容积（ESV）：射血结束、动脉瓣关闭时的最小容积，本题为60ml\n每搏输出量（SV） = 舒张末期容积 - 收缩末期容积 = 130 - 60 = 70 ml\n射血分数（EF） = 每搏输出量 / 心室舒张末期容积 × 100%\n3. 计算过程\n射血分数 = 70 ml / 130 ml × 100% ≈ 54%\n正常成年人射血分数参考范围为55%~65%，该患者射血分数略低于正常下限，提示左心室收缩功能轻度减低。",ana:"",kp:""},
+{id:"PH244",sub:"生理",ch:"模拟卷二",src:"生理学·模拟卷二·问答",kind:"essay",q:"比较排尿反射与排便反射的异同。",ans:"相同点\n均为脊髓低位中枢控制的内脏反射，同时受大脑皮层高级中枢调控，可受意识控制；\n感受器均为管壁的牵张感受器，由内容物扩张刺激触发；\n均以盆神经为重要的传入和传出神经；\n反射效应均包括管壁平滑肌收缩、相应内括约肌舒张，配合外括约肌的意识性控制，完成排泄过程。\n不同点",ana:"",kp:""},
+{id:"PH245",sub:"生理",ch:"模拟卷二",src:"生理学·模拟卷二·问答",kind:"essay",q:"写出窦弓反射的反射弧组成。",ans:"窦弓反射即颈动脉窦-主动脉弓压力感受性反射，是维持动脉血压稳定的重要负反馈反射，反射弧组成如下：\n感受器：颈动脉窦、主动脉弓血管外膜下的压力感受器，感受血管壁的机械牵张程度。\n传入神经：颈动脉窦的窦神经加入舌咽神经；主动脉弓的主动脉神经加入迷走神经，将信号传入延髓。\n反射中枢：延髓心血管中枢，包括孤束核、迷走背核、疑核、交感缩血管区等，对传入信号进行整合。\n传出神经：心迷走神经、心交感神经、交感缩血管神经纤维。\n效应器：心脏（窦房结、心肌、房室交界）和全身血管平滑肌。\n生理意义：缓冲血压的短期波动，维持动脉血压相对稳定。",ana:"",kp:""},
+{id:"PH246",sub:"生理",ch:"模拟卷二",src:"生理学·模拟卷二·论述",kind:"essay",q:"结合Rh血型相关知识，分析案例中的三个问题。",ans:"问题一：为什么第一次复查时谢晓荣的血型被误判为Rh阳性？\n谢晓荣本身为Rh阴性血型，首次输入Rh阳性血液后，机体受到RhD抗原的免疫刺激，逐渐产生抗Rh抗体（IgG型）。 第二次检测时，患者体内已存在的抗Rh抗体可与输入后残留的红细胞结合，或在血型检测体系中发生抗原抗体凝集反应，导致出现假阳性结果，误判为Rh阳性。这是免疫致敏后的干扰现象，并非自身血型发生了改变。\n问题二：错误输入Rh阳性血后将导致什么后果？\n输血安全风险 Rh阴性个体首次输入Rh阳性血，通常不会发生急性溶血，但会被Rh抗原致敏，产生抗Rh抗体。当再次输入Rh阳性血液时，体内抗体会与供者红细胞结合，引发严重的溶血性输血反应，出现寒战、高热、腰痛、血红蛋白尿、急性肾损伤，甚至休克死亡。该患者未来只能接受Rh阴性血液。\n生育相关风险 对于育龄期女性，若后续妊娠且胎儿为Rh阳性，母体内的IgG型抗Rh抗体可通过胎盘进入胎儿循环，破坏胎儿红细胞，导致新生儿溶血病，严重时可致胎儿贫血、水肿、核黄疸，甚至胎死宫内。\n长期免疫记忆 Rh抗体可长期存在于体内，免疫记忆可持续终身，患者对Rh抗原持续敏感。\n问题三：你从中得到什么结论？\n临床输血必须严格规范：Rh血型系统是临床第二重要的血型系统，输血前应常规检测Rh(D)血型，严格执行同型输血，避免医源性免疫致敏。该案例直接推动了我国输血管理制度的完善。\n医务工作者需强化输血安全意识，严格掌握输血指征，完善术前、输血前的全套血型检测，尤其关注稀有血型患者的用血安全。\n医学规范在实践中迭代进步：临床案例是修订医疗规范的重要依据，2000年卫生部《临床输血技术规范》明确要求常规检测Rh(D)，正是对这类教训的制度回应，体现了医疗行业持续改进、保障患者权益的原则。",ana:"",kp:""},
+{id:"PH247",sub:"生理",ch:"模拟卷三",src:"生理学·模拟卷三·问答",kind:"essay",q:"简述肺通气的动力和阻力。",ans:"一、肺通气的动力\n气体进出肺依赖压力差推动。\n直接动力：肺内压与大气压之间的压力差。吸气时肺扩张，肺内压低于大气压，气体入肺；呼气时肺缩小，肺内压高于大气压，气体出肺。\n原动力：呼吸肌的节律性舒缩活动（呼吸运动）。吸气肌（膈肌、肋间外肌）收缩使胸廓扩大，肺被动扩张；呼气时吸气肌舒张，胸廓和肺弹性回缩。\n二、肺通气的阻力\n1. 弹性阻力（约占总阻力的70%）\n肺的弹性阻力：包括肺泡表面张力（约占2/3）和肺组织本身的弹性回缩力（约占1/3）；\n胸廓的弹性阻力：胸廓偏离自然位置时产生的弹性回位力。 弹性阻力与顺应性成反比：顺应性越大，弹性阻力越小。\n2. 非弹性阻力（约占总阻力的30%）\n气道阻力：气体流经气道的摩擦力，是最主要的非弹性阻力，受气道口径影响最大；\n惯性阻力：呼吸时气体和组织移位的惯性；\n黏滞阻力：呼吸组织相对位移的黏滞摩擦力。",ana:"",kp:""},
+{id:"PH248",sub:"生理",ch:"模拟卷三",src:"生理学·模拟卷三·问答",kind:"essay",q:"胃液的PH值?胃粘膜为什么不被盐酸和胃蛋白酶破坏?",ans:"正常胃液的pH为0.9~1.5，呈强酸性。 胃黏膜能抵御胃酸和胃蛋白酶的侵蚀，依赖多重保护屏障：\n粘液-碳酸氢盐屏障 胃黏膜表面的粘液细胞分泌粘稠的不溶性粘液，形成凝胶层覆盖上皮；同时上皮细胞分泌HCO₃⁻渗入粘液层。H⁺在粘液层中扩散缓慢并被HCO₃⁻中和，使靠近上皮侧pH接近中性，避免胃酸和胃蛋白酶直接损伤黏膜。\n上皮细胞屏障 胃黏膜上皮细胞顶端膜及细胞间紧密连接，可阻止H⁺反向渗入黏膜组织，构成细胞屏障。\n丰富的黏膜血流 胃黏膜血流丰富，可及时带走少量渗入的H⁺，维持局部酸碱平衡，并为上皮更新提供氧和营养。\n上皮细胞更新与局部保护 胃上皮细胞更新速度快，3~5天即可全部更新，可快速修复轻微损伤；黏膜合成的前列腺素可促进粘液和碳酸氢盐分泌，增强保护作用。",ana:"",kp:""},
+{id:"PH249",sub:"生理",ch:"模拟卷三",src:"生理学·模拟卷三·论述",kind:"essay",q:"结合急性肾小球肾炎案例，回答四个问题。",ans:"1. 患者出现血尿的原因\n正常肾小球滤过膜具有机械屏障和电荷屏障，红细胞不能通过。 急性肾小球肾炎时，肾小球毛细血管内皮细胞和系膜细胞弥漫性增生肿胀，基底膜受损断裂，滤过膜的机械屏障被破坏，红细胞可从破损处漏入肾小囊腔，随尿液排出，形成镜下或肉眼血尿。\n2. 正常人尿中是否有蛋白质?患者出现蛋白尿和管型的原因是什么?\n正常人尿蛋白：正常人每日尿蛋白量<150mg，常规检测为阴性。因为滤过膜的电荷屏障（带负电的糖蛋白）可阻止带负电的白蛋白滤过，机械屏障阻挡大分子蛋白。\n蛋白尿原因：肾炎时滤过膜的电荷屏障受损，负电荷减少或消失，带负电的白蛋白大量滤出；同时机械屏障破坏，更大分子的蛋白也可通过。滤出的蛋白超过肾小管重吸收能力，随尿排出，形成蛋白尿。\n管型原因：肾小管内的蛋白质、细胞碎片等成分，在肾小管浓缩、酸性环境下凝固、铸型，形成管型。肾炎时大量蛋白滤出、肾小管上皮细胞脱落，为管型形成提供了基质。\n3. 患者尿量减少的原因是什么?\n肾小球毛细血管内皮和系膜细胞增生肿胀，毛细血管管腔狭窄甚至闭塞，有效滤过面积显著减少，肾小球滤过率下降；\n部分肾小球完全失去滤过功能；\n球-管平衡失调，肾小管重吸收功能相对正常，水钠重吸收增加。 综合作用导致尿量减少。\n4. 患者的血压如何变化?为什么?\n患者血压升高（高血压），机制如下：\n水钠潴留：肾小球滤过率下降，水钠排出减少，同时肾小管重吸收增加，血容量增多，心输出量增大，血压升高；\n肾素-血管紧张素系统激活：肾小球缺血刺激球旁细胞分泌肾素，血管紧张素Ⅱ生成增多，全身小动脉收缩，外周阻力升高；\n肾内降压物质（前列腺素、缓激肽等）生成减少，舒张血管作用减弱，也参与高血压的发生。",ana:"",kp:""}
 ];
 
 /* =========================================================
@@ -1841,7 +1866,7 @@ function updateFillBtn() {
   if (state.locked) return;
   $("#nextBtn").disabled = el.value.trim().length === 0;
 }
-const KIND_LABEL = { choice: "选择题", multi: "多选题", fill: "填空题" };
+const KIND_LABEL = { choice: "选择题", multi: "多选题", fill: "填空题", essay: "大题" };
 
 const EXAM_DATES = {
   "电工": new Date(2026, 11, 15, 23, 59, 59),
@@ -1953,6 +1978,7 @@ function renderSetup() {
   tmk("选择题 " + countOf("choice"), "choice");
   tmk("填空题 " + countOf("fill"), "fill");
   tmk("多选题 " + countOf("multi"), "multi");
+  tmk("大题 " + countOf("essay"), "essay");
 
   const box = $("#chapterChips");
   box.innerHTML = "";
@@ -2001,7 +2027,7 @@ function buildQueue(mode) {
 
   return list.map(q => ({
     q,
-    optOrder: q.opts.map((_, i) => i)
+    optOrder: (q.opts || []).map((_, i) => i)
   }));
 }
 
@@ -2062,7 +2088,18 @@ function renderQuestion() {
   const letters = ["A", "B", "C", "D", "E"];
   state.multiSel = [];
 
-  if (q.kind === "fill") {
+  if (q.kind === "essay") {
+    optsBox.classList.add("hidden");
+    $("#fillBox").classList.add("hidden");
+    const ebox = $("#essayBox");
+    ebox.classList.remove("hidden");
+    const ea = $("#essayInput");
+    ea.value = "";
+    ea.disabled = false;
+    $("#selHint").textContent = "问答／论述大题：先自己思考或写下思路，点「提交答案」查看参考答案；本题不判对错、不计入成绩。";
+    $("#nextBtn").disabled = false;
+  } else if (q.kind === "fill") {
+    $("#essayBox").classList.add("hidden");
     optsBox.classList.add("hidden");
     const fbox = $("#fillBox");
     fbox.className = "fillbox";
@@ -2076,6 +2113,7 @@ function renderQuestion() {
     buildPalette();
     $("#selHint").textContent = "写好答案后点「确认作答」判对错；μ₀、ε₀、/ 这类符号点下面的按钮插入，分数线就用 /。";
   } else {
+    $("#essayBox").classList.add("hidden");
     $("#fillBox").classList.add("hidden");
     optsBox.classList.remove("hidden");
     item.optOrder.forEach((origIdx, pos) => {
@@ -2102,8 +2140,8 @@ function renderQuestion() {
   state.sel = null;
   state.locked = false;
   $("#selHint").classList.remove("hidden");
-  $("#nextBtn").disabled = true;
-  $("#nextBtn").textContent = "确认作答";
+  $("#nextBtn").disabled = q.kind !== "essay";
+  $("#nextBtn").textContent = q.kind === "essay" ? "提交答案" : "确认作答";
 
   const answered = state.answered[state.idx];
   if (answered) restoreAnswered(answered);
@@ -2131,7 +2169,11 @@ function renderPanel() {
     const b = document.createElement("button");
     b.textContent = i + 1;
     if (i === state.idx) b.classList.add("cur");
-    if (a) b.classList.add("done", a.correct ? "ok" : "bad");
+    if (a) {
+      b.classList.add("done");
+      if (a.correct === true) b.classList.add("ok");
+      else if (a.correct === false) b.classList.add("bad");
+    }
     if (favSet.has(item.q.id)) b.classList.add("fav");
     b.onclick = () => jumpTo(i);
     grid.appendChild(b);
@@ -2152,6 +2194,9 @@ function saveDraft(i) {
   if (item.q.kind === "fill") {
     const el = $("#fillInput");
     if (el) state.drafts[i] = { kind: "fill", text: el.value };
+  } else if (item.q.kind === "essay") {
+    const el = $("#essayInput");
+    if (el) state.drafts[i] = { kind: "essay", text: el.value };
   } else if (item.q.kind === "multi") {
     if (state.multiSel.length) state.drafts[i] = { kind: "multi", sel: state.multiSel.slice() };
   } else if (state.sel !== null) {
@@ -2164,6 +2209,9 @@ function restoreDraft(d) {
   if (d.kind === "fill") {
     const el = $("#fillInput");
     if (el) { el.value = d.text || ""; updateFillBtn(); }
+  } else if (d.kind === "essay") {
+    const el = $("#essayInput");
+    if (el) el.value = d.text || "";
   } else if (d.kind === "multi") {
     setMultiSel(d.sel || []);
   } else if (d.kind === "choice") {
@@ -2175,7 +2223,12 @@ function restoreAnswered(a) {
   const item = state.queue[state.idx];
   const q = item.q;
   state.locked = true;
-  if (q.kind === "fill") {
+  if (q.kind === "essay") {
+    const ea = $("#essayInput");
+    ea.value = a.picked || "";
+    ea.disabled = true;
+    showEssayAnswer(q);
+  } else if (q.kind === "fill") {
     const inp = $("#fillInput");
     inp.value = a.picked;
     inp.disabled = true;
@@ -2185,11 +2238,19 @@ function restoreAnswered(a) {
   } else {
     paintChoiceResult(a.picked, a.correct);
   }
-  showFeedback(a.correct, a.picked);
+  if (q.kind !== "essay") showFeedback(a.correct, a.picked);
   $("#selHint").classList.add("hidden");
   $("#nextBtn").disabled = false;
   $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "查看结果" : "下一题";
   $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+}
+
+function showEssayAnswer(q) {
+  const fb = $("#fb");
+  fb.className = "fb show";
+  const parts = String(q.ans || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const html = parts.map(s => '<p class="ea-part">' + escapeHtml(s) + "</p>").join("");
+  fb.innerHTML = '<div class="essay-ans"><div class="ea-title">参考答案</div>' + (html || "<p>（参考答案暂缺）</p>") + "</div>";
 }
 
 function select(pos) {
@@ -2291,6 +2352,28 @@ function judge() {
   if (state.locked) return;
   const item = state.queue[state.idx];
   const q = item.q;
+
+  // 大题：不判对错，提交后直接展示参考答案
+  if (q.kind === "essay") {
+    const ea = $("#essayInput");
+    const essayText = ea.value;
+    ea.disabled = true;
+    state.locked = true;
+    state.answered[state.idx] = { picked: essayText, correct: null, id: q.id };
+    showEssayAnswer(q);
+    $("#selHint").classList.add("hidden");
+    $("#nextBtn").disabled = false;
+    $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "查看结果" : "下一题";
+    const rightCount = state.answered.filter(a => a && a.correct).length;
+    $("#accText").textContent = "正确 " + rightCount;
+    $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+    renderPanel();
+    if (window.innerWidth <= 600) {
+      setTimeout(() => { $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
+    }
+    return;
+  }
+
   const isFill = q.kind === "fill";
   let userText = "";
   let isRight = false;
@@ -2363,8 +2446,9 @@ function prev() {
    结果页
    ========================================================= */
 function finish() {
-  const total = state.answered.filter(Boolean).length;
-  const right = state.answered.filter(a => a && a.correct).length;
+  const scored = state.answered.filter(a => a && a.correct !== null);
+  const total = scored.length;
+  const right = scored.filter(a => a.correct).length;
   const score = total ? Math.round(right / total * 100) : 0;
   const secs = Math.round((Date.now() - state.startAt) / 1000);
   const mm = Math.floor(secs / 60), ss = secs % 60;
@@ -2374,7 +2458,7 @@ function finish() {
   $("#rWrong").textContent = total - right;
   $("#rTime").textContent = mm + "′" + String(ss).padStart(2, "0") + "″";
 
-  const wrongs = state.answered.map((a, i) => ({ a, i })).filter(x => x.a && !x.a.correct);
+  const wrongs = state.answered.map((a, i) => ({ a, i })).filter(x => x.a && x.a.correct !== null && !x.a.correct);
   const box = $("#wrongBox");
   if (wrongs.length === 0) {
     box.innerHTML = '<div class="wl-title">这一轮全对，继续保持。</div>';
@@ -2447,6 +2531,7 @@ document.addEventListener("keydown", (e) => {
   const typing = tag === "input" || tag === "textarea";
   const k = e.key.toLowerCase();
   if (e.key === "Enter") {
+    if (tag === "textarea") return;  // 大题文本框保留换行，不回车提交
     e.preventDefault();
     if (state.locked) { next(); return; }
     const cur = state.queue[state.idx];
