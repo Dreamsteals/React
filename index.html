@@ -391,6 +391,7 @@
   <section id="quiz" class="hidden">
     <div class="topbar">
       <div class="left">
+        <button class="btn ghost small" id="backTopBtn" title="保存进度并返回首页">← 返回</button>
         <span id="qPos">1 / 1</span>
         <span class="pill" id="qChapter">静电场</span>
         <span class="pill exam-pill" id="examPill"></span>
@@ -420,7 +421,7 @@
           <div class="actions">
             <button class="btn ghost" id="prevBtn" disabled>上一题</button>
             <button class="btn primary" id="nextBtn" disabled>确认作答</button>
-            <button class="btn ghost" id="quitBtn">结束</button>
+            <button class="btn ghost" id="quitBtn">返回</button>
           </div>
         </div>
       </div>
@@ -2548,7 +2549,7 @@ function saveCurrentDraft() {
 
 function next() {
   if (!state.locked) return;
-  if (state.idx === state.queue.length - 1) { finish(); return; }
+  if (state.idx === state.queue.length - 1) { saveCurrentDraft(); backHome(); return; }
   state.idx++;
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2610,11 +2611,8 @@ $("#nextBtn").onclick = () => {
   else judge();
 };
 $("#prevBtn").onclick = prev;
-$("#quitBtn").onclick = () => {
-  saveCurrentDraft();
-  if (state.answered.filter(Boolean).length === 0) { backHome(); return; }
-  if (confirm("结束本轮并查看成绩？")) finish();
-};
+$("#quitBtn").onclick = () => { saveCurrentDraft(); backHome(); };
+$("#backTopBtn").onclick = () => { saveCurrentDraft(); backHome(); };
 
 $("#againBtn").onclick = () => {
   startRound(state.mode);
