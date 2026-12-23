@@ -591,6 +591,66 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0}
   .qfig img,.opt .v img,.essay-ans img,.note-preview img{max-width:100%}
 
+
+  /* ===== v2.3 首页聚合：继续刷题 + 专项入口 + 折叠筛选 ===== */
+  .resume-card{position:relative;background:linear-gradient(135deg,#2a5db0,#4b8ce0);color:#fff;border-radius:16px;padding:16px 18px;margin:14px 0 4px;box-shadow:0 12px 26px rgba(42,93,176,.22)}
+  .rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .rc-text{min-width:0}
+  .rc-title{font-size:16px;font-weight:700;line-height:1.4}
+  .rc-meta{font-size:12px;opacity:.88;margin-top:3px;line-height:1.55}
+  .rc-badge{flex:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px}
+  .rc-bar{height:6px;background:rgba(255,255,255,.22);border-radius:99px;margin:13px 0 14px;overflow:hidden}
+  .rc-bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s ease}
+  .rc-actions{display:flex;gap:9px}
+  .resume-card .btn{flex:1 1 0;min-width:0;padding:11px 10px;font-size:14px;border-radius:11px;white-space:nowrap}
+  .resume-card .btn.primary{background:#fff;color:#244f96}
+  .resume-card .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.38)}
+  .resume-card .btn:disabled{opacity:.5;cursor:not-allowed}
+  .home-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 2px}
+  .entry-card{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:var(--shadow);transition:transform .12s ease,border-color .15s}
+  .entry-card:hover{border-color:#b9cdec}
+  .entry-card:active{transform:scale(.985)}
+  .ec-ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .ec-ico svg{width:18px;height:18px}
+  .ec-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .ec-body b{font-size:13.5px;line-height:1.3}
+  .ec-body small{font-size:10.5px;color:var(--sub);line-height:1.35;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;min-height:28px}
+  .ec-num{flex:none;min-width:26px;height:22px;padding:0 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .entry-card.is-zero{opacity:.68;cursor:not-allowed}
+  .entry-card.is-zero .ec-num{background:var(--bg);color:var(--sub)}
+  .entry-scope{font-size:11.5px;color:var(--sub);margin:8px 2px 0;line-height:1.5}
+  .filter-details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;margin:14px 0 4px}
+  .fd-summary{list-style:none;display:flex;align-items:center;gap:9px;padding:13px 0;cursor:pointer;user-select:none}
+  .fd-summary::-webkit-details-marker{display:none}
+  .fd-title{font-size:14px;font-weight:600;color:var(--sub)}
+  .fd-meta{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--brand)}
+  .fd-chev{width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);transition:transform .2s ease;flex:none}
+  .filter-details[open] .fd-chev{transform:rotate(-135deg)}
+  .filter-details .chips{padding:0 0 14px}
+  .hero-more{border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:0 12px;margin:2px 0 14px}
+  .hero-more summary{list-style:none;cursor:pointer;padding:9px 0;font-size:12.5px;color:var(--sub);font-weight:600;display:flex;align-items:center}
+  .hero-more summary::-webkit-details-marker{display:none}
+  .hero-more summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.6px solid var(--sub);border-bottom:1.6px solid var(--sub);transform:rotate(45deg);transition:transform .2s}
+  .hero-more[open] summary::after{transform:rotate(-135deg)}
+  .hero-detail{font-size:12.5px;line-height:1.7;color:var(--sub);margin:0 0 8px}
+  .hero-more .exam-schedule{margin:0 0 10px}
+  .exam-next{margin:0 0 12px;font-size:12px;line-height:1.5;color:#3f5c88;background:#eef3fb;border:1px solid #dce7f7;border-radius:9px;padding:7px 10px;cursor:pointer}
+  .exam-next b{font-weight:700}
+  .exam-next.urgent{color:#b42318;background:#fff0f0;border-color:#f3c9c6}
+  #setup .sec-modes,#setup .modes{display:none}
+  @media(max-width:600px){
+    .resume-card{padding:14px;border-radius:14px}
+    .rc-title{font-size:15px}
+    .home-entries{gap:8px}
+    .entry-card{padding:11px 10px;gap:8px;border-radius:12px}
+    .ec-ico{width:31px;height:31px;border-radius:9px}
+    .ec-ico svg{width:16px;height:16px}
+    .ec-body b{font-size:13px}
+    .ec-body small{font-size:10px}
+    .rc-actions .btn{padding:11px 10px;font-size:14px}
+    .filter-details{padding:0 12px}
+  }
+
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 </head>
@@ -616,7 +676,12 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <div class="card hero">
       <h2 class="t">开始练习</h2>
       <p class="d" id="heroDesc">题库加载中…</p>
-  <p class="exam-schedule" id="examSchedule"></p>
+      <p class="exam-next hidden" id="examNext"></p>
+      <details class="hero-more" id="heroMore">
+        <summary>各科题量与考试安排</summary>
+        <p class="hero-detail" id="heroDetail"></p>
+        <p class="exam-schedule" id="examSchedule"></p>
+      </details>
       <div class="goal-bar" id="goalBar">
         <div>
           <div class="goal-main" id="goalText">今日 0 / 40 题</div>
@@ -627,6 +692,45 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           <input class="goal-input" id="goalInput" type="number" min="5" max="300" step="5" value="40">题
         </label>
       </div>
+      <div class="resume-card hidden" id="resumeCard">
+        <div class="rc-top">
+          <div class="rc-text">
+            <div class="rc-title" id="resumeTitle">开始练习</div>
+            <div class="rc-meta" id="resumeMeta"></div>
+          </div>
+          <span class="rc-badge" id="resumePct">0%</span>
+        </div>
+        <div class="rc-bar"><i id="resumeFill" style="width:0%"></i></div>
+        <div class="rc-actions">
+          <button type="button" class="btn primary" id="resumeOrderBtn">顺序练习</button>
+          <button type="button" class="btn ghost" id="resumeRandomBtn">随机打乱</button>
+        </div>
+      </div>
+
+      <div class="home-entries" id="homeEntries">
+        <button type="button" class="entry-card" data-quick="wrong">
+          <span class="ec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="ec-body"><b>错题重练</b><small>按连续答对规则移出</small></span>
+          <span class="ec-num" id="homeQWrong">0</span>
+        </button>
+        <button type="button" class="entry-card" data-quick="fav">
+          <span class="ec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3.5 14.6 8.8 20.4 9.6 16.2 13.7 17.2 19.5 12 16.7 6.8 19.5 7.8 13.7 3.6 9.6 9.4 8.8"/></svg></span>
+          <span class="ec-body"><b>收藏练习</b><small>星标与标签题</small></span>
+          <span class="ec-num" id="homeQFav">0</span>
+        </button>
+        <button type="button" class="entry-card" data-quick="due">
+          <span class="ec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <span class="ec-body"><b>到期复习</b><small>按记忆曲线安排</small></span>
+          <span class="ec-num" id="homeQDue">0</span>
+        </button>
+        <button type="button" class="entry-card" data-quick="mock">
+          <span class="ec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M9.6 13.2l1.6 1.6 3.2-3.4"/></svg></span>
+          <span class="ec-body"><b>限时模拟</b><small>选择→填空→大题</small></span>
+          <span class="ec-num" id="homeQMock">0</span>
+        </button>
+      </div>
+      <p class="entry-scope" id="entryScope"></p>
+
       <div class="search-box">
         <input id="searchInput" type="search" autocomplete="off" placeholder="搜索题干 / 答案 / 知识点 / 来源 / 题号，可跨科目练习">
         <div class="search-results hidden" id="searchResults"></div>
@@ -647,10 +751,16 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <h2 class="sec" style="margin-top:20px">题型</h2>
       <div class="chips" id="typeChips"></div>
 
-      <h2 class="sec" style="margin-top:20px">章节范围</h2>
-      <div class="chips" id="chapterChips"></div>
+      <details class="filter-details" id="chapterDetails">
+        <summary class="fd-summary">
+          <span class="fd-title">章节范围</span>
+          <span class="fd-meta" id="chapterMeta">全部章节</span>
+          <i class="fd-chev" aria-hidden="true"></i>
+        </summary>
+        <div class="chips" id="chapterChips"></div>
+      </details>
 
-      <h2 class="sec" style="margin-top:20px">练习模式</h2>
+      <h2 class="sec sec-modes" style="margin-top:20px">练习模式</h2>
       <div class="modes">
         <button class="mode" data-mode="random">
           <div class="mt">随机练习 <span class="num" id="num-all">0 题</span></div>
@@ -687,12 +797,6 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <h2 class="t">我的学习</h2>
       <p class="d">数据和笔记只保存在本机浏览器；换设备请在下方“数据与备份”导出。</p>
       <div class="stat-grid" id="statsGrid"></div>
-      <div class="quick-grid">
-        <button type="button" class="quick" data-quick="wrong"><b>错题重练</b><span>按连续答对规则移出</span></button>
-        <button type="button" class="quick" data-quick="fav"><b>收藏练习</b><span>只刷星标和标签题</span></button>
-        <button type="button" class="quick" data-quick="due"><b>到期复习</b><span>按记忆曲线安排</span></button>
-        <button type="button" class="quick" data-quick="mock"><b>限时模拟</b><span>选择→填空→大题</span></button>
-      </div>
     </div>
 
     <div class="profile-stack">
@@ -3028,8 +3132,12 @@ function renderSetup() {
   const tcEl = $("#totalCount"); if (tcEl) tcEl.textContent = subCount(state.activeSub);
   const hero = $("#heroDesc");
   if (hero) {
+    hero.innerHTML = "当前可练 <b>" + activeQuestions().length + "</b> 题；先选科目和题型，选择题与填空题分开练。";
+  }
+  const heroDetail = $("#heroDetail");
+  if (heroDetail) {
     const parts = Object.keys(SUBJECTS).map(k => SUBJECTS[k].name + " " + subCount(k) + " 题");
-    hero.innerHTML = "当前可练 <b>" + activeQuestions().length + "</b> 题：" + parts.join("、") + "。先选科目，再选题型；选择题与填空题分开练。";
+    heroDetail.textContent = parts.join("、") + "。";
   }
   const schedule = $("#examSchedule");
   if (schedule) {
@@ -3038,6 +3146,25 @@ function renderSetup() {
       return '<span class="exam-item' + (info.open ? "" : " done") + '">' +
         SUBJECTS[k].name + "：" + info.label + "</span>";
     }).join("");
+  }
+  const examNext = $("#examNext");
+  if (examNext) {
+    let best = null;
+    Object.keys(SUBJECTS).forEach(k => {
+      const d = EXAM_DATES[k];
+      if (d && d.getTime() > Date.now() && (!best || d.getTime() < best.t)) {
+        best = { k, t: d.getTime(), info: examInfo(k) };
+      }
+    });
+    if (best) {
+      examNext.classList.remove("hidden");
+      examNext.classList.toggle("urgent", !!best.info.urgent || best.info.short.indexOf("明天") >= 0);
+      examNext.innerHTML = "最近截止：<b>" + SUBJECTS[best.k].name + "</b> · " + best.info.label + "（点此查看全部考期）";
+      examNext.onclick = () => { const d = $("#heroMore"); if (d) d.open = true; };
+    } else {
+      examNext.classList.add("hidden");
+      examNext.onclick = null;
+    }
   }
 
   // ---- 科目（单选）----
@@ -3098,6 +3225,13 @@ function renderSetup() {
   };
   mk("全部", null, true);
   CHAPTERS.forEach(c => mk(c, c, false));
+  const chapterMeta = $("#chapterMeta");
+  if (chapterMeta) {
+    const totalCh = CHAPTERS.length, selCh = state.activeChapters.size;
+    chapterMeta.textContent = selCh === totalCh ? "全部章节" : ("已选 " + selCh + "/" + totalCh + " 章");
+  }
+  const chapterDetails = $("#chapterDetails");
+  if (chapterDetails && state.activeChapters.size < CHAPTERS.length) chapterDetails.open = true;
 
   const n = pool().length;
   const doneIn = pool().filter(q => progRec(state.activeSub, q.id)).length;
@@ -3136,12 +3270,62 @@ function renderSetup() {
     mc.max = String(n);
     if (n > 0 && Number(mc.value) > n) mc.value = String(Math.max(1, n));
   }
+  renderHomeEntries(n, doneIn, wrongIn, favIn, dueN);
   applySettingsUI();
   renderGoal();
   renderWeak();
   renderFavTagFilter();
   renderStats();
   renderSearch();
+}
+
+function renderHomeEntries(n, doneIn, wrongIn, favIn, dueN) {
+  const card = $("#resumeCard");
+  if (!card) return;
+  const name = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "";
+  const has = n > 0;
+  card.classList.toggle("hidden", !has);
+  if (has) {
+    const pct = Math.round(doneIn / n * 100);
+    const title = $("#resumeTitle");
+    if (title) {
+      title.textContent = doneIn > 0 && doneIn < n
+        ? "继续刷「" + name + "」"
+        : (doneIn >= n ? "巩固「" + name + "」" : "开始刷「" + name + "」");
+    }
+    const kindMap = { all: "全部题型", choice: "选择题", multi: "多选题", fill: "填空题", essay: "大题" };
+    const kindText = kindMap[state.activeKind] || "全部题型";
+    const chTotal = CHAPTERS.length;
+    const chSel = state.activeChapters.size;
+    const chText = chSel === chTotal ? "全部章节" : ("已选 " + chSel + "/" + chTotal + " 章");
+    const meta = $("#resumeMeta");
+    if (meta) {
+      meta.textContent = kindText + " · " + chText +
+        (doneIn > 0 ? " · 已练 " + doneIn + "/" + n : " · 共 " + n + " 题");
+    }
+    const pctEl = $("#resumePct"), fill = $("#resumeFill");
+    if (pctEl) pctEl.textContent = pct + "%";
+    if (fill) fill.style.width = pct + "%";
+    const ob = $("#resumeOrderBtn"), rb = $("#resumeRandomBtn");
+    if (ob) { ob.disabled = false; ob.textContent = doneIn > 0 ? "顺序续刷" : "顺序练习"; }
+    if (rb) rb.disabled = false;
+  }
+  const setEntry = (id, val) => {
+    const el = $("#" + id);
+    if (!el) return;
+    el.textContent = String(val);
+    let box = null;
+    if (el.closest) box = el.closest(".entry-card");
+    if (box) box.classList.toggle("is-zero", Number(val) === 0);
+  };
+  setEntry("homeQWrong", wrongIn);
+  setEntry("homeQFav", favIn);
+  setEntry("homeQDue", dueN);
+  setEntry("homeQMock", n);
+  const scope = $("#entryScope");
+  if (scope) {
+    scope.textContent = "当前范围：" + name + "；错题、收藏、到期与可抽题量均按当前科目、题型和章节统计。";
+  }
 }
 
 /* =========================================================
@@ -4365,7 +4549,7 @@ $("#essayInput").addEventListener("input", () => {
 /* ===== v2.2 底部导航 / 我的 / 首次指引 ===== */
 const LS_ONBOARD = "phy_mc_onboard_v1";
 const OB_STEPS = [
-  {t:"第一步：选科目和范围", h:"先选科目、题型、章节；顶部搜索可以跨科目找题干、知识点或题号。科目、题型和章节较多时会自动换行，上下滑动即可查看全部。"},
+  {t:"第一步：选科目和范围", h:"先选科目和题型；章节较多时收在“章节范围”里，点开即可筛选。顶部搜索能跨科目找题干、知识点或题号；错题、到期、收藏和限时模考可从首页卡片快速进入。"},
   {t:"第二步：作答与修改", h:"选择题选好后点“确认作答”才判分。判分后可点“修改本题答案”重新作答；每日做题数按首次确认统计，反复修改不会重复计数。"},
   {t:"第三步：错题与复习", h:"答错会自动进错题本，可在“我的”里设置连续答对 1/2/3 次移出。收藏、标签、薄弱考点、间隔复习都在“我的”和收藏筛选中。"},
   {t:"第四步：模考、打印与备份", h:"模拟卷按“选择/多选 → 填空 → 大题”排序，答题卡可随时跳题，交卷前可修改。打印卷、纠错 CSV、备份导入导出、主题字号都集中在“我的”。"}
@@ -4413,6 +4597,16 @@ document.querySelectorAll("[data-quick]").forEach(b => {
     }, 80);
   };
 });
+const resumeOrderBtn = $("#resumeOrderBtn");
+if (resumeOrderBtn) resumeOrderBtn.onclick = () => {
+  const b = document.querySelector('.mode[data-mode="order"]');
+  if (b && !b.disabled) b.click();
+};
+const resumeRandomBtn = $("#resumeRandomBtn");
+if (resumeRandomBtn) resumeRandomBtn.onclick = () => {
+  const b = document.querySelector('.mode[data-mode="random"]');
+  if (b && !b.disabled) b.click();
+};
 $("#onboardReopen").onclick = openOnboard;
 $("#obSkip").onclick = closeOnboard;
 $("#obNext").onclick = () => {
