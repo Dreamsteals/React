@@ -470,7 +470,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 .tag-current .tg button{border:0;background:none;color:inherit;cursor:pointer;font-size:13px;line-height:1;padding:0}
 .modal-mask{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:18px}
 .modal-mask.open{display:flex}
-.modal{width:100%;max-width:470px;max-height:88vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal{width:100%;max-width:470px;max-height:88vh;overflow:auto;border-radius:16px;padding:20px;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.28)}
 .modal h3{margin:0 0 12px;font-size:16px}
 .modal .modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
 .modal textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.7;font-family:inherit;resize:vertical;background:var(--card);color:var(--ink)}
@@ -520,6 +520,77 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .pq-meta{font-size:11px;color:#666;margin-bottom:3px}
 }
 
+
+  /* ===== v2.2 手机信息架构 ===== */
+  .topnav{display:flex;gap:6px;margin-left:auto}
+  .nav-btn{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .nav-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .tabbar{display:none}
+  .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+  .quick{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+  .quick b{font-size:14px}
+  .quick span{font-size:11.5px;color:var(--sub);line-height:1.45}
+  .profile-stack{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .profile-stack .weak-box{margin:0}
+  .profile-stack .mock-card{margin:0}
+  .profile-stack .policy-bar{margin:0}
+  .revise-row{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+  .panel-submit{width:100%;margin-top:10px}
+  .qgrid.strict-mock button.done{background:#e8f0fe;color:#234a86;border-color:#c9dcfa;font-weight:700}
+  .qgrid.strict-mock button.cur{outline:2px solid var(--brand);outline-offset:1px}
+  .ob-body{font-size:13.5px;line-height:1.8;color:var(--ink)}
+  .ob-body .ob-step{display:none}
+  .ob-body .ob-step.on{display:block}
+  .ob-body h4{margin:0 0 6px;font-size:14px;color:var(--brand)}
+  .ob-body ul{margin:6px 0 0;padding-left:20px}
+  .ob-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
+  .ob-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+  .ob-dots i.on{background:var(--brand);width:18px;border-radius:999px}
+  @media(max-width:600px){
+    .topnav{display:none}
+    .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:5px 10px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(23,43,77,.08)}
+    html[data-theme="dark"] .tabbar{background:rgba(17,24,39,.96)}
+    .tab-btn{flex:1;border:0;background:none;color:var(--sub);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;cursor:pointer;font-family:inherit}
+    .tab-btn .tab-ico{font-size:19px;line-height:1.1}
+    .tab-btn.active{color:var(--brand);font-weight:700}
+    body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+    body.in-quiz .tabbar{display:none}
+    body.in-quiz{padding-bottom:0}
+    body.in-quiz #quiz{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+    .badges{display:none}
+    .quick-grid{grid-template-columns:repeat(2,1fr)}
+    .profile-hero .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .profile-hero .stat-cell:last-child{grid-column:1/-1}
+    .mock-grid{grid-template-columns:1fr 1fr}
+    .mock-grid .field:first-child,.mock-grid .field:nth-child(2){}
+    .modal.onboard{padding:18px 16px}
+
+    /* v2.2 窄屏防溢出与“我的”页控件排布 */
+    .opt-line{flex-direction:column;align-items:stretch;gap:13px}
+    .pref-group{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;row-gap:9px}
+    .pref-group .seg{flex-wrap:wrap}
+    .data-actions{justify-content:flex-start;gap:8px 9px}
+    .data-actions .linkbtn{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);text-decoration:none;line-height:1.4}
+    .data-actions .linkbtn.danger{border-color:#f0c4c1}
+    #subChips .chip{max-width:100%;padding:7px 9px;line-height:1.35}
+    #subChips .chip .exam-date{font-size:9.5px;letter-spacing:0}
+    .quick{padding:11px 12px}
+    .quick b{font-size:13.5px}
+    .profile-hero .stat-grid{gap:7px}
+    .topbar .left,.topbar .right-actions{min-width:0}
+    .topbar .pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+    .mock-grid{gap:9px}
+    .field input,.field select{font-size:14px}
+  }
+  html,body{max-width:100%}
+  main .card,main .qside,main .qmain,main .qtext,main .fb,main .opts,
+  main .topbar,main .topbar>*,main .mock-grid>.field,main .stat-grid>*,
+  main .quick-grid>*,main .modes>*,main .chips>*{min-width:0}
+  .qtext,.fb,.essay-ans,.note-preview,.essaybox textarea,.note-textarea{overflow-wrap:anywhere}
+  .formula{white-space:normal;overflow-wrap:anywhere}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:3px 0}
+  .qfig img,.opt .v img,.essay-ans img,.note-preview img{max-width:100%}
+
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 </head>
@@ -532,6 +603,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <h1>期末刷题</h1>
       <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题</div>
     </div>
+    <nav class="topnav" id="topnav">
+      <button type="button" class="nav-btn active" data-view="home">刷题</button>
+      <button type="button" class="nav-btn" data-view="me">我的</button>
+    </nav>
   </div>
 </header>
 
@@ -542,7 +617,6 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <h2 class="t">开始练习</h2>
       <p class="d" id="heroDesc">题库加载中…</p>
   <p class="exam-schedule" id="examSchedule"></p>
-      <div class="stat-grid" id="statsGrid"></div>
       <div class="goal-bar" id="goalBar">
         <div>
           <div class="goal-main" id="goalText">今日 0 / 40 题</div>
@@ -553,7 +627,6 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           <input class="goal-input" id="goalInput" type="number" min="5" max="300" step="5" value="40">题
         </label>
       </div>
-      <div class="weak-box hidden" id="weakBox"></div>
       <div class="search-box">
         <input id="searchInput" type="search" autocomplete="off" placeholder="搜索题干 / 答案 / 知识点 / 来源 / 题号，可跨科目练习">
         <div class="search-results hidden" id="searchResults"></div>
@@ -600,7 +673,33 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           <div class="md" id="md-due">按记忆曲线排期，答错的题当天优先；客观题判分后自动更新</div>
         </button>
       </div>
-      <div class="policy-bar" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--sub)">
+      <div class="fav-tag-filter hidden" id="favTagFilter"></div>
+
+
+    </div>
+
+    <p class="tip">选择题/多选题：<span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span> <span class="kbd">5</span> 选择（多选可点多个，可改） · 填空题：直接打字，或点符号按钮插入 μ₀、/ 等 · <span class="kbd">Enter</span> 确认／下一题 · <span class="kbd">F</span> 收藏</p>
+  </section>
+
+  <!-- ===== 视图：我的 ===== -->
+  <section id="profile" class="hidden">
+    <div class="card profile-hero">
+      <h2 class="t">我的学习</h2>
+      <p class="d">数据和笔记只保存在本机浏览器；换设备请在下方“数据与备份”导出。</p>
+      <div class="stat-grid" id="statsGrid"></div>
+      <div class="quick-grid">
+        <button type="button" class="quick" data-quick="wrong"><b>错题重练</b><span>按连续答对规则移出</span></button>
+        <button type="button" class="quick" data-quick="fav"><b>收藏练习</b><span>只刷星标和标签题</span></button>
+        <button type="button" class="quick" data-quick="due"><b>到期复习</b><span>按记忆曲线安排</span></button>
+        <button type="button" class="quick" data-quick="mock"><b>限时模拟</b><span>选择→填空→大题</span></button>
+      </div>
+    </div>
+
+    <div class="profile-stack">
+      <div class="weak-box hidden" id="weakBox"></div>
+      <div class="card">
+        <h2 class="sec">错题移出规则</h2>
+        <div class="policy-bar" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--sub)">
         <label style="display:flex;align-items:center;gap:6px">错题移出规则
           <select id="wrongPolicy" style="border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card);color:var(--ink);font-family:inherit">
             <option value="once">答对 1 次即移出</option>
@@ -610,8 +709,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         </label>
         <span>在“错题重练”中达到连续答对次数后自动移出错题本；答错会重新计数。</span>
       </div>
-      <div class="fav-tag-filter hidden" id="favTagFilter"></div>
-
+      </div>
       <div class="mock-card">
         <h3>限时模拟卷</h3>
         <p>按当前科目、题型与章节抽取题量；可倒计时。严格模式下交卷前不显示答案、解析和错题收录，交卷后统一评分并可回看解析。</p>
@@ -628,7 +726,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         </div>
         <button class="btn primary small" id="mockStartBtn" type="button">开始模拟</button>
       </div>
+    </div>
 
+    <div class="card" style="margin-top:14px">
+      <h2 class="sec">偏好、打印与数据</h2>
       <div class="opt-line">
         <label class="switch"><input type="checkbox" id="shuffleOpts"><span>打乱选项顺序</span></label>
         <div class="pref-group">
@@ -657,7 +758,11 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       </div>
     </div>
 
-    <p class="tip">选择题/多选题：<span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span> <span class="kbd">5</span> 选择（多选可点多个，可改） · 填空题：直接打字，或点符号按钮插入 μ₀、/ 等 · <span class="kbd">Enter</span> 确认／下一题 · <span class="kbd">F</span> 收藏</p>
+    <div class="card" style="margin-top:14px">
+      <h2 class="sec">新手指引</h2>
+      <p class="d" style="margin-bottom:10px">第一次使用或想回顾流程时，可以重新打开图文步骤。</p>
+      <button type="button" class="btn small" id="onboardReopen">查看使用指引</button>
+    </div>
   </section>
 
   <!-- ===== 视图：答题 ===== -->
@@ -700,6 +805,9 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           </div>
           <p class="selhint" id="selHint">选好后点「确认作答」才会判对错，确认前可随时改选。</p>
           <div class="fb" id="fb"></div>
+          <div class="revise-row">
+            <button type="button" class="linkbtn hidden" id="reviseBtn">↺ 修改本题答案</button>
+          </div>
           <div class="note-box hidden" id="noteBox">
             <details id="noteDetails" open>
               <summary><span>我的笔记 / 大题自评</span><span class="note-saved" id="noteSaved"></span></summary>
@@ -729,11 +837,12 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         <h3>题目选择</h3>
         <div class="panel-meta" id="panelMeta"></div>
         <div class="qgrid" id="qgrid"></div>
-        <div class="qlegend">
+        <div class="qlegend" id="qLegend">
           <span><i class="lg-ok"></i>答对</span>
           <span><i class="lg-bad"></i>答错</span>
           <span><i class="lg-todo"></i>未答</span>
         </div>
+        <button type="button" class="btn primary small panel-submit hidden" id="panelSubmitBtn">交卷</button>
       </aside>
     </div>
   </section>
@@ -756,6 +865,15 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     </div>
   </section>
 </main>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" class="tab-btn active" data-view="home">
+    <span class="tab-ico">📝</span><span>刷题</span>
+  </button>
+  <button type="button" class="tab-btn" data-view="me">
+    <span class="tab-ico">👤</span><span>我的</span>
+  </button>
+</nav>
 
 <div id="panelMask"></div>
 <div class="modal-mask" id="corrModal">
@@ -785,7 +903,20 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <div id="mrBody" style="font-size:13.5px;line-height:1.8"></div>
     <div class="modal-actions">
       <button class="btn ghost small" id="mrHome" type="button">返回首页</button>
+      <button class="btn ghost small" id="mrRetry" type="button">再考一次</button>
       <button class="btn primary small" id="mrReview" type="button">查看解析</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="onboardModal">
+  <div class="modal onboard" role="dialog" aria-modal="true" aria-label="使用指引">
+    <h3 id="obTitle">使用指引</h3>
+    <div id="obBody" class="ob-body"></div>
+    <div class="ob-dots" id="obDots"></div>
+    <div class="modal-actions">
+      <button class="btn ghost small" id="obSkip" type="button">跳过</button>
+      <button class="btn primary small" id="obNext" type="button">下一步</button>
     </div>
   </div>
 </div>
@@ -3164,6 +3295,7 @@ function startRound(mode, customList) {
   if (mode !== "mock") state.mock = null;
   document.body.classList.add("in-quiz");
   document.body.classList.remove("panel-open");
+  document.body.classList.toggle("in-mock", !!(state.mock && mode === "mock"));
   state.mode = mode;
   state.shuffleOpts = $("#shuffleOpts").checked;
   if (!customList && mode === "search" && state.queue && state.queue.length) {
@@ -3182,7 +3314,7 @@ function startRound(mode, customList) {
   if (restore) {
     state.queue.forEach((item, i) => {
       const rec = progRec(item.q.sub || "_", item.q.id);
-      if (rec) state.answered[i] = { picked: rec.picked, correct: rec.correct, id: rec.id };
+      if (rec) state.answered[i] = { picked: rec.picked, correct: rec.correct, id: rec.id, counted: true };
       const d = draftRec(item.q.sub || "_", item.q.id);
       if (d) state.drafts[i] = d;
     });
@@ -3193,6 +3325,7 @@ function startRound(mode, customList) {
   state.startAt = Date.now();
   state.locked = false;
   $("#setup").classList.add("hidden");
+  $("#profile").classList.add("hidden");
   $("#result").classList.add("hidden");
   $("#quiz").classList.remove("hidden");
   renderQuestion();
@@ -3295,12 +3428,18 @@ function renderQuestion() {
 
   const strictMock = isStrictMockNow();
   const answered = state.answered[state.idx];
+  $("#reviseBtn").classList.add("hidden");
   if (answered) {
     if (strictMock) restoreMockAnswered(q, answered);
-    else restoreAnswered(answered);
+    else if (answered.editing) restoreEditing(q, answered);
+    else {
+      restoreAnswered(answered);
+      $("#reviseBtn").classList.remove("hidden");
+    }
   } else if (!strictMock) {
     restoreDraft(state.drafts[state.idx]);
   }
+  if (strictMock) $("#selHint").classList.remove("hidden");
   renderNoteBox(q);
   const noteBox = $("#noteBox");
   if (noteBox) noteBox.classList.toggle("hidden", strictMock);
@@ -3311,6 +3450,7 @@ function renderQuestion() {
   updatePrevButton();
   renderPanel();
   updateMockPill();
+  updateMockNext();
 }
 
 function updatePrevButton() {
@@ -3322,6 +3462,12 @@ function updatePrevButton() {
 function renderPanel() {
   const grid = $("#qgrid");
   if (!grid) return;
+  const strictMock = isStrictMockNow();
+  grid.classList.toggle("strict-mock", strictMock);
+  const legend = $("#qLegend");
+  if (legend) legend.style.display = strictMock ? "none" : "";
+  const submitBtn = $("#panelSubmitBtn");
+  if (submitBtn) submitBtn.classList.toggle("hidden", !strictMock);
   const total = state.queue.length;
   const done = state.answered.filter(Boolean).length;
   const right = state.answered.filter(a => a && a.correct).length;
@@ -3352,37 +3498,49 @@ function renderPanel() {
 function jumpTo(i) {
   if (i === state.idx || i < 0 || i >= state.queue.length) return;
   saveCurrentNote(state.queue[state.idx].q);
-  if (!state.locked) saveDraft(state.idx);  // 保存未确认草稿
+  if (isStrictMockNow()) judgeStrict(true);
+  else if (!state.locked) saveDraft(state.idx);  // 保存未确认草稿
   state.idx = i;
   renderQuestion();
   document.body.classList.remove("panel-open");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function collectDraft(i) {
+  const item = state.queue[i];
+  if (!item) return null;
+  const q = item.q;
+  if (q.kind === "fill") {
+    const el = $("#fillInput");
+    return el ? { kind: "fill", text: el.value } : null;
+  }
+  if (q.kind === "essay") {
+    const el = $("#essayInput");
+    return el ? { kind: "essay", text: el.value } : null;
+  }
+  if (q.kind === "multi") return { kind: "multi", sel: state.multiSel.slice() };
+  if (state.sel !== null) return { kind: "choice", sel: state.sel };
+  return null;
+}
+function draftIsEmpty(draft) {
+  if (!draft) return true;
+  return (draft.kind === "fill" || draft.kind === "essay") && !(draft.text || "").trim()
+    || (draft.kind === "multi" && !draft.sel.length)
+    || (draft.kind === "choice" && draft.sel === null);
+}
 function saveDraft(i) {
-  if (state.mock && state.mock.strict && !state.mock.review) return;
   const item = state.queue[i];
   if (!item) return;
   const q = item.q;
   saveCurrentNote(q);
-  let draft = null;
-  if (q.kind === "fill") {
-    const el = $("#fillInput");
-    draft = el ? { kind: "fill", text: el.value } : null;
-  } else if (q.kind === "essay") {
-    const el = $("#essayInput");
-    draft = el ? { kind: "essay", text: el.value } : null;
-  } else if (q.kind === "multi") {
-    draft = { kind: "multi", sel: state.multiSel.slice() };
-  } else if (state.sel !== null) {
-    draft = { kind: "choice", sel: state.sel };
-  }
-  if (draft) {
-    const empty = (draft.kind === "fill" || draft.kind === "essay") && !(draft.text || "").trim()
-      || (draft.kind === "multi" && !draft.sel.length) || (draft.kind === "choice" && draft.sel === null);
-    if (empty) { delete state.drafts[i]; } else { state.drafts[i] = draft; }
-    putDraft(q.sub || "_", q.id, draft);
-  }
+  const draft = collectDraft(i);
+  if (!draft) return;
+  const empty = draftIsEmpty(draft);
+  if (empty) delete state.drafts[i];
+  else state.drafts[i] = draft;
+  // 严格模考不持久化草稿；切换题目时仅保留在当前内存队列中
+  if (state.mock && state.mock.strict && !state.mock.review) return;
+  if (!empty) putDraft(q.sub || "_", q.id, draft);
 }
 
 function restoreDraft(d) {
@@ -3435,6 +3593,13 @@ function showEssayAnswer(q) {
   renderMath(fb);
 }
 
+let mockInputSuppress = false;
+function markMockDirty() {
+  if (isStrictMockNow() && !mockInputSuppress) {
+    state.mockDirty = true;
+    updateMockNext();
+  }
+}
 function select(pos) {
   if (state.locked) return;
   const item = state.queue[state.idx];
@@ -3447,6 +3612,7 @@ function select(pos) {
     b.classList.toggle("sel", Number(b.dataset.pos) === pos);
   });
   $("#nextBtn").disabled = false;
+  markMockDirty();
 }
 
 function toggleMulti(pos) {
@@ -3456,6 +3622,7 @@ function toggleMulti(pos) {
   else state.multiSel.push(pos);
   paintMultiSel();
   $("#nextBtn").disabled = state.multiSel.length === 0;
+  markMockDirty();
 }
 
 function setMultiSel(posList) {
@@ -3550,40 +3717,80 @@ function mockSubmittedFeedback() {
   fb.className = "fb show";
   fb.innerHTML = '<div class="res">已提交</div><p>严格模考已隐藏答案与解析；交卷后可统一查看。</p>';
 }
+function updateMockNext() {
+  if (!isStrictMockNow()) return;
+  const q = state.queue[state.idx] ? state.queue[state.idx].q : null;
+  if (!q) return;
+  const last = state.idx === state.queue.length - 1;
+  const hasValue = !!state.answered[state.idx] || (q.kind === "essay");
+  const btn = $("#nextBtn");
+  btn.disabled = q.kind !== "essay" && !hasValue && !state.mockDirty;
+  btn.textContent = state.mockDirty || !state.answered[state.idx]
+    ? (last ? "保存并交卷" : "保存答案")
+    : (last ? "交卷" : "下一题");
+}
 function restoreMockAnswered(q, a) {
-  state.locked = true;
+  state.locked = false;
+  state.mockDirty = false;
+  mockInputSuppress = true;
   if (q.kind === "essay") {
     const ea = $("#essayInput");
-    ea.value = a.picked || ""; ea.disabled = true;
+    ea.value = a.picked || ""; ea.disabled = false;
   } else if (q.kind === "fill") {
     const fi = $("#fillInput");
-    fi.value = a.picked || ""; fi.disabled = true;
+    fi.value = a.picked || ""; fi.disabled = false;
+    $("#fillBox").classList.remove("right", "wrong");
   } else if (q.kind === "multi") {
-    lockPickedForMock(q, a.picked || [], true);
+    setMultiSel(a.picked || []);
   } else {
-    lockPickedForMock(q, a.picked, false);
+    select(a.picked);
   }
-  mockSubmittedFeedback();
-  $("#selHint").classList.add("hidden");
-  $("#nextBtn").disabled = false;
-  $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "交卷" : "下一题";
+  mockInputSuppress = false;
+  const fb = $("#fb");
+  fb.className = "fb";
+  fb.innerHTML = '<div class="res">答案已暂存，交卷前可直接修改；交卷后统一判分。</div>';
+  $("#selHint").classList.remove("hidden");
   $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+  updateMockNext();
 }
-function judgeStrict() {
-  const item = state.queue[state.idx], q = item.q;
-  let picked, correct = null;
+function restoreEditing(q, a) {
+  state.locked = false;
+  const fb = $("#fb");
+  fb.className = "fb";
+  fb.innerHTML = "";
+  $("#selHint").classList.remove("hidden");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").textContent = "重新确认";
   if (q.kind === "essay") {
     const ea = $("#essayInput");
-    picked = ea.value; ea.disabled = true;
-    state.answered[state.idx] = { picked, correct: null, id: q.id };
-    bumpDaily(null);
+    ea.value = a.picked || ""; ea.disabled = false;
+  } else if (q.kind === "fill") {
+    const fi = $("#fillInput");
+    fi.value = a.picked || ""; fi.disabled = false;
+    $("#fillBox").classList.remove("right", "wrong");
+  } else if (q.kind === "multi") {
+    setMultiSel(a.picked || []);
+  } else {
+    state.sel = null;
+    select(a.picked);
+  }
+  $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+}
+function judgeStrict(silent) {
+  const item = state.queue[state.idx], q = item.q;
+  let picked, correct = null;
+  const hadAnswer = !!state.answered[state.idx];
+  if (q.kind === "essay") {
+    const ea = $("#essayInput");
+    picked = ea.value;
+    state.answered[state.idx] = { picked, correct: null, id: q.id, counted: true };
+    if (!hadAnswer) bumpDaily(null);
   } else if (q.kind === "fill") {
     const userText = $("#fillInput").value.trim();
     if (!userText) return false;
     correct = checkFill(q, userText); picked = userText;
-    $("#fillInput").disabled = true;
-    state.answered[state.idx] = { picked, correct, id: q.id };
-    bumpDaily(correct);
+    state.answered[state.idx] = { picked, correct, id: q.id, counted: true };
+    if (!hadAnswer) bumpDaily(correct);
   } else if (q.kind === "multi") {
     if (!state.multiSel.length) return false;
     const pos = state.multiSel.slice().sort((a, b) => a - b);
@@ -3591,27 +3798,31 @@ function judgeStrict() {
     const ans = (q.ans || []).slice().sort((a, b) => a - b);
     correct = orig.length === ans.length && orig.every((v, i) => v === ans[i]);
     picked = pos;
-    lockPickedForMock(q, pos, true);
-    state.answered[state.idx] = { picked, correct, id: q.id };
-    bumpDaily(correct);
+    state.answered[state.idx] = { picked, correct, id: q.id, counted: true };
+    if (!hadAnswer) bumpDaily(correct);
   } else {
     if (state.sel === null) return false;
     const pos = state.sel, oi = item.optOrder[pos];
     correct = oi === q.ans; picked = pos;
-    lockPickedForMock(q, pos, false);
-    state.answered[state.idx] = { picked, correct, id: q.id };
-    bumpDaily(correct);
+    state.answered[state.idx] = { picked, correct, id: q.id, counted: true };
+    if (!hadAnswer) bumpDaily(correct);
   }
-  state.locked = true;
-  mockSubmittedFeedback();
-  $("#selHint").classList.add("hidden");
-  $("#nextBtn").disabled = false;
-  $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "交卷" : "下一题";
-  const rc = state.answered.filter(a => a && a.correct === true).length;
+  // 严格模考不锁定、不显示对错；交卷前可反复修改
+  state.locked = false;
+  state.mockDirty = false;
+  const fb = $("#fb");
+  if (fb) {
+    fb.className = "fb show";
+    fb.innerHTML = '<div class="res">答案已保存，交卷前可直接修改；交卷后统一判分。</div>';
+  }
+  $("#selHint").classList.remove("hidden");
   $("#accText").textContent = "已答 " + state.answered.filter(Boolean).length;
   $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
   renderPanel();
-  if (window.innerWidth <= 600) setTimeout(() => { const fb = $("#fb"); if (fb) fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
+  updateMockNext();
+  if (!silent && window.innerWidth <= 600) {
+    setTimeout(() => { const f = $("#fb"); if (f) f.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+  }
   return true;
 }
 function judge() {
@@ -3624,12 +3835,14 @@ function judge() {
   if (q.kind === "essay") {
     const ea = $("#essayInput");
     const essayText = ea.value;
+    const firstSubmit = !(state.answered[state.idx] && state.answered[state.idx].counted);
     ea.disabled = true;
     state.locked = true;
-    state.answered[state.idx] = { picked: essayText, correct: null, id: q.id };
+    state.answered[state.idx] = { picked: essayText, correct: null, id: q.id, counted: true, editing: false };
     putProg(q.sub || "_", q.id, state.answered[state.idx]);
-    bumpDaily(null);
+    if (firstSubmit) bumpDaily(null);
     showEssayAnswer(q);
+    $("#reviseBtn").classList.remove("hidden");
     $("#selHint").classList.add("hidden");
     $("#nextBtn").disabled = false;
     $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "查看结果" : "下一题";
@@ -3668,22 +3881,25 @@ function judge() {
     paintChoiceResult(pos, isRight);
   }
 
+  const firstSubmit = !(state.answered[state.idx] && state.answered[state.idx].counted);
   state.locked = true;
 
-  // 记录
+  // 记录：修改重答只更新当前进度与对错展示，不重复增加每日题数/SRS/错题统计
   const pickedRec = isFill ? userText : (q.kind === "multi" ? state.multiSel.slice().sort((a, b) => a - b) : state.sel);
-  state.answered[state.idx] = { picked: pickedRec, correct: isRight, id: q.id };
+  state.answered[state.idx] = { picked: pickedRec, correct: isRight, id: q.id, counted: true, editing: false };
   putProg(q.sub || "_", q.id, state.answered[state.idx]);
-  bumpDaily(isRight);
-  updateSRS(q.id, isRight);
-  if (isRight) {
-    if (state.mode === "wrong") {
-      bumpWrongStreak(q.id, true);
-      removeWrongIfMastered(q.id);
+  if (firstSubmit) {
+    bumpDaily(isRight);
+    updateSRS(q.id, isRight);
+    if (isRight) {
+      if (state.mode === "wrong") {
+        bumpWrongStreak(q.id, true);
+        removeWrongIfMastered(q.id);
+      }
+    } else {
+      bumpWrongStreak(q.id, false);
+      wrongSet.add(q.id); save(LS_WRONG, wrongSet);
     }
-  } else {
-    bumpWrongStreak(q.id, false);
-    wrongSet.add(q.id); save(LS_WRONG, wrongSet);
   }
 
   showFeedback(isRight, userText);
@@ -3695,6 +3911,7 @@ function judge() {
   $("#accText").textContent = "正确 " + rightCount;
   $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
   renderPanel();
+  $("#reviseBtn").classList.remove("hidden");
 
   // 手机上把解析带到眼前，省得来回滑
   if (window.innerWidth <= 600) {
@@ -3702,6 +3919,38 @@ function judge() {
   }
 }
 
+function reviseCurrent() {
+  if (isStrictMockNow()) return;
+  const i = state.idx;
+  const a = state.answered[i];
+  const q = state.queue[i].q;
+  if (!a) return;
+  a.editing = true;
+  state.locked = false;
+  const fb = $("#fb");
+  fb.className = "fb";
+  fb.innerHTML = "";
+  $("#selHint").classList.remove("hidden");
+  $("#reviseBtn").classList.add("hidden");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").textContent = "重新确认";
+  if (q.kind === "essay") {
+    const ea = $("#essayInput");
+    ea.value = a.picked || "";
+    ea.disabled = false;
+  } else if (q.kind === "fill") {
+    const fi = $("#fillInput");
+    fi.value = a.picked || "";
+    fi.disabled = false;
+    $("#fillBox").classList.remove("right", "wrong");
+  } else if (q.kind === "multi") {
+    setMultiSel(a.picked || []);
+  } else {
+    state.sel = null;
+    select(a.picked);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 function saveCurrentDraft() {
   if (state.queue && state.queue[state.idx]) {
     saveCurrentNote(state.queue[state.idx].q);
@@ -3709,8 +3958,7 @@ function saveCurrentDraft() {
   }
 }
 
-function next() {
-  if (!state.locked) return;
+function advanceQuestion() {
   saveCurrentNote(state.queue[state.idx].q);
   if (state.idx === state.queue.length - 1) {
     saveCurrentDraft();
@@ -3721,17 +3969,36 @@ function next() {
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+function next() {
+  if (isStrictMockNow()) {
+    if (state.mockDirty || !state.answered[state.idx]) { judgeStrict(); return; }
+    advanceQuestion();
+    return;
+  }
+  if (!state.locked) return;
+  advanceQuestion();
+}
 
 function prev() {
   if (state.idx === 0) return;
   saveCurrentNote(state.queue[state.idx].q);
-  if (!state.locked) saveDraft(state.idx);
+  if (isStrictMockNow()) judgeStrict(true);
+  else if (!state.locked) saveDraft(state.idx);
   state.idx--;
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
+function mockKindRank(kind) {
+  if (kind === "essay") return 2;
+  if (kind === "fill") return 1;
+  return 0; // choice / multi
+}
+function sortMockQuestions(list) {
+  // 稳定排序：题型分组，组内顺序由调用前的随机/原序决定
+  return list.slice().sort((a, b) => mockKindRank(a.kind) - mockKindRank(b.kind));
+}
 function startMock() {
   const countRaw = Number($("#mockCount").value) || 0;
   const minutes = Math.max(0, Number($("#mockMinutes").value) || 0);
@@ -3743,6 +4010,8 @@ function startMock() {
   const count = Math.min(countRaw || list.length, list.length);
   if (countRaw > list.length) alert("题量超过可用题数，已按全部 " + list.length + " 题抽取。");
   list = $("#mockOrder").value === "order" ? list.slice(0, count) : shuffle(list).slice(0, count);
+  list = sortMockQuestions(list);
+  if (state.mock && state.mock.timer) clearInterval(state.mock.timer);
   state.mock = {
     minutes, strict, essay: includeEssay,
     deadline: minutes ? Date.now() + minutes * 60000 : 0,
@@ -3767,8 +4036,6 @@ function updateMockPill() {
 }
 function finishMock() {
   if (!state.mock || state.mock.finished) return;
-  state.mock.finished = true;
-  if (state.mock.timer) clearInterval(state.mock.timer);
   const items = state.queue;
   let objN = 0, right = 0, wrong = 0, unanswered = 0, essayN = 0, essayDone = 0;
   items.forEach((it, i) => {
@@ -3779,6 +4046,9 @@ function finishMock() {
     else if (a && a.correct === false) wrong++;
     else unanswered++;
   });
+  if (unanswered > 0 && !window.confirm("还有 " + unanswered + " 道客观题未作答，确定现在交卷吗？")) return;
+  state.mock.finished = true;
+  if (state.mock.timer) clearInterval(state.mock.timer);
   const score = objN ? Math.round(right / objN * 100) : 0;
   const secs = Math.round((Date.now() - state.startAt) / 1000);
   const mm = Math.floor(secs / 60), ss = secs % 60;
@@ -3849,10 +4119,12 @@ document.querySelectorAll(".mode").forEach(b => {
 });
 
 $("#nextBtn").onclick = () => {
-  if (state.locked) next();
+  if (isStrictMockNow()) next();
+  else if (state.locked) next();
   else judge();
 };
 $("#prevBtn").onclick = prev;
+$("#reviseBtn").onclick = reviseCurrent;
 $("#quitBtn").onclick = () => { saveCurrentDraft(); backHome(); };
 $("#backTopBtn").onclick = () => { saveCurrentDraft(); backHome(); };
 
@@ -3864,11 +4136,13 @@ $("#backBtn").onclick = backHome;
 function backHome() {
   if (state.mock && state.mock.timer) clearInterval(state.mock.timer);
   state.mock = null;
-  document.body.classList.remove("in-quiz", "panel-open");
+  document.body.classList.remove("in-quiz", "panel-open", "in-mock");
   $("#mockResultModal").classList.remove("open");
   $("#quiz").classList.add("hidden");
   $("#result").classList.add("hidden");
+  $("#profile").classList.add("hidden");
   $("#setup").classList.remove("hidden");
+  setNav("home");
   renderSetup();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -4054,7 +4328,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     if (tag === "textarea" || ["tagInput", "goalInput", "mockCount", "mockMinutes"].indexOf(e.target.id) >= 0) return;  // 大题文本框保留换行，不回车提交
     e.preventDefault();
-    if (state.locked) { next(); return; }
+    if (isStrictMockNow() || state.locked) { next(); return; }
     const cur = state.queue[state.idx];
     if (cur && cur.q.kind === "fill") {
       if ($("#fillInput").value.trim()) judge();
@@ -4079,12 +4353,84 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-$("#fillInput").addEventListener("input", updateFillBtn);
+$("#fillInput").addEventListener("input", () => {
+  updateFillBtn();
+  if (isStrictMockNow()) { state.mockDirty = true; updateMockNext(); }
+});
+$("#essayInput").addEventListener("input", () => {
+  if (isStrictMockNow()) { state.mockDirty = true; updateMockNext(); }
+});
+
+
+/* ===== v2.2 底部导航 / 我的 / 首次指引 ===== */
+const LS_ONBOARD = "phy_mc_onboard_v1";
+const OB_STEPS = [
+  {t:"第一步：选科目和范围", h:"先选科目、题型、章节；顶部搜索可以跨科目找题干、知识点或题号。科目、题型和章节较多时会自动换行，上下滑动即可查看全部。"},
+  {t:"第二步：作答与修改", h:"选择题选好后点“确认作答”才判分。判分后可点“修改本题答案”重新作答；每日做题数按首次确认统计，反复修改不会重复计数。"},
+  {t:"第三步：错题与复习", h:"答错会自动进错题本，可在“我的”里设置连续答对 1/2/3 次移出。收藏、标签、薄弱考点、间隔复习都在“我的”和收藏筛选中。"},
+  {t:"第四步：模考、打印与备份", h:"模拟卷按“选择/多选 → 填空 → 大题”排序，答题卡可随时跳题，交卷前可修改。打印卷、纠错 CSV、备份导入导出、主题字号都集中在“我的”。"}
+];
+let obIndex = 0;
+function renderOb() {
+  const step = OB_STEPS[obIndex];
+  $("#obTitle").textContent = step.t;
+  $("#obBody").innerHTML = '<div class="ob-step on"><p>' + step.h + '</p></div>';
+  $("#obDots").innerHTML = OB_STEPS.map((_, i) => '<i class="' + (i === obIndex ? "on" : "") + '"></i>').join("");
+  $("#obNext").textContent = obIndex === OB_STEPS.length - 1 ? "开始刷题" : "下一步";
+}
+function openOnboard() { obIndex = 0; renderOb(); $("#onboardModal").classList.add("open"); }
+function closeOnboard() {
+  $("#onboardModal").classList.remove("open");
+  try { localStorage.setItem(LS_ONBOARD, "1"); } catch (e) {}
+}
+function setNav(name) {
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+}
+function showView(name) {
+  if (!$("#quiz").classList.contains("hidden")) return;
+  $("#setup").classList.toggle("hidden", name !== "home");
+  $("#profile").classList.toggle("hidden", name !== "me");
+  $("#result").classList.add("hidden");
+  setNav(name);
+  if (name === "me") { try { renderStats(); } catch (e) {} }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("[data-view]").forEach(b => {
+  b.onclick = () => showView(b.dataset.view);
+});
+document.querySelectorAll("[data-quick]").forEach(b => {
+  b.onclick = () => {
+    const q = b.dataset.quick;
+    if (q === "mock") {
+      showView("me");
+      setTimeout(() => { const el = $("#mockCount"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+      return;
+    }
+    showView("home");
+    setTimeout(() => {
+      const mode = document.querySelector('.mode[data-mode="' + q + '"]');
+      if (mode) mode.click();
+    }, 80);
+  };
+});
+$("#onboardReopen").onclick = openOnboard;
+$("#obSkip").onclick = closeOnboard;
+$("#obNext").onclick = () => {
+  if (obIndex < OB_STEPS.length - 1) { obIndex++; renderOb(); }
+  else closeOnboard();
+};
+$("#onboardModal").addEventListener("click", e => { if (e.target === $("#onboardModal")) closeOnboard(); });
+$("#panelSubmitBtn").onclick = () => finishMock();
+$("#mrRetry").onclick = () => {
+  $("#mockResultModal").classList.remove("open");
+  startMock();
+};
 
 /* 初始化 */
 state.shuffleOpts = $("#shuffleOpts").checked;
 window.addEventListener("beforeunload", saveCurrentDraft);
 renderSetup();
+if (!localStorage.getItem(LS_ONBOARD)) setTimeout(openOnboard, 600);
 
 // 页面一直开着时，到考试截止时间也自动下线当前科目
 setInterval(() => {
