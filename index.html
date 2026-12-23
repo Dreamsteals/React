@@ -107,6 +107,7 @@
   .switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
   .switch input:checked::after{transform:translateX(16px)}
   .linkbtn{background:none;border:none;color:var(--sub);font-size:12.5px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:0}
+  .linkbtn:disabled{opacity:.45;cursor:not-allowed;text-decoration:none}
 
   /* ---- 答题页 ---- */
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12.5px;color:var(--sub)}
@@ -523,6 +524,8 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .pq-ans{background:#f5f7fb;border-left:3px solid #2a5db0;padding:7px 10px;margin-top:8px;line-height:1.7}
   .pq-img{max-width:100%;max-height:300px;margin:6px 0}
   .pq-meta{font-size:11px;color:#666;margin-bottom:3px}
+  .pq-group{font-size:15px;font-weight:800;margin:16px 0 7px;padding-bottom:4px;border-bottom:2px solid #2a5db0;break-after:avoid-page}
+  .pq-group-sub{font-size:13px;color:#2a5db0;border-bottom:1px solid #bcd0f0}
 }
 
 
@@ -856,10 +859,24 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
             <button type="button" data-theme="dark">深色</button>
           </span>
         </div>
+        <div class="mock-grid print-grid" style="margin:12px 0 4px">
+          <div class="field full"><label for="printSubject">打印科目</label><select id="printSubject" aria-label="打印科目"></select></div>
+          <div class="field"><label for="printChapter">章节</label><select id="printChapter" aria-label="打印章节"></select></div>
+          <div class="field"><label for="printKind">题型</label>
+            <select id="printKind" aria-label="打印题型">
+              <option value="all">全部题型</option>
+              <option value="choice">选择题</option>
+              <option value="multi">多选题</option>
+              <option value="fill">填空题</option>
+              <option value="essay">大题</option>
+            </select>
+          </div>
+        </div>
+        <div class="mock-scope" id="printScopeMeta"></div>
         <div class="data-actions">
-          <button class="linkbtn" id="printCurBtn" type="button">打印当前筛选</button>
+          <button class="linkbtn" id="printCurBtn" type="button">打印题目</button>
           <button class="linkbtn" id="printWrongBtn" type="button">打印错题</button>
-          <button class="linkbtn" id="printAnsBtn" type="button">打印含答案版</button>
+          <button class="linkbtn" id="printAnsBtn" type="button">打印答案解析</button>
           <button class="linkbtn" id="corrExportBtn" type="button">导出纠错CSV</button>
           <button class="linkbtn" id="exportBtn" type="button">导出备份</button>
           <button class="linkbtn" id="importMergeBtn" type="button">合并导入</button>
@@ -2524,7 +2541,8 @@ const settings = Object.assign({
   font: "normal", theme: "light", dailyGoal: 40, wrongPolicy: "twice",
   mockSubject: "current", mockChapters: {},
   mockCount: 20, mockMinutes: 30, mockOrder: "random",
-  mockStrict: true, mockEssay: false
+  mockStrict: true, mockEssay: false,
+  printSubject: "current", printChapters: {}, printKind: "all"
 }, loadObj(LS_SETTINGS));
 let dailyStore   = loadObj(LS_DAILY);
 let favTagsStore = loadObj(LS_TAGS);
@@ -2783,10 +2801,132 @@ function closeLightbox() {
   if (img) img.src = "";
 }
 
-/* 打印卷 */
+/* 打印卷：v2.5 独立选择科目、章节、题型，并支持跨科/跨章分组 */
 const PRINT_LETTERS = ["A", "B", "C", "D", "E", "F"];
+const PRINT_KINDS = ["all", "choice", "multi", "fill", "essay"];
+let printRenderedSub = null;
+function printSubjectKey() {
+  const v = settings.printSubject;
+  if (v === "all") return "all";
+  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v)) return state.activeSub;
+  return v;
+}
+function printChapterOf(sub) {
+  if (sub === "all" || !SUBJECTS[sub]) return "all";
+  const saved = settings.printChapters && settings.printChapters[sub];
+  return (saved === "all" || SUBJECTS[sub].chapters.indexOf(saved) >= 0) ? saved : "all";
+}
+function printKindValue() {
+  return PRINT_KINDS.indexOf(settings.printKind) >= 0 ? settings.printKind : "all";
+}
+function printBaseQuestions() {
+  const sub = printSubjectKey();
+  const ch = printChapterOf(sub);
+  const kind = printKindValue();
+  return activeQuestions().filter(q => {
+    if (sub !== "all" && q.sub !== sub) return false;
+    if (sub !== "all" && ch !== "all" && q.ch !== ch) return false;
+    if (kind !== "all" && q.kind !== kind) return false;
+    return true;
+  });
+}
+function printWrongQuestions() {
+  return printBaseQuestions().filter(q => wrongSet.has(q.id));
+}
+function printScopeText() {
+  const sub = printSubjectKey();
+  const ch = printChapterOf(sub);
+  const kind = printKindValue();
+  const parts = [sub === "all" ? "全部科目" : SUBJECTS[sub].name];
+  if (sub !== "all" && ch !== "all") parts.push(ch);
+  if (kind !== "all") parts.push(KIND_LABEL[kind]);
+  return parts.join(" · ");
+}
+function printGroupMode() {
+  const sub = printSubjectKey();
+  if (sub === "all") return "sub-ch";
+  return printChapterOf(sub) === "all" ? "ch" : null;
+}
+function printTitle(wrongOnly, withAnswers) {
+  let title = printScopeText();
+  title += wrongOnly ? " · 错题卷" : (withAnswers ? " · 含答案解析卷" : " · 题目卷");
+  return title;
+}
+function updatePrintMeta() {
+  const meta = $("#printScopeMeta");
+  if (!meta) return;
+  const total = printBaseQuestions().length;
+  const wrongN = printBaseQuestions().filter(q => wrongSet.has(q.id)).length;
+  const curBtn = $("#printCurBtn"), ansBtn = $("#printAnsBtn"), wrongBtn = $("#printWrongBtn");
+  if (curBtn) curBtn.disabled = total === 0;
+  if (ansBtn) ansBtn.disabled = total === 0;
+  if (wrongBtn) wrongBtn.disabled = wrongN === 0;
+  if (total === 0) {
+    meta.className = "mock-scope warn";
+    meta.textContent = "当前打印范围没有题目，请调整科目、章节或题型。";
+    return;
+  }
+  meta.className = "mock-scope";
+  meta.innerHTML = "范围：<b>" + escapeHtml(printScopeText()) + "</b>；可打印 <b>" + total +
+    "</b> 题，其中错题 <b>" + wrongN + "</b> 题。";
+}
+function renderPrintControls() {
+  const subEl = $("#printSubject");
+  if (!subEl) return;
+  const currentName = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "";
+  const wanted = settings.printSubject || "current";
+  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted);
+  const value = (wanted === "all" || validConcrete) ? wanted : "current";
+  if (settings.printSubject !== value) { settings.printSubject = value; saveSettings(); }
+
+  const opts = subEl.options || [];
+  const expectedCount = Object.keys(SUBJECTS).length + 2;
+  const needRebuild = opts.length !== expectedCount ||
+    !opts[0] || opts[0].value !== "current" || !opts[1] || opts[1].value !== "all" ||
+    Object.keys(SUBJECTS).some(k => {
+      const opt = subEl.querySelector('option[value="' + k + '"]');
+      return !opt || opt.disabled !== !isExamOpen(k);
+    });
+  if (needRebuild) {
+    subEl.innerHTML =
+      '<option value="current">当前科目（' + escapeHtml(currentName) + '）</option>' +
+      '<option value="all">全部科目（跨科打印）</option>' +
+      Object.keys(SUBJECTS).map(k => {
+        const closed = !isExamOpen(k);
+        return '<option value="' + k + '"' + (closed ? ' disabled' : '') + '>' +
+          escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止）" : "") + "</option>";
+      }).join("");
+    printRenderedSub = null;
+  } else if (opts[0]) {
+    opts[0].textContent = "当前科目（" + currentName + "）";
+  }
+  subEl.value = value;
+
+  const chEl = $("#printChapter");
+  if (chEl) {
+    const sub = value === "all" ? "all" : (value === "current" ? state.activeSub : value);
+    if (printRenderedSub !== sub) {
+      if (sub === "all") {
+        chEl.disabled = true;
+        chEl.innerHTML = '<option value="all">全部章节（跨科目）</option>';
+      } else {
+        chEl.disabled = false;
+        chEl.innerHTML = '<option value="all">全部章节</option>' +
+          SUBJECTS[sub].chapters.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + "</option>").join("");
+      }
+      printRenderedSub = sub;
+    }
+    chEl.value = sub === "all" ? "all" : printChapterOf(sub);
+  }
+  const kindEl = $("#printKind");
+  if (kindEl) kindEl.value = printKindValue();
+  updatePrintMeta();
+}
 function answerPrintText(q, optOrder) {
-  if (q.kind === "essay") return escapeHtml(String(q.ans == null ? "" : q.ans)).replace(/\n/g, "<br>");
+  if (q.kind === "essay") {
+    const text = escapeHtml(String(q.ans == null ? "" : q.ans)).replace(/\n/g, "<br>");
+    return text || '<span style="color:#777">（开放题，未提供固定答案；可对照解析、课堂资料自评）</span>';
+  }
   if (q.kind === "fill") return escapeHtml(String(q.opts[q.ans] != null ? q.opts[q.ans] : (q.ans || "")));
   const order = optOrder || (q.opts || []).map((_, i) => i);
   if (Array.isArray(q.ans)) {
@@ -2798,36 +2938,54 @@ function answerPrintText(q, optOrder) {
   const oi = q.ans; const pos = order.indexOf(oi);
   return PRINT_LETTERS[pos < 0 ? oi : pos] + ". " + escapeHtml(q.opts[oi] || "");
 }
-function printQuestions(items, withAnswers, title) {
+function printQuestions(items, withAnswers, title, groupBy) {
   if (!items || !items.length) { alert("当前范围没有可打印的题目。"); return; }
   if (items.length > 160 && !confirm("将打印 " + items.length + " 道题，可能需要较多纸张。确定继续？")) return;
   const root = $("#printRoot");
+  const blocks = [];
+  let lastGroup = "";
+  items.forEach((it, idx) => {
+    const q = it.q, order = it.optOrder;
+    let groupHead = "";
+    if (groupBy) {
+      const key = groupBy === "sub-ch" ? (q.sub + "||" + q.ch) : (groupBy === "sub" ? q.sub : q.ch);
+      if (key !== lastGroup) {
+        lastGroup = key;
+        const subName = SUBJECTS[q.sub] ? SUBJECTS[q.sub].name : (q.sub || "");
+        if (groupBy === "sub-ch") {
+          groupHead = '<h2 class="pq-group">' + escapeHtml(subName) + " · " + escapeHtml(q.ch || "") + "</h2>";
+        } else if (groupBy === "sub") {
+          groupHead = '<h2 class="pq-group">' + escapeHtml(subName) + "</h2>";
+        } else {
+          groupHead = '<h3 class="pq-group pq-group-sub">' + escapeHtml(q.ch || "") + "</h3>";
+        }
+      }
+    }
+    let body = "";
+    if (q.img) body += '<img class="pq-img" src="' + q.img + '" alt="题图">';
+    body += '<div class="pq-q"><b>' + (idx + 1) + ".</b> " + q.q + "</div>";
+    if (q.kind === "choice" || q.kind === "multi") {
+      body += '<div class="pq-opts">' + (q.opts || []).map((orig, pos) => {
+        const oi = order ? order[pos] : pos;
+        const img = q.optImgs && q.optImgs[oi] ? '<img class="pq-img" style="max-height:120px" src="' + q.optImgs[oi] + '">' : "";
+        return "<div>" + PRINT_LETTERS[pos] + ". " + escapeHtml(String(q.opts[oi] || "")) + img + "</div>";
+      }).join("") + "</div>";
+    } else if (q.kind === "essay") {
+      body += '<div class="pq-essay"></div>';
+    }
+    if (withAnswers) {
+      body += '<div class="pq-ans"><b>答案：</b>' + answerPrintText(q, order) +
+        (q.ana ? '<br><b>解析：</b>' + escapeHtml(String(q.ana)).replace(/\n/g, "<br>") : "") +
+        (q.kp ? '<br><b>考点：</b>' + escapeHtml(q.kp) : "") + "</div>";
+    }
+    blocks.push(groupHead + '<section class="pq"><div class="pq-meta">' + escapeHtml(SUBJECTS[q.sub] ? SUBJECTS[q.sub].name : (q.sub || "")) +
+      " · " + escapeHtml(q.ch || "") + " · " + escapeHtml(KIND_LABEL[q.kind] || "") + " · " + escapeHtml(q.id) + "</div>" + body + "</section>");
+  });
   root.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:4px">' + escapeHtml(title || "刷题卷") + "</div>" +
     '<div class="pq-meta">共 ' + items.length + ' 题' + (withAnswers ? "（含答案解析）" : "（题目卷）") + " · 打印时间 " + new Date().toLocaleString("zh-CN") + "</div>" +
-    items.map((it, idx) => {
-      const q = it.q, order = it.optOrder;
-      let body = "";
-      if (q.img) body += '<img class="pq-img" src="' + q.img + '" alt="题图">';
-      body += '<div class="pq-q"><b>' + (idx + 1) + ".</b> " + q.q + "</div>";
-      if (q.kind === "choice" || q.kind === "multi") {
-        body += '<div class="pq-opts">' + (q.opts || []).map((orig, pos) => {
-          const oi = order ? order[pos] : pos;
-          const img = q.optImgs && q.optImgs[oi] ? '<img class="pq-img" style="max-height:120px" src="' + q.optImgs[oi] + '">' : "";
-          return "<div>" + PRINT_LETTERS[pos] + ". " + escapeHtml(String(q.opts[oi] || "")) + img + "</div>";
-        }).join("") + "</div>";
-      } else if (q.kind === "essay") {
-        body += '<div class="pq-essay"></div>';
-      }
-      if (withAnswers) {
-        body += '<div class="pq-ans"><b>答案：</b>' + answerPrintText(q, order) +
-          (q.ana ? '<br><b>解析：</b>' + escapeHtml(String(q.ana)).replace(/\n/g, "<br>") : "") +
-          (q.kp ? '<br><b>考点：</b>' + escapeHtml(q.kp) : "") + "</div>";
-      }
-      return '<section class="pq"><div class="pq-meta">' + escapeHtml(SUBJECTS[q.sub] ? SUBJECTS[q.sub].name : (q.sub || "")) +
-        " · " + escapeHtml(q.ch || "") + " · " + escapeHtml(KIND_LABEL[q.kind] || "") + " · " + escapeHtml(q.id) + "</div>" + body + "</section>";
-    }).join("");
+    blocks.join("");
   renderMath(root);
-  setTimeout(() => window.print(), 120);
+  if (typeof window.print === "function") setTimeout(() => window.print(), 120);
 }
 
 /* 备份与恢复：导出全部 phy_mc_* 本地数据；合并时按时间戳取较新记录，集合取并集 */
@@ -3276,6 +3434,7 @@ function renderSetup() {
         : "只做做错过的题，连续答对 2 次后移出；答错重新计数";
   }
   renderMockControls();
+  renderPrintControls();
   renderHomeEntries(n, doneIn, wrongIn, favIn, dueN);
   applySettingsUI();
   renderGoal();
@@ -4718,14 +4877,45 @@ document.addEventListener("keydown", e => {
 $("#noteToggle").onclick = toggleNotePreview;
 
 function printPool(wrongOnly, withAnswers, title) {
-  let list = pool();
+  let list = printBaseQuestions();
   if (wrongOnly) list = list.filter(q => wrongSet.has(q.id));
+  if (!list.length) {
+    alert(wrongOnly
+      ? "当前打印范围内没有错题；可调整科目、章节或题型，或先在刷题中收集错题。"
+      : "当前打印范围没有题目，请调整科目、章节或题型。");
+    return;
+  }
   const items = list.map(q => ({ q, optOrder: (q.opts || []).map((_, i) => i) }));
-  printQuestions(items, withAnswers, title);
+  printQuestions(items, withAnswers, title || printTitle(wrongOnly, withAnswers), printGroupMode());
 }
-$("#printCurBtn").onclick = () => printPool(false, false, SUBJECTS[state.activeSub].name + " · 当前筛选题目卷");
-$("#printWrongBtn").onclick = () => printPool(true, false, SUBJECTS[state.activeSub].name + " · 错题卷");
-$("#printAnsBtn").onclick = () => printPool(false, true, SUBJECTS[state.activeSub].name + " · 含答案解析卷");
+$("#printCurBtn").onclick = () => printPool(false, false);
+$("#printWrongBtn").onclick = () => printPool(true, false);
+$("#printAnsBtn").onclick = () => printPool(false, true);
+const printSubjectEl = $("#printSubject");
+if (printSubjectEl) printSubjectEl.onchange = () => {
+  let v = printSubjectEl.value;
+  if (v !== "current" && v !== "all" && (!SUBJECTS[v] || !isExamOpen(v))) v = "current";
+  settings.printSubject = v;
+  saveSettings();
+  printRenderedSub = null;
+  renderPrintControls();
+};
+const printChapterEl = $("#printChapter");
+if (printChapterEl) printChapterEl.onchange = () => {
+  const sub = printSubjectKey();
+  if (sub !== "all") {
+    settings.printChapters = settings.printChapters || {};
+    settings.printChapters[sub] = printChapterEl.value;
+  }
+  saveSettings();
+  updatePrintMeta();
+};
+const printKindEl = $("#printKind");
+if (printKindEl) printKindEl.onchange = () => {
+  settings.printKind = printKindEl.value;
+  saveSettings();
+  updatePrintMeta();
+};
 
 
 document.addEventListener("keydown", (e) => {
