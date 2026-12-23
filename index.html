@@ -448,8 +448,13 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 .mock-card h3{margin:0 0 5px;font-size:14px}
 .mock-card p{margin:0 0 10px;font-size:12.5px;color:var(--sub);line-height:1.65}
 .mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.mock-grid .field.full{grid-column:1/-1}
 .field label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:4px}
 .field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink);font-family:inherit}
+.field select:disabled{opacity:.62;cursor:not-allowed}
+.mock-scope{margin:-2px 0 10px;font-size:12px;line-height:1.65;color:var(--sub)}
+.mock-scope b{color:var(--brand);font-weight:700}
+.mock-scope.warn{color:#c0392b}
 .check-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink);margin:4px 0 12px}
 .check-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .pref-group{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);flex-wrap:wrap}
@@ -562,7 +567,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     .profile-hero .stat-grid{grid-template-columns:repeat(2,1fr)}
     .profile-hero .stat-cell:last-child{grid-column:1/-1}
     .mock-grid{grid-template-columns:1fr 1fr}
-    .mock-grid .field:first-child,.mock-grid .field:nth-child(2){}
+    .mock-grid .field.full,.mock-grid .mock-order-field{grid-column:1/-1}
     .modal.onboard{padding:18px 16px}
 
     /* v2.2 窄屏防溢出与“我的”页控件排布 */
@@ -816,14 +821,17 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       </div>
       <div class="mock-card">
         <h3>限时模拟卷</h3>
-        <p>按当前科目、题型与章节抽取题量；可倒计时。严格模式下交卷前不显示答案、解析和错题收录，交卷后统一评分并可回看解析。</p>
+        <p>可选择科目、章节和题量；默认抽取所选范围的选择、多选与填空题，勾选后可加入大题。严格模式下交卷前不显示答案、解析和错题收录，交卷后统一评分并可回看解析。</p>
         <div class="mock-grid">
-          <div class="field"><label for="mockCount">题量</label><input id="mockCount" type="number" min="1" max="500" value="20"></div>
-          <div class="field"><label for="mockMinutes">限时（分钟，0 为不限）</label><input id="mockMinutes" type="number" min="0" max="300" step="5" value="30"></div>
-          <div class="field"><label for="mockOrder">出题顺序</label>
+          <div class="field full"><label for="mockSubject">考试科目</label><select id="mockSubject" aria-label="考试科目"></select></div>
+          <div class="field full"><label for="mockChapter">章节范围</label><select id="mockChapter" aria-label="章节范围"></select></div>
+          <div class="field"><label for="mockCount">题量</label><input id="mockCount" type="number" min="1" max="500" value="20" inputmode="numeric"></div>
+          <div class="field"><label for="mockMinutes">限时（分钟，0 不限）</label><input id="mockMinutes" type="number" min="0" max="300" step="5" value="30" inputmode="numeric"></div>
+          <div class="field mock-order-field"><label for="mockOrder">出题顺序</label>
             <select id="mockOrder"><option value="random">随机打乱</option><option value="order">按原卷顺序</option></select>
           </div>
         </div>
+        <div class="mock-scope" id="mockScopeMeta" aria-live="polite"></div>
         <div class="check-row">
           <label><input type="checkbox" id="mockStrict" checked> 交卷前隐藏答案与解析（严格模考）</label>
           <label><input type="checkbox" id="mockEssay"> 包含大题（大题不自动评分，交卷后可自评）</label>
@@ -2513,7 +2521,10 @@ const LS_CORR      = "phy_mc_corr_v1";
 const LS_STREAK    = "phy_mc_wrong_streak_v1";
 
 const settings = Object.assign({
-  font: "normal", theme: "light", dailyGoal: 40, wrongPolicy: "twice"
+  font: "normal", theme: "light", dailyGoal: 40, wrongPolicy: "twice",
+  mockSubject: "current", mockChapters: {},
+  mockCount: 20, mockMinutes: 30, mockOrder: "random",
+  mockStrict: true, mockEssay: false
 }, loadObj(LS_SETTINGS));
 let dailyStore   = loadObj(LS_DAILY);
 let favTagsStore = loadObj(LS_TAGS);
@@ -3264,12 +3275,7 @@ function renderSetup() {
         ? "只做做错过的题，连续答对 3 次后移出；答错重新计数"
         : "只做做错过的题，连续答对 2 次后移出；答错重新计数";
   }
-  const mc = $("#mockCount");
-  if (mc) {
-    const n = pool().length;
-    mc.max = String(n);
-    if (n > 0 && Number(mc.value) > n) mc.value = String(Math.max(1, n));
-  }
+  renderMockControls();
   renderHomeEntries(n, doneIn, wrongIn, favIn, dueN);
   applySettingsUI();
   renderGoal();
@@ -4183,14 +4189,156 @@ function sortMockQuestions(list) {
   // 稳定排序：题型分组，组内顺序由调用前的随机/原序决定
   return list.slice().sort((a, b) => mockKindRank(a.kind) - mockKindRank(b.kind));
 }
+/* v2.4：模拟卷独立选择科目与章节，不再受首页题型/章节/搜索筛选影响 */
+let mockRenderedSub = null;
+function mockSubjectKey() {
+  const v = settings.mockSubject;
+  if (v === "all") return "all";
+  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v)) return state.activeSub;
+  return v;
+}
+function mockChapterOf(sub) {
+  if (sub === "all" || !SUBJECTS[sub]) return "all";
+  const saved = settings.mockChapters && settings.mockChapters[sub];
+  return (saved === "all" || SUBJECTS[sub].chapters.indexOf(saved) >= 0) ? saved : "all";
+}
+function mockScopeQuestions(includeEssay) {
+  const sub = mockSubjectKey();
+  const ch = mockChapterOf(sub);
+  return activeQuestions().filter(q => {
+    if (sub !== "all" && q.sub !== sub) return false;
+    if (sub !== "all" && ch !== "all" && q.ch !== ch) return false;
+    if (!includeEssay && q.kind === "essay") return false;
+    return true;
+  });
+}
+function mockKindCounts(list) {
+  const c = { choice: 0, multi: 0, fill: 0, essay: 0 };
+  list.forEach(q => { c[q.kind] = (c[q.kind] || 0) + 1; });
+  return c;
+}
+function mockScopeText() {
+  const sub = mockSubjectKey();
+  if (sub === "all") return "全部科目（跨科综合）";
+  const ch = mockChapterOf(sub);
+  return SUBJECTS[sub].name + (ch !== "all" ? " · " + ch : " · 全部章节");
+}
+function syncMockInputs() {
+  const count = $("#mockCount"), mins = $("#mockMinutes"), order = $("#mockOrder"),
+        strict = $("#mockStrict"), essay = $("#mockEssay");
+  if (count && document.activeElement !== count) count.value = settings.mockCount > 0 ? String(settings.mockCount) : "";
+  if (mins && document.activeElement !== mins) mins.value = String(settings.mockMinutes || 0);
+  if (order) order.value = settings.mockOrder === "order" ? "order" : "random";
+  if (strict) strict.checked = settings.mockStrict !== false;
+  if (essay) essay.checked = !!settings.mockEssay;
+}
+function renderMockControls() {
+  const subjectEl = $("#mockSubject");
+  if (!subjectEl) return;
+  const currentName = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "";
+  const wanted = settings.mockSubject || "current";
+  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted);
+  const value = (wanted === "all" || validConcrete) ? wanted : "current";
+  if (settings.mockSubject !== value) { settings.mockSubject = value; saveSettings(); }
+
+  const opts = subjectEl.options || [];
+  const expectedCount = Object.keys(SUBJECTS).length + 2;
+  const needRebuild = opts.length !== expectedCount ||
+    !opts[0] || opts[0].value !== "current" || !opts[1] || opts[1].value !== "all" ||
+    Object.keys(SUBJECTS).some(k => {
+      const opt = subjectEl.querySelector('option[value="' + k + '"]');
+      return !opt || opt.disabled !== !isExamOpen(k);
+    });
+  if (needRebuild) {
+    subjectEl.innerHTML =
+      '<option value="current">当前科目（' + escapeHtml(currentName) + '）</option>' +
+      '<option value="all">全部科目（跨科综合）</option>' +
+      Object.keys(SUBJECTS).map(k => {
+        const closed = !isExamOpen(k);
+        return '<option value="' + k + '"' + (closed ? ' disabled' : '') + '>' +
+          escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止）" : "") + "</option>";
+      }).join("");
+    mockRenderedSub = null;
+  } else if (opts[0]) {
+    opts[0].textContent = "当前科目（" + currentName + "）";
+  }
+  subjectEl.value = value;
+
+  const chapterEl = $("#mockChapter");
+  if (chapterEl) {
+    const sub = value === "all" ? "all" : (value === "current" ? state.activeSub : value);
+    if (mockRenderedSub !== sub) {
+      if (sub === "all") {
+        chapterEl.disabled = true;
+        chapterEl.innerHTML = '<option value="all">全部章节（跨科目）</option>';
+      } else {
+        chapterEl.disabled = false;
+        const chs = SUBJECTS[sub].chapters;
+        chapterEl.innerHTML = '<option value="all">全部章节</option>' +
+          chs.map(c => '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + "</option>").join("");
+      }
+      mockRenderedSub = sub;
+    }
+    chapterEl.value = sub === "all" ? "all" : mockChapterOf(sub);
+  }
+  syncMockInputs();
+  updateMockMeta();
+}
+function updateMockMeta() {
+  const meta = $("#mockScopeMeta"), btn = $("#mockStartBtn"), countEl = $("#mockCount");
+  if (!meta) return;
+  const essayEl = $("#mockEssay");
+  const includeEssay = !!(essayEl && essayEl.checked);
+  const all = mockScopeQuestions(true);
+  const objN = all.filter(q => q.kind !== "essay").length;
+  const essayN = all.length - objN;
+  const usable = includeEssay ? all.length : objN;
+  if (countEl) {
+    countEl.max = String(Math.max(1, usable || 1));
+    const raw = Number(countEl.value) || 0;
+    if (usable > 0 && raw > usable) countEl.value = String(usable);
+  }
+  const sub = mockSubjectKey();
+  const ch = mockChapterOf(sub);
+  const closedN = Object.keys(SUBJECTS).filter(k => !isExamOpen(k)).length;
+  if (usable <= 0) {
+    meta.className = "mock-scope warn";
+    let reason;
+    if (sub === "all") reason = "当前没有可抽取的开放科目题目";
+    else if (!isExamOpen(sub)) reason = "该科目已截止，不能组卷；可选择其他科目或“全部科目”。";
+    else if (ch !== "all" && objN === 0 && essayN > 0 && !includeEssay)
+      reason = "所选章节目前只有大题；勾选“包含大题”后即可组卷。";
+    else if (ch !== "all") reason = "所选章节在当前题型范围下没有题目，请更换章节、题型或勾选大题。";
+    else reason = "该科目在当前题型范围下没有题目，请勾选大题或更换科目。";
+    if (sub === "all" && closedN > 0) reason += "（" + closedN + " 个已截止科目已自动排除）";
+    meta.textContent = reason;
+    if (btn) btn.disabled = true;
+    return;
+  }
+  const raw = countEl ? (Number(countEl.value) || 0) : 0;
+  const want = raw > 0 ? Math.min(raw, usable) : usable;
+  const parts = ["客观题 " + objN + " 道"];
+  if (essayN > 0) parts.push("大题 " + essayN + " 道" + (includeEssay ? "" : "（未勾选）"));
+  if (sub === "all" && closedN > 0) parts.push(closedN + " 个已截止科目不计入");
+  meta.className = "mock-scope";
+  meta.innerHTML = "范围：<b>" + escapeHtml(mockScopeText()) + "</b>；可抽 <b>" + usable +
+    "</b> 题（" + parts.join("，") + "），本次将抽取 <b>" + want + "</b> 题。";
+  if (btn) btn.disabled = false;
+}
 function startMock() {
   const countRaw = Number($("#mockCount").value) || 0;
   const minutes = Math.max(0, Number($("#mockMinutes").value) || 0);
   const strict = $("#mockStrict").checked;
   const includeEssay = $("#mockEssay").checked;
-  let list = pool();
-  if (!includeEssay) list = list.filter(q => q.kind !== "essay");
-  if (!list.length) { alert("当前范围没有可用于模拟的题目；若要包含大题，请勾选“包含大题”。"); return; }
+  const sub = mockSubjectKey();
+  const chapter = mockChapterOf(sub);
+  let list = mockScopeQuestions(includeEssay);
+  if (!list.length) {
+    updateMockMeta();
+    const meta = $("#mockScopeMeta");
+    alert((meta && meta.textContent) ? meta.textContent : "当前范围没有可用于模拟的题目。");
+    return;
+  }
   const count = Math.min(countRaw || list.length, list.length);
   if (countRaw > list.length) alert("题量超过可用题数，已按全部 " + list.length + " 题抽取。");
   list = $("#mockOrder").value === "order" ? list.slice(0, count) : shuffle(list).slice(0, count);
@@ -4198,6 +4346,7 @@ function startMock() {
   if (state.mock && state.mock.timer) clearInterval(state.mock.timer);
   state.mock = {
     minutes, strict, essay: includeEssay,
+    scope: { sub, chapter, label: mockScopeText(), total: list.length, counts: mockKindCounts(list) },
     deadline: minutes ? Date.now() + minutes * 60000 : 0,
     timer: null, review: false, finished: false
   };
@@ -4213,37 +4362,60 @@ function updateMockPill() {
     const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
     pill.textContent = "模考剩余 " + m + ":" + String(s).padStart(2, "0");
     pill.className = "pill exam-pill" + (ms < 60000 ? " urgent" : "");
+    if (ms <= 0 && !state.mock.finished) {
+      pill.textContent = "时间到，正在交卷";
+      finishMock(true);
+      return;
+    }
   } else {
     pill.textContent = "模拟卷 · 不限时";
     pill.className = "pill exam-pill";
   }
 }
-function finishMock() {
+function finishMock(force) {
   if (!state.mock || state.mock.finished) return;
   const items = state.queue;
   let objN = 0, right = 0, wrong = 0, unanswered = 0, essayN = 0, essayDone = 0;
+  const kindStats = {};
+  const subN = {};
   items.forEach((it, i) => {
     const q = it.q, a = state.answered[i];
+    if (q.sub) subN[q.sub] = (subN[q.sub] || 0) + 1;
     if (q.kind === "essay") { essayN++; if (a) essayDone++; return; }
     objN++;
-    if (a && a.correct === true) right++;
+    if (!kindStats[q.kind]) kindStats[q.kind] = { n: 0, right: 0 };
+    kindStats[q.kind].n++;
+    if (a && a.correct === true) { right++; kindStats[q.kind].right++; }
     else if (a && a.correct === false) wrong++;
     else unanswered++;
   });
-  if (unanswered > 0 && !window.confirm("还有 " + unanswered + " 道客观题未作答，确定现在交卷吗？")) return;
+  if (!force && unanswered > 0 && !window.confirm("还有 " + unanswered + " 道客观题未作答，确定现在交卷吗？")) return;
   state.mock.finished = true;
   if (state.mock.timer) clearInterval(state.mock.timer);
   const score = objN ? Math.round(right / objN * 100) : 0;
   const secs = Math.round((Date.now() - state.startAt) / 1000);
   const mm = Math.floor(secs / 60), ss = secs % 60;
-  $("#mrTitle").textContent = "模拟卷已交卷";
+  const scope = state.mock.scope || {};
+  const kindRows = Object.keys(kindStats).filter(k => kindStats[k].n > 0).map(k => {
+    const s = kindStats[k];
+    return (KIND_LABEL[k] || k) + " " + s.right + "/" + s.n +
+      "（" + Math.round(s.right / s.n * 100) + "%）";
+  }).join(" · ");
+  const subDist = scope.sub === "all"
+    ? Object.keys(subN).map(k => (SUBJECTS[k] ? SUBJECTS[k].name : k) + " " + subN[k]).join("、")
+    : "";
+  $("#mrTitle").textContent = force ? "时间到，模拟卷已交卷" : "模拟卷已交卷";
   $("#mrBody").innerHTML =
+    (scope.label ? '<p style="margin:0 0 8px;color:var(--sub)">范围：<b>' + escapeHtml(scope.label) +
+      (scope.essay ? "（含大题）" : "") + "</b></p>" : "") +
     '<div class="score-wrap"><span class="score">' + score + '</span><small>分（客观题）</small></div>' +
     '<div class="stat-row">' +
       '<div class="stat"><div class="v">' + right + '</div><div class="l">答对</div></div>' +
       '<div class="stat"><div class="v">' + wrong + '</div><div class="l">答错</div></div>' +
       '<div class="stat"><div class="v">' + unanswered + '</div><div class="l">未答</div></div>' +
     '</div>' +
+    (kindRows ? '<p style="margin:12px 0 4px">分题型：<b>' + kindRows + "</b></p>" : "") +
+    (subDist ? '<p style="margin:4px 0;color:var(--sub)">科目构成：' + escapeHtml(subDist) + "</p>" : "") +
     '<p style="margin:12px 0 4px;color:var(--sub)">大题 ' + essayN + ' 道，已作答 ' + essayDone + ' 道（不自动评分，可在解析中对照参考答案并自评）。</p>' +
     '<p style="color:var(--sub)">用时 ' + mm + "′" + String(ss).padStart(2, "0") + '″。' +
     (unanswered ? "有 " + unanswered + " 道题未作答，已按未答处理。" : "") + '</p>';
@@ -4309,8 +4481,18 @@ $("#nextBtn").onclick = () => {
 };
 $("#prevBtn").onclick = prev;
 $("#reviseBtn").onclick = reviseCurrent;
-$("#quitBtn").onclick = () => { saveCurrentDraft(); backHome(); };
-$("#backTopBtn").onclick = () => { saveCurrentDraft(); backHome(); };
+function requestExitQuiz() {
+  if (state.mock && !state.mock.review && !state.mock.finished && state.queue.length) {
+    const msg = state.mock.strict
+      ? "模拟还未交卷；严格模考的作答不会保存，确定退出并放弃本次答卷吗？"
+      : "模拟还未交卷；当前作答会自动保存在本机，确定先退出吗？";
+    if (!window.confirm(msg)) return;
+  }
+  saveCurrentDraft();
+  backHome();
+}
+$("#quitBtn").onclick = requestExitQuiz;
+$("#backTopBtn").onclick = requestExitQuiz;
 
 $("#againBtn").onclick = () => {
   startRound(state.mode);
@@ -4430,6 +4612,48 @@ if (wrongPolicyEl) wrongPolicyEl.onchange = () => {
   settings.wrongPolicy = wrongPolicyEl.value; saveSettings(); renderSetup();
 };
 $("#mockStartBtn").onclick = startMock;
+const mockSubjectEl = $("#mockSubject");
+if (mockSubjectEl) mockSubjectEl.onchange = () => {
+  let v = mockSubjectEl.value;
+  if (v !== "current" && v !== "all" && (!SUBJECTS[v] || !isExamOpen(v))) v = "current";
+  settings.mockSubject = v;
+  saveSettings();
+  mockRenderedSub = null;
+  renderMockControls();
+};
+const mockChapterEl = $("#mockChapter");
+if (mockChapterEl) mockChapterEl.onchange = () => {
+  const sub = mockSubjectKey();
+  if (sub !== "all") {
+    settings.mockChapters = settings.mockChapters || {};
+    settings.mockChapters[sub] = mockChapterEl.value;
+  }
+  saveSettings();
+  updateMockMeta();
+};
+["mockCount", "mockMinutes"].forEach(id => {
+  const el = $("#" + id);
+  if (!el) return;
+  el.addEventListener("change", () => {
+    let v = Number(el.value) || 0;
+    v = Math.max(0, Math.min(id === "mockMinutes" ? 300 : 500, v));
+    if (v > 0) el.value = String(v);
+    else if (id === "mockMinutes") el.value = "0";
+    settings[id] = v;
+    saveSettings();
+    updateMockMeta();
+  });
+});
+const mockOrderEl = $("#mockOrder");
+if (mockOrderEl) mockOrderEl.onchange = () => { settings.mockOrder = mockOrderEl.value; saveSettings(); };
+const mockStrictEl = $("#mockStrict");
+if (mockStrictEl) mockStrictEl.onchange = () => { settings.mockStrict = mockStrictEl.checked; saveSettings(); };
+const mockEssayEl = $("#mockEssay");
+if (mockEssayEl) mockEssayEl.onchange = () => {
+  settings.mockEssay = mockEssayEl.checked;
+  saveSettings();
+  updateMockMeta();
+};
 $("#mrReview").onclick = reviewMock;
 $("#mrHome").onclick = () => { $("#mockResultModal").classList.remove("open"); backHome(); };
 
@@ -4549,7 +4773,7 @@ $("#essayInput").addEventListener("input", () => {
 /* ===== v2.2 底部导航 / 我的 / 首次指引 ===== */
 const LS_ONBOARD = "phy_mc_onboard_v1";
 const OB_STEPS = [
-  {t:"第一步：选科目和范围", h:"先选科目和题型；章节较多时收在“章节范围”里，点开即可筛选。顶部搜索能跨科目找题干、知识点或题号；错题、到期、收藏和限时模考可从首页卡片快速进入。"},
+  {t:"第一步：选科目和范围", h:"先选科目和题型；章节较多时收在“章节范围”里筛选。顶部搜索能跨科目找题干、知识点或题号；错题、到期、收藏和限时模考可从首页卡片快速进入，模考还能单独选择科目、章节、题量和时长。"},
   {t:"第二步：作答与修改", h:"选择题选好后点“确认作答”才判分。判分后可点“修改本题答案”重新作答；每日做题数按首次确认统计，反复修改不会重复计数。"},
   {t:"第三步：错题与复习", h:"答错会自动进错题本，可在“我的”里设置连续答对 1/2/3 次移出。收藏、标签、薄弱考点、间隔复习都在“我的”和收藏筛选中。"},
   {t:"第四步：模考、打印与备份", h:"模拟卷按“选择/多选 → 填空 → 大题”排序，答题卡可随时跳题，交卷前可修改。打印卷、纠错 CSV、备份导入导出、主题字号都集中在“我的”。"}
