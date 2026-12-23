@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>期末刷题</title>
+<script>(function(){try{var c=JSON.parse(localStorage.getItem("phy_mc_settings_v1")||"{}");var d=document.documentElement;if(c.theme)d.setAttribute("data-theme",c.theme);if(c.font)d.setAttribute("data-font",c.font);}catch(e){}})();</script>
 <style>
   :root{
     --bg:#f4f6fa; --card:#ffffff; --ink:#1b2430; --sub:#67748c;
@@ -220,6 +221,17 @@
     .hd h1{font-size:14.5px;letter-spacing:0}
     .hd .sub{font-size:10.5px;letter-spacing:.2px}
     main{padding:12px}
+    html,body{overflow-x:hidden}
+    .exam-schedule{font-size:12px}
+    .exam-item{display:block;margin-right:0;white-space:normal}
+    .stat-grid{grid-template-columns:repeat(2,1fr);gap:7px}
+    .stat-cell{min-width:0;padding:9px 4px}
+    .stat-cell .l{font-size:10.5px;line-height:1.3}
+    .stat-cell:last-child{grid-column:1/-1}
+    .topbar{flex-direction:column;align-items:stretch;gap:8px}
+    .topbar .left{min-width:0;flex:1 1 auto}
+    .topbar .right-actions{justify-content:flex-start;flex-wrap:wrap}
+    .exam-pill{white-space:normal;max-width:100%;text-align:left}
 
     .card{padding:16px 14px 14px;border-radius:12px}
     .card + .card{margin-top:12px}
@@ -321,6 +333,7 @@
   /* ===== v2.0：统计 / 搜索 / 备份 / 笔记自评 ===== */
   .stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 4px}
   @media(max-width:680px){.stat-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
   .stat-cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center}
   .stat-cell .v{font-size:18px;font-weight:700;color:var(--brand);line-height:1.25}
   .stat-cell .l{font-size:11px;color:var(--sub);margin-top:2px}
@@ -352,7 +365,161 @@
   .modes .mode:last-child{grid-column:1 / -1}
   .qgrid button.note{position:relative}
   .qgrid button.note::before{content:"";position:absolute;left:3px;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--warn)}
+.qgrid button.tagged{box-shadow:inset 0 0 0 2px var(--warn)}
   .srs-tag{font-size:10.5px;color:#8a6d1d;background:#fbf3dd;border:1px solid #ecd9a6;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+
+/* ===== v2.1：主题、目标、薄弱考点、标签、模考、打印、移动端抽屉 ===== */
+html[data-theme="dark"]{
+  --bg:#111827; --card:#1b2434; --ink:#e6edf7; --sub:#9aa8bf;
+  --line:#2b3850; --brand:#7aa7ff; --brand-soft:#223252;
+  --ok:#46d39a; --ok-soft:#173b31; --bad:#ff857d; --bad-soft:#432426;
+  --warn:#e8c468; --shadow:0 2px 12px rgba(0,0,0,.32);
+}
+html[data-theme="dark"] header{background:rgba(17,24,39,.92);border-color:var(--line)}
+html[data-theme="dark"] .hd .sub,html[data-theme="dark"] .exam-schedule,html[data-theme="dark"] .tip{color:var(--sub)}
+html[data-theme="dark"] .badge{background:var(--brand-soft);color:#b9d0ff}
+html[data-theme="dark"] .chip{background:var(--card);color:#c8d4e8;border-color:var(--line)}
+html[data-theme="dark"] .chip.on{background:var(--brand);color:#08111f}
+html[data-theme="dark"] .mode{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .mode .md{color:var(--sub)}
+html[data-theme="dark"] .mode .num{background:#243352;color:#b9d0ff}
+html[data-theme="dark"] .opt,html[data-theme="dark"] .fillbox input,html[data-theme="dark"] .essaybox textarea,
+html[data-theme="dark"] .note-textarea,html[data-theme="dark"] #searchInput,html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,html[data-theme="dark"] .modal textarea,html[data-theme="dark"] .modal input,
+html[data-theme="dark"] .qgrid button,html[data-theme="dark"] .panel,html[data-theme="dark"] .search-results,
+html[data-theme="dark"] .tag-pop,html[data-theme="dark"] .modal{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .opt:hover{background:#222f47}
+html[data-theme="dark"] .opt .k{background:#263550;color:#b9d0ff}
+html[data-theme="dark"] .opt.sel{background:#24365f;border-color:var(--brand)}
+html[data-theme="dark"] .qgrid button.done.ok{background:var(--ok-soft);color:var(--ok);border-color:#2c7a5e}
+html[data-theme="dark"] .qgrid button.done.bad{background:var(--bad-soft);color:var(--bad);border-color:#8a3d3a}
+html[data-theme="dark"] .qgrid button.fav::after{color:var(--warn)}
+html[data-theme="dark"] .fb,html[data-theme="dark"] .essay-ans,html[data-theme="dark"] .note-box,
+html[data-theme="dark"] .goal-bar,html[data-theme="dark"] .weak-box,html[data-theme="dark"] .mock-card,
+html[data-theme="dark"] .stat-cell,html[data-theme="dark"] .stat{background:#182235;border-color:var(--line)}
+html[data-theme="dark"] .fb.good{background:var(--ok-soft);border-color:#2c7a5e}
+html[data-theme="dark"] .fb.bad{background:var(--bad-soft);border-color:#8a3d3a}
+html[data-theme="dark"] .essay-ans{background:#1e2c49;border-color:#33486f}
+html[data-theme="dark"] .exam-pill{background:#223252;color:#b9d0ff}
+html[data-theme="dark"] .exam-pill.urgent{background:#432426;color:#ffb4ae}
+html[data-theme="dark"] .exam-pill.done{background:#222b3d;color:#9aa8bf}
+html[data-theme="dark"] .pill{background:#223252;color:#b9d0ff}
+html[data-theme="dark"] .qfig img,html[data-theme="dark"] .opt .v img{background:#fff}
+html[data-theme="dark"] .srs-tag{background:#3a3119;color:#e8c468;border-color:#6b5726}
+html[data-theme="dark"] .wl-item{color:#c8d4e8;border-color:#28354d}
+html[data-theme="dark"] .kbd{background:#22304a;color:#c8d4e8;border-color:#3a4a68}
+html[data-theme="dark"] .goal-track,html[data-theme="dark"] .bar{background:#2a3852}
+
+html[data-font="lg"] body{font-size:16px}
+html[data-font="xl"] body{font-size:17px}
+html[data-font="lg"] .qtext{font-size:17px}
+html[data-font="xl"] .qtext{font-size:18.5px}
+html[data-font="lg"] .opt,html[data-font="lg"] .fb,html[data-font="lg"] .essay-ans,html[data-font="lg"] .note-textarea{font-size:14.6px}
+html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-ans,html[data-font="xl"] .note-textarea{font-size:15.6px}
+
+.iconbtn{
+  border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;
+  padding:5px 10px;font-size:11.5px;line-height:1.4;cursor:pointer;font-family:inherit;white-space:nowrap;
+}
+.iconbtn:hover{color:var(--brand);border-color:var(--brand)}
+.iconbtn.on{color:#fff;background:var(--brand);border-color:var(--brand)}
+.topbar .right-actions{position:relative;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.goal-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 2px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--brand-soft),transparent)}
+.goal-main{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.goal-sub{font-size:11.5px;color:var(--sub);margin-top:1px}
+.goal-track{flex:1 1 150px;min-width:130px;height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.goal-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--ok),#58d6a4);transition:width .3s}
+.goal-input{width:64px;border:1px solid var(--line);border-radius:8px;padding:5px 7px;font-size:12px;background:var(--card);color:var(--ink);font-family:inherit}
+.weak-box{margin:12px 0 2px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.weak-title{font-size:13px;font-weight:700;margin:0 0 9px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.weak-list{display:flex;flex-direction:column;gap:7px}
+.weak-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.weak-name{flex:1 1 180px;min-width:0;font-size:12.8px;font-weight:600;color:var(--ink);text-align:left;border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.weak-meta{font-size:11px;color:var(--sub);white-space:nowrap}
+.weak-bar{flex:0 0 90px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.weak-bar i{display:block;height:100%;background:var(--bad);border-radius:99px}
+.weak-go{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px;font-size:11.5px;cursor:pointer;color:var(--brand);font-family:inherit}
+.weak-empty{font-size:12px;color:var(--sub)}
+.fav-tag-filter{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0 0}
+.fav-tag-filter .ft-label{font-size:12px;color:var(--sub)}
+.tag-pill{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit}
+.tag-pill.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mock-card{margin-top:12px;border:1px solid #d7e4fb;border-radius:14px;padding:14px 15px;background:linear-gradient(135deg,#f5f9ff,#edf4ff)}
+.mock-card h3{margin:0 0 5px;font-size:14px}
+.mock-card p{margin:0 0 10px;font-size:12.5px;color:var(--sub);line-height:1.65}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.field label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:4px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;background:#fff;color:var(--ink);font-family:inherit}
+.check-row{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink);margin:4px 0 12px}
+.check-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pref-group{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--sub);padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--brand);color:#fff}
+.note-tools{display:flex;justify-content:flex-end;margin:7px 0 0}
+.note-preview{margin-top:8px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;line-height:1.75;background:var(--card);color:var(--ink);word-break:break-word;min-height:48px}
+.note-preview:empty::before{content:"暂无笔记";color:var(--sub)}
+.tag-pop{position:absolute;right:0;top:calc(100% + 7px);z-index:55;width:270px;max-width:86vw;border:1px solid var(--line);border-radius:13px;box-shadow:0 16px 38px rgba(23,43,77,.2);padding:12px;background:var(--card);display:none;text-align:left}
+.tag-pop.open{display:block}
+.tag-pop .tp-title{font-size:12px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.tag-pop input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;background:var(--card);color:var(--ink);font-family:inherit}
+.tag-suggest{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.tag-suggest button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 9px;font-size:11.5px;color:var(--sub);cursor:pointer;font-family:inherit}
+.tag-current{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag-current .tg{display:inline-flex;align-items:center;gap:5px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:3px 6px 3px 10px;font-size:11.5px}
+.tag-current .tg button{border:0;background:none;color:inherit;cursor:pointer;font-size:13px;line-height:1;padding:0}
+.modal-mask{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-mask.open{display:flex}
+.modal{width:100%;max-width:470px;max-height:88vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal h3{margin:0 0 12px;font-size:16px}
+.modal .modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
+.modal textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;line-height:1.7;font-family:inherit;resize:vertical;background:var(--card);color:var(--ink)}
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.84);display:none;align-items:center;justify-content:center;padding:26px;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:95vw;max-height:91vh;border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+#lightbox .lb-x{position:absolute;right:18px;top:12px;color:#fff;font-size:34px;line-height:1;border:0;background:none;cursor:pointer}
+#panelMask{display:none;position:fixed;inset:0;z-index:43;background:rgba(15,23,42,.42)}
+#qPanel .panel-handle{display:none}
+#panelToggle{display:none}
+@media(max-width:600px){
+  #panelToggle{display:inline-flex}
+  body.in-quiz #quiz{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+  #quiz .actions{
+    position:fixed;left:0;right:0;bottom:0;z-index:36;margin:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    box-shadow:0 -6px 20px rgba(23,43,77,.10);
+  }
+  html[data-theme="dark"] #quiz .actions{background:rgba(27,36,52,.97)}
+  #quitBtn{display:none}
+  #qPanel{
+    position:fixed!important;left:0;right:0;bottom:0;top:auto!important;max-height:74vh;overflow:auto;
+    border-radius:18px 18px 0 0;z-index:45;transform:translateY(112%);transition:transform .26s ease;
+    padding:14px 14px calc(18px + env(safe-area-inset-bottom));
+  }
+  body.panel-open #qPanel{transform:translateY(0)}
+  body.panel-open #panelMask{display:block}
+  #qPanel .panel-handle{display:block;width:42px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 10px}
+  .goal-bar{gap:9px;padding:10px 12px}
+  .goal-track{flex-basis:100%;order:3}
+}
+/* 打印：只输出题目/答案，隐藏所有操作界面 */
+#printRoot{display:none}
+@media print{
+  body{background:#fff!important;padding:0!important}
+  body *{visibility:hidden}
+  #printRoot,#printRoot *{visibility:visible}
+  #printRoot{display:block!important;position:absolute;left:0;top:0;width:100%;color:#000}
+  .pq{break-inside:avoid-page;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #ddd}
+  .pq-head{font-weight:700;margin-bottom:5px}
+  .pq-q{line-height:1.7;margin:4px 0 7px}
+  .pq-opts{margin:4px 0 0;padding-left:20px;line-height:1.8}
+  .pq-fillline{display:inline-block;min-width:120px;border-bottom:1px solid #333;height:1.2em;vertical-align:bottom}
+  .pq-essay{min-height:90px;border-bottom:1px dashed #999;margin-top:8px}
+  .pq-ans{background:#f5f7fb;border-left:3px solid #2a5db0;padding:7px 10px;margin-top:8px;line-height:1.7}
+  .pq-img{max-width:100%;max-height:300px;margin:6px 0}
+  .pq-meta{font-size:11px;color:#666;margin-bottom:3px}
+}
+
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 </head>
@@ -376,6 +543,17 @@
       <p class="d" id="heroDesc">题库加载中…</p>
   <p class="exam-schedule" id="examSchedule"></p>
       <div class="stat-grid" id="statsGrid"></div>
+      <div class="goal-bar" id="goalBar">
+        <div>
+          <div class="goal-main" id="goalText">今日 0 / 40 题</div>
+          <div class="goal-sub" id="weekText">本周已练 0 天</div>
+        </div>
+        <div class="goal-track"><i class="goal-fill" id="goalFill"></i></div>
+        <label class="goal-sub" style="display:flex;align-items:center;gap:5px;white-space:nowrap">每日
+          <input class="goal-input" id="goalInput" type="number" min="5" max="300" step="5" value="40">题
+        </label>
+      </div>
+      <div class="weak-box hidden" id="weakBox"></div>
       <div class="search-box">
         <input id="searchInput" type="search" autocomplete="off" placeholder="搜索题干 / 答案 / 知识点 / 来源 / 题号，可跨科目练习">
         <div class="search-results hidden" id="searchResults"></div>
@@ -422,10 +600,54 @@
           <div class="md" id="md-due">按记忆曲线排期，答错的题当天优先；客观题判分后自动更新</div>
         </button>
       </div>
+      <div class="policy-bar" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--sub)">
+        <label style="display:flex;align-items:center;gap:6px">错题移出规则
+          <select id="wrongPolicy" style="border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card);color:var(--ink);font-family:inherit">
+            <option value="once">答对 1 次即移出</option>
+            <option value="twice" selected>连续答对 2 次移出</option>
+            <option value="three">连续答对 3 次移出</option>
+          </select>
+        </label>
+        <span>在“错题重练”中达到连续答对次数后自动移出错题本；答错会重新计数。</span>
+      </div>
+      <div class="fav-tag-filter hidden" id="favTagFilter"></div>
+
+      <div class="mock-card">
+        <h3>限时模拟卷</h3>
+        <p>按当前科目、题型与章节抽取题量；可倒计时。严格模式下交卷前不显示答案、解析和错题收录，交卷后统一评分并可回看解析。</p>
+        <div class="mock-grid">
+          <div class="field"><label for="mockCount">题量</label><input id="mockCount" type="number" min="1" max="500" value="20"></div>
+          <div class="field"><label for="mockMinutes">限时（分钟，0 为不限）</label><input id="mockMinutes" type="number" min="0" max="300" step="5" value="30"></div>
+          <div class="field"><label for="mockOrder">出题顺序</label>
+            <select id="mockOrder"><option value="random">随机打乱</option><option value="order">按原卷顺序</option></select>
+          </div>
+        </div>
+        <div class="check-row">
+          <label><input type="checkbox" id="mockStrict" checked> 交卷前隐藏答案与解析（严格模考）</label>
+          <label><input type="checkbox" id="mockEssay"> 包含大题（大题不自动评分，交卷后可自评）</label>
+        </div>
+        <button class="btn primary small" id="mockStartBtn" type="button">开始模拟</button>
+      </div>
 
       <div class="opt-line">
         <label class="switch"><input type="checkbox" id="shuffleOpts"><span>打乱选项顺序</span></label>
+        <div class="pref-group">
+          <span>字号</span>
+          <span class="seg" id="fontSeg">
+            <button type="button" data-font="normal" class="on">标准</button>
+            <button type="button" data-font="lg">大</button>
+            <button type="button" data-font="xl">特大</button>
+          </span>
+          <span class="seg" id="themeSeg">
+            <button type="button" data-theme="light" class="on">浅色</button>
+            <button type="button" data-theme="dark">深色</button>
+          </span>
+        </div>
         <div class="data-actions">
+          <button class="linkbtn" id="printCurBtn" type="button">打印当前筛选</button>
+          <button class="linkbtn" id="printWrongBtn" type="button">打印错题</button>
+          <button class="linkbtn" id="printAnsBtn" type="button">打印含答案版</button>
+          <button class="linkbtn" id="corrExportBtn" type="button">导出纠错CSV</button>
           <button class="linkbtn" id="exportBtn" type="button">导出备份</button>
           <button class="linkbtn" id="importMergeBtn" type="button">合并导入</button>
           <button class="linkbtn" id="importReplaceBtn" type="button">覆盖恢复</button>
@@ -447,9 +669,18 @@
         <span class="pill" id="qChapter">静电场</span>
         <span class="pill exam-pill" id="examPill"></span>
       </div>
-      <div>
+      <div class="right-actions">
+        <button class="iconbtn" id="panelToggle" type="button">题号</button>
+        <button class="iconbtn" id="tagBtn" type="button" title="给本题加标签">🏷 标签</button>
+        <button class="iconbtn" id="corrBtn" type="button" title="报告题目或答案问题">纠错</button>
         <button class="fav" id="favBtn" title="收藏本题">★</button>
-        <span id="accText" style="margin-left:6px">正确 0</span>
+        <span id="accText" style="margin-left:2px">正确 0</span>
+        <div class="tag-pop" id="tagPop">
+          <div class="tp-title">本题标签（回车添加，可用于收藏筛选）</div>
+          <input id="tagInput" type="text" maxlength="12" placeholder="如：易混 / 公式 / 必背">
+          <div class="tag-suggest" id="tagSuggest"></div>
+          <div class="tag-current" id="tagCurrent"></div>
+        </div>
       </div>
     </div>
     <div class="bar"><i id="barFill" style="width:0%"></i></div>
@@ -472,6 +703,10 @@
           <div class="note-box hidden" id="noteBox">
             <details id="noteDetails" open>
               <summary><span>我的笔记 / 大题自评</span><span class="note-saved" id="noteSaved"></span></summary>
+              <div class="note-tools">
+                <button type="button" class="linkbtn" id="noteToggle">切换到公式预览</button>
+              </div>
+              <div id="notePreview" class="note-preview hidden"></div>
               <textarea id="noteInput" class="note-textarea" placeholder="记录思路、易错点、公式推导；内容自动保存在本机浏览器，换设备请先导出备份。"></textarea>
               <div class="self-row" id="selfRow">
                 <label>自评得分（0–100，选填）
@@ -489,7 +724,8 @@
           </div>
         </div>
       </div>
-      <aside class="panel">
+      <aside class="panel" id="qPanel">
+        <div class="panel-handle"></div>
         <h3>题目选择</h3>
         <div class="panel-meta" id="panelMeta"></div>
         <div class="qgrid" id="qgrid"></div>
@@ -520,6 +756,42 @@
     </div>
   </section>
 </main>
+
+<div id="panelMask"></div>
+<div class="modal-mask" id="corrModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="报告题目问题">
+    <h3>报告题目问题</h3>
+    <div class="field" style="margin-bottom:10px">
+      <label for="corrType">问题类型</label>
+      <select id="corrType">
+        <option>答案或解析有误</option>
+        <option>题干文字有误</option>
+        <option>图片/公式显示异常</option>
+        <option>选项缺失或重复</option>
+        <option>其他问题</option>
+      </select>
+    </div>
+    <textarea id="corrText" placeholder="请写清你的疑问、正确思路或建议修改内容；记录保存在本机，可导出 CSV 后发给我核对。"></textarea>
+    <div class="modal-actions">
+      <button class="btn ghost small" id="corrCancel" type="button">取消</button>
+      <button class="btn primary small" id="corrSave" type="button">保存记录</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="mockResultModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="模拟卷结果">
+    <h3 id="mrTitle">模拟卷已交卷</h3>
+    <div id="mrBody" style="font-size:13.5px;line-height:1.8"></div>
+    <div class="modal-actions">
+      <button class="btn ghost small" id="mrHome" type="button">返回首页</button>
+      <button class="btn primary small" id="mrReview" type="button">查看解析</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" aria-hidden="true"><button class="lb-x" id="lbClose" type="button">×</button><img id="lbImg" alt="放大图片"></div>
+<div id="printRoot"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
@@ -1996,6 +2268,322 @@ const isDue = (qid) => {
 };
 const dueCountIn = (list) => list.filter(q => isDue(q.id)).length;
 
+/* =========================================================
+   v2.1：设置 / 每日目标 / 错题连对 / 收藏标签 / 纠错
+   ========================================================= */
+const LS_SETTINGS = "phy_mc_settings_v1";
+const LS_DAILY     = "phy_mc_daily_v1";
+const LS_TAGS      = "phy_mc_fav_tags_v1";
+const LS_CORR      = "phy_mc_corr_v1";
+const LS_STREAK    = "phy_mc_wrong_streak_v1";
+
+const settings = Object.assign({
+  font: "normal", theme: "light", dailyGoal: 40, wrongPolicy: "twice"
+}, loadObj(LS_SETTINGS));
+let dailyStore   = loadObj(LS_DAILY);
+let favTagsStore = loadObj(LS_TAGS);
+let wrongStreak  = loadObj(LS_STREAK);
+let corrStore    = [];
+try { const arr = JSON.parse(localStorage.getItem(LS_CORR) || "[]"); if (Array.isArray(arr)) corrStore = arr; } catch (e) { corrStore = []; }
+
+function saveSettings() { saveObj(LS_SETTINGS, settings); }
+function applySettingsUI() {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", settings.theme || "light");
+  root.setAttribute("data-font", settings.font || "normal");
+  document.querySelectorAll("#fontSeg button").forEach(b => b.classList.toggle("on", b.dataset.font === settings.font));
+  document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("on", b.dataset.theme === settings.theme));
+  const wp = $("#wrongPolicy"); if (wp) wp.value = settings.wrongPolicy || "twice";
+  const gi = $("#goalInput");
+  if (gi && document.activeElement !== gi) gi.value = settings.dailyGoal || 40;
+}
+const dayKey = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function bumpDaily(correct) {
+  const k = dayKey(new Date());
+  const row = dailyStore[k] || { done: 0, right: 0 };
+  row.done += 1;
+  if (correct === true) row.right += 1;
+  dailyStore[k] = row;
+  saveObj(LS_DAILY, dailyStore);
+  renderGoal();
+}
+function weekDays() {
+  let n = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const r = dailyStore[dayKey(d)];
+    if (r && r.done > 0) n++;
+  }
+  return n;
+}
+function renderGoal() {
+  const k = dayKey(new Date());
+  const r = dailyStore[k] || { done: 0, right: 0 };
+  const goal = Math.max(5, Number(settings.dailyGoal) || 40);
+  const text = $("#goalText"); if (text) text.textContent = "今日 " + r.done + " / " + goal + " 题" + (r.right ? " · 客观正确 " + r.right : "");
+  const wk = $("#weekText"); if (wk) wk.textContent = "本周已练 " + weekDays() + " 天";
+  const fill = $("#goalFill"); if (fill) fill.style.width = Math.min(100, Math.round(r.done / goal * 100)) + "%";
+}
+
+function wrongThreshold() {
+  if (settings.wrongPolicy === "once") return 1;
+  if (settings.wrongPolicy === "three") return 3;
+  return 2;
+}
+function bumpWrongStreak(qid, correct) {
+  if (correct) wrongStreak[qid] = (wrongStreak[qid] || 0) + 1;
+  else wrongStreak[qid] = 0;
+  saveObj(LS_STREAK, wrongStreak);
+}
+function removeWrongIfMastered(qid) {
+  const th = wrongThreshold();
+  if ((wrongStreak[qid] || 0) >= th) {
+    wrongSet.delete(qid);
+    delete wrongStreak[qid];
+    save(LS_WRONG, wrongSet);
+    saveObj(LS_STREAK, wrongStreak);
+    return true;
+  }
+  return false;
+}
+
+/* 收藏标签 */
+function favTagsOf(qid) {
+  const a = favTagsStore[qid];
+  return Array.isArray(a) ? a : [];
+}
+function setFavTags(qid, tags) {
+  tags = Array.from(new Set(tags.map(t => String(t || "").trim()).filter(Boolean).slice(0, 8)));
+  if (tags.length) favTagsStore[qid] = tags;
+  else delete favTagsStore[qid];
+  saveObj(LS_TAGS, favTagsStore);
+}
+function allFavTagNames() {
+  const set = new Set();
+  Object.keys(favTagsStore).forEach(id => favTagsOf(id).forEach(t => set.add(t)));
+  return Array.from(set).sort((a, b) => a.localeCompare(b, "zh"));
+}
+function currentFavPool() {
+  return pool().filter(q => favSet.has(q.id));
+}
+function renderFavTagFilter() {
+  const box = $("#favTagFilter");
+  if (!box) return;
+  const names = new Set();
+  currentFavPool().forEach(q => favTagsOf(q.id).forEach(t => names.add(t)));
+  const arr = Array.from(names).sort((a, b) => a.localeCompare(b, "zh"));
+  if (state.favTag && !arr.includes(state.favTag)) state.favTag = "";
+  if (!arr.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  box.classList.remove("hidden");
+  box.innerHTML = '<span class="ft-label">按标签筛选：</span>' +
+    '<button type="button" class="tag-pill' + (!state.favTag ? " on" : "") + '" data-tag="">全部</button>' +
+    arr.map(t => '<button type="button" class="tag-pill' + (state.favTag === t ? " on" : "") + '" data-tag="' + escapeHtml(t) + '">' + escapeHtml(t) + "</button>").join("");
+  box.querySelectorAll(".tag-pill").forEach(b => b.onclick = () => {
+    state.favTag = b.dataset.tag || "";
+    renderSetup();
+  });
+}
+function renderTagPop(q) {
+  const cur = $("#tagCurrent"), sug = $("#tagSuggest");
+  if (!q || !cur || !sug) return;
+  const tags = favTagsOf(q.id);
+  cur.innerHTML = tags.length
+    ? tags.map(t => '<span class="tg">' + escapeHtml(t) + '<button type="button" data-del="' + escapeHtml(t) + '" title="删除">×</button></span>').join("")
+    : '<span class="goal-sub">还没有标签</span>';
+  const used = new Set(tags);
+  const suggest = allFavTagNames().filter(t => !used.has(t)).slice(0, 8);
+  sug.innerHTML = suggest.length
+    ? suggest.map(t => '<button type="button" data-add="' + escapeHtml(t) + '">' + escapeHtml(t) + "</button>").join("")
+    : '<span class="goal-sub">暂无常用标签</span>';
+  cur.querySelectorAll("button[data-del]").forEach(b => b.onclick = () => {
+    setFavTags(q.id, favTagsOf(q.id).filter(t => t !== b.dataset.del));
+    renderTagPop(q); renderPanel(); renderFavTagFilter();
+  });
+  sug.querySelectorAll("button[data-add]").forEach(b => b.onclick = () => {
+    setFavTags(q.id, favTagsOf(q.id).concat(b.dataset.add));
+    renderTagPop(q); renderPanel(); renderFavTagFilter();
+  });
+}
+function addCurrentTag() {
+  const input = $("#tagInput");
+  const q = state.queue[state.idx] ? state.queue[state.idx].q : null;
+  if (!input || !q) return;
+  const raw = input.value;
+  raw.split(/[,，;；\n]/).map(x => x.trim()).filter(Boolean).forEach(t => {
+    setFavTags(q.id, favTagsOf(q.id).concat(t));
+  });
+  input.value = "";
+  renderTagPop(q); renderPanel(); renderFavTagFilter();
+}
+
+/* 纠错记录 */
+function addCorrection(rec) {
+  corrStore.push(Object.assign({ ts: Date.now() }, rec));
+  try { localStorage.setItem(LS_CORR, JSON.stringify(corrStore)); } catch (e) {}
+}
+function downloadText(filename, text, mime) {
+  const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function exportCorrectionsCSV() {
+  if (!corrStore.length) { alert("还没有纠错记录。答题时点右上角「纠错」即可记录。"); return; }
+  const cell = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/\r?\n/g, " ") + '"';
+  const rows = [["时间", "科目", "章节", "题号", "类型", "说明", "题干"]];
+  corrStore.forEach(c => {
+    const d = new Date(c.ts);
+    const time = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " +
+      String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    rows.push([time, c.sub, c.ch, c.qid, c.type, c.text, c.qtext]);
+  });
+  downloadText("题目纠错记录.csv", "﻿" + rows.map(r => r.map(cell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+}
+
+/* 薄弱知识点：按 kp 拆分、统计当前科目最新作答 */
+function splitKp(kp) {
+  return String(kp || "")
+    .replace(/\$[^$]*\$/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .split(/[、，,；;\/\n]+/)
+    .map(x => x.replace(/^[\s“"‘’'（）()]+|[\s“"‘’'（）()]+$/g, "").replace(/\s+/g, " "))
+    .filter(x => x && x.length <= 24);
+}
+function kpMatch(q, token) {
+  if (!token) return false;
+  const parts = splitKp(q.kp);
+  return parts.some(p => p === token || p.indexOf(token) >= 0 || token.indexOf(p) >= 0);
+}
+function weakRows() {
+  const map = new Map();
+  QUESTIONS.forEach(q => {
+    if (q.sub !== state.activeSub || !isExamOpen(q.sub)) return;
+    const rec = progRec(q.sub, q.id);
+    const wrong = rec && rec.correct === false;
+    const done = !!rec;
+    splitKp(q.kp).forEach(t => {
+      const o = map.get(t) || { kp: t, total: 0, done: 0, right: 0, wrong: 0 };
+      o.total++;
+      if (done) o.done++;
+      if (rec && rec.correct === true) o.right++;
+      if (wrong) o.wrong++;
+      map.set(t, o);
+    });
+  });
+  return Array.from(map.values())
+    .filter(o => o.wrong > 0)
+    .sort((a, b) => b.wrong - a.wrong || (a.right / Math.max(1, a.done)) - (b.right / Math.max(1, b.done)) || b.total - a.total)
+    .slice(0, 6);
+}
+function renderWeak() {
+  const box = $("#weakBox");
+  if (!box) return;
+  const rows = weakRows();
+  if (!rows.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  box.classList.remove("hidden");
+  box.innerHTML = '<div class="weak-title"><span>薄弱知识点（按答错次数）</span><span class="goal-sub">点击名称练全部，或只练错题</span></div><div class="weak-list">' +
+    rows.map((o, i) => {
+      const rate = o.done ? Math.round(o.right / o.done * 100) : 0;
+      return '<div class="weak-row">' +
+        '<button type="button" class="weak-name" data-i="' + i + '">' + escapeHtml(o.kp) + '</button>' +
+        '<span class="weak-bar"><i style="width:' + (o.done ? (100 - rate) : 100) + '%"></i></span>' +
+        '<span class="weak-meta">错 ' + o.wrong + ' / 练 ' + o.done + ' · 正确率 ' + rate + '%</span>' +
+        '<button type="button" class="weak-go" data-wrong="' + i + '">只练错题</button>' +
+        '<button type="button" class="weak-go" data-all="' + i + '">练考点</button>' +
+      '</div>';
+    }).join("") + "</div>";
+  box.querySelectorAll("[data-all]").forEach(b => b.onclick = () => startKp(rows[Number(b.dataset.all)].kp, false));
+  box.querySelectorAll("[data-wrong]").forEach(b => b.onclick = () => startKp(rows[Number(b.dataset.wrong)].kp, true));
+  box.querySelectorAll(".weak-name").forEach(b => b.onclick = () => startKp(rows[Number(b.dataset.i)].kp, false));
+}
+function startKp(token, wrongOnly) {
+  const list = QUESTIONS.filter(q =>
+    q.sub === state.activeSub && isExamOpen(q.sub) && kpMatch(q, token) &&
+    (!wrongOnly || wrongSet.has(q.id))
+  );
+  if (!list.length) { alert("这个考点下暂时没有可练的题（或错题已移出）。"); return; }
+  startRound("kp", list);
+}
+
+/* 笔记公式预览 */
+function renderNotePreview() {
+  const ta = $("#noteInput"), pv = $("#notePreview"), btn = $("#noteToggle");
+  if (!ta || !pv) return;
+  if (pv.classList.contains("hidden")) return;
+  pv.innerHTML = escapeHtml(ta.value).replace(/\n/g, "<br>");
+  renderMath(pv);
+}
+function toggleNotePreview() {
+  const ta = $("#noteInput"), pv = $("#notePreview"), btn = $("#noteToggle");
+  if (!ta || !pv || !btn) return;
+  const showPreview = pv.classList.contains("hidden");
+  pv.classList.toggle("hidden", !showPreview);
+  ta.classList.toggle("hidden", showPreview);
+  btn.textContent = showPreview ? "返回编辑" : "切换到公式预览";
+  if (showPreview) renderNotePreview();
+}
+
+/* 图片灯箱 */
+function openLightbox(src) {
+  const lb = $("#lightbox"), img = $("#lbImg");
+  if (!lb || !img) return;
+  img.src = src; lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+}
+function closeLightbox() {
+  const lb = $("#lightbox"), img = $("#lbImg");
+  if (!lb) return;
+  lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+  if (img) img.src = "";
+}
+
+/* 打印卷 */
+const PRINT_LETTERS = ["A", "B", "C", "D", "E", "F"];
+function answerPrintText(q, optOrder) {
+  if (q.kind === "essay") return escapeHtml(String(q.ans == null ? "" : q.ans)).replace(/\n/g, "<br>");
+  if (q.kind === "fill") return escapeHtml(String(q.opts[q.ans] != null ? q.opts[q.ans] : (q.ans || "")));
+  const order = optOrder || (q.opts || []).map((_, i) => i);
+  if (Array.isArray(q.ans)) {
+    return q.ans.map(oi => {
+      const pos = order.indexOf(oi);
+      return PRINT_LETTERS[pos < 0 ? oi : pos] + ". " + escapeHtml(q.opts[oi] || "");
+    }).join("；");
+  }
+  const oi = q.ans; const pos = order.indexOf(oi);
+  return PRINT_LETTERS[pos < 0 ? oi : pos] + ". " + escapeHtml(q.opts[oi] || "");
+}
+function printQuestions(items, withAnswers, title) {
+  if (!items || !items.length) { alert("当前范围没有可打印的题目。"); return; }
+  if (items.length > 160 && !confirm("将打印 " + items.length + " 道题，可能需要较多纸张。确定继续？")) return;
+  const root = $("#printRoot");
+  root.innerHTML = '<div style="font-size:18px;font-weight:800;margin-bottom:4px">' + escapeHtml(title || "刷题卷") + "</div>" +
+    '<div class="pq-meta">共 ' + items.length + ' 题' + (withAnswers ? "（含答案解析）" : "（题目卷）") + " · 打印时间 " + new Date().toLocaleString("zh-CN") + "</div>" +
+    items.map((it, idx) => {
+      const q = it.q, order = it.optOrder;
+      let body = "";
+      if (q.img) body += '<img class="pq-img" src="' + q.img + '" alt="题图">';
+      body += '<div class="pq-q"><b>' + (idx + 1) + ".</b> " + q.q + "</div>";
+      if (q.kind === "choice" || q.kind === "multi") {
+        body += '<div class="pq-opts">' + (q.opts || []).map((orig, pos) => {
+          const oi = order ? order[pos] : pos;
+          const img = q.optImgs && q.optImgs[oi] ? '<img class="pq-img" style="max-height:120px" src="' + q.optImgs[oi] + '">' : "";
+          return "<div>" + PRINT_LETTERS[pos] + ". " + escapeHtml(String(q.opts[oi] || "")) + img + "</div>";
+        }).join("") + "</div>";
+      } else if (q.kind === "essay") {
+        body += '<div class="pq-essay"></div>';
+      }
+      if (withAnswers) {
+        body += '<div class="pq-ans"><b>答案：</b>' + answerPrintText(q, order) +
+          (q.ana ? '<br><b>解析：</b>' + escapeHtml(String(q.ana)).replace(/\n/g, "<br>") : "") +
+          (q.kp ? '<br><b>考点：</b>' + escapeHtml(q.kp) : "") + "</div>";
+      }
+      return '<section class="pq"><div class="pq-meta">' + escapeHtml(SUBJECTS[q.sub] ? SUBJECTS[q.sub].name : (q.sub || "")) +
+        " · " + escapeHtml(q.ch || "") + " · " + escapeHtml(KIND_LABEL[q.kind] || "") + " · " + escapeHtml(q.id) + "</div>" + body + "</section>";
+    }).join("");
+  renderMath(root);
+  setTimeout(() => window.print(), 120);
+}
+
 /* 备份与恢复：导出全部 phy_mc_* 本地数据；合并时按时间戳取较新记录，集合取并集 */
 const BACKUP_PREFIX = "phy_mc_";
 function collectBackup() {
@@ -2055,7 +2643,17 @@ function importBackupText(text, mode) {
       try {
         const cur = JSON.parse(localStorage.getItem(k) || "null");
         const inc = JSON.parse(raw);
-        localStorage.setItem(k, JSON.stringify(mergeLeaf(cur, inc)));
+        let merged = mergeLeaf(cur, inc);
+        if (k === LS_CORR && Array.isArray(cur) && Array.isArray(inc)) {
+          const keyOf = c => [c.ts, c.qid, c.type, c.text].join("|");
+          const seen = new Set();
+          merged = cur.concat(inc).filter(c => {
+            const key = keyOf(c);
+            if (seen.has(key)) return false;
+            seen.add(key); return true;
+          });
+        }
+        localStorage.setItem(k, JSON.stringify(merged));
       } catch (e) { localStorage.setItem(k, raw); }
     } else {
       localStorage.setItem(k, raw);
@@ -2082,6 +2680,7 @@ const state = {
   activeSub: "物理",
   activeChapters: new Set(SUBJECTS["物理"].chapters),
   activeKind: "all",   // all | choice | fill
+  favTag: "",
   queue: [],        // [{q, optOrder:[...]}]
   idx: 0,
   answered: [],     // 每题 {picked, correct}
@@ -2392,6 +2991,24 @@ function renderSetup() {
   if (dueMd) dueMd.textContent = dueN
     ? "按记忆曲线到期，含刚答错的题；客观题判分后自动更新排期"
     : "暂无到期题；答错的客观题会在当天进入复习，之后按 1/3/7/15/30 天间隔出现";
+  const mdW = $("#md-wrong");
+  if (mdW) {
+    mdW.textContent = settings.wrongPolicy === "once"
+      ? "只做做错过的题，答对 1 次后移出错题本"
+      : settings.wrongPolicy === "three"
+        ? "只做做错过的题，连续答对 3 次后移出；答错重新计数"
+        : "只做做错过的题，连续答对 2 次后移出；答错重新计数";
+  }
+  const mc = $("#mockCount");
+  if (mc) {
+    const n = pool().length;
+    mc.max = String(n);
+    if (n > 0 && Number(mc.value) > n) mc.value = String(Math.max(1, n));
+  }
+  applySettingsUI();
+  renderGoal();
+  renderWeak();
+  renderFavTagFilter();
   renderStats();
   renderSearch();
 }
@@ -2505,7 +3122,7 @@ function renderNoteBox(q) {
   }
 }
 function saveCurrentNote(q) {
-  if (!q) return;
+  if (!q || (state.mock && state.mock.strict && !state.mock.review)) return;
   const sub = q.sub || "_";
   const ni = $("#noteInput"), sc = $("#selfScore"), cc = $("#selfComment");
   if (ni) putNote(sub, q.id, ni.value);
@@ -2515,7 +3132,10 @@ function saveCurrentNote(q) {
 function buildQueue(mode) {
   let list;
   if (mode === "wrong") list = pool().filter(q => wrongSet.has(q.id));
-  else if (mode === "fav") list = pool().filter(q => favSet.has(q.id));
+  else if (mode === "fav") {
+    list = pool().filter(q => favSet.has(q.id));
+    if (state.favTag) list = list.filter(q => favTagsOf(q.id).indexOf(state.favTag) >= 0);
+  }
   else if (mode === "due") {
     list = pool().filter(q => isDue(q.id)).sort((a, b) => {
       const da = (srsStore[a.id] && srsStore[a.id].due) || 0;
@@ -2540,6 +3160,10 @@ function startRound(mode, customList) {
     backHome();
     return;
   }
+  if (mode !== "mock" && state.mock && state.mock.timer) clearInterval(state.mock.timer);
+  if (mode !== "mock") state.mock = null;
+  document.body.classList.add("in-quiz");
+  document.body.classList.remove("panel-open");
   state.mode = mode;
   state.shuffleOpts = $("#shuffleOpts").checked;
   if (!customList && mode === "search" && state.queue && state.queue.length) {
@@ -2553,7 +3177,8 @@ function startRound(mode, customList) {
   state.answered = new Array(state.queue.length).fill(null);
   state.drafts = {};
   // 错题/收藏为专项复习，不回填历史；普通练习恢复上次作答结果与未确认草稿
-  const restore = mode !== "wrong" && mode !== "fav" && mode !== "due";
+  const strictMock = !!(state.mock && state.mock.strict && mode === "mock");
+  const restore = mode !== "wrong" && mode !== "fav" && mode !== "due" && !strictMock;
   if (restore) {
     state.queue.forEach((item, i) => {
       const rec = progRec(item.q.sub || "_", item.q.id);
@@ -2589,7 +3214,8 @@ function renderQuestion() {
   $("#barFill").style.width = ((state.idx) / state.queue.length * 100) + "%";
 
   const rightCount = state.answered.filter(a => a && a.correct).length;
-  $("#accText").textContent = "正确 " + rightCount;
+  const answeredCount = state.answered.filter(Boolean).length;
+  $("#accText").textContent = isStrictMockNow() ? ("已答 " + answeredCount) : ("正确 " + rightCount);
 
   $("#favBtn").classList.toggle("on", favSet.has(q.id));
 
@@ -2667,12 +3293,24 @@ function renderQuestion() {
   $("#nextBtn").disabled = q.kind !== "essay";
   $("#nextBtn").textContent = q.kind === "essay" ? "提交答案" : "确认作答";
 
+  const strictMock = isStrictMockNow();
   const answered = state.answered[state.idx];
-  if (answered) restoreAnswered(answered);
-  else restoreDraft(state.drafts[state.idx]);
+  if (answered) {
+    if (strictMock) restoreMockAnswered(q, answered);
+    else restoreAnswered(answered);
+  } else if (!strictMock) {
+    restoreDraft(state.drafts[state.idx]);
+  }
   renderNoteBox(q);
+  const noteBox = $("#noteBox");
+  if (noteBox) noteBox.classList.toggle("hidden", strictMock);
+  const notePv = $("#notePreview");
+  if (notePv && !notePv.classList.contains("hidden")) renderNotePreview();
+  const tagBtn = $("#tagBtn");
+  if (tagBtn) tagBtn.classList.toggle("on", favTagsOf(q.id).length > 0);
   updatePrevButton();
   renderPanel();
+  updateMockPill();
 }
 
 function updatePrevButton() {
@@ -2687,7 +3325,9 @@ function renderPanel() {
   const total = state.queue.length;
   const done = state.answered.filter(Boolean).length;
   const right = state.answered.filter(a => a && a.correct).length;
-  $("#panelMeta").textContent = "共 " + total + " 题 · 已答 " + done + " · 答对 " + right;
+  $("#panelMeta").textContent = isStrictMockNow()
+    ? ("共 " + total + " 题 · 已答 " + done)
+    : ("共 " + total + " 题 · 已答 " + done + " · 答对 " + right);
   grid.innerHTML = "";
   state.queue.forEach((item, i) => {
     const a = state.answered[i];
@@ -2696,10 +3336,13 @@ function renderPanel() {
     if (i === state.idx) b.classList.add("cur");
     if (a) {
       b.classList.add("done");
-      if (a.correct === true) b.classList.add("ok");
-      else if (a.correct === false) b.classList.add("bad");
+      if (!isStrictMockNow()) {
+        if (a.correct === true) b.classList.add("ok");
+        else if (a.correct === false) b.classList.add("bad");
+      }
     }
     if (favSet.has(item.q.id)) b.classList.add("fav");
+    if (favTagsOf(item.q.id).length) b.classList.add("tagged");
     if (noteRec(item.q.sub || "_", item.q.id) || selfRec(item.q.sub || "_", item.q.id)) b.classList.add("note");
     b.onclick = () => jumpTo(i);
     grid.appendChild(b);
@@ -2712,10 +3355,12 @@ function jumpTo(i) {
   if (!state.locked) saveDraft(state.idx);  // 保存未确认草稿
   state.idx = i;
   renderQuestion();
+  document.body.classList.remove("panel-open");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function saveDraft(i) {
+  if (state.mock && state.mock.strict && !state.mock.review) return;
   const item = state.queue[i];
   if (!item) return;
   const q = item.q;
@@ -2886,8 +3531,92 @@ function showFeedback(isRight, userText) {
   renderMath(fb);
 }
 
+function isStrictMockNow() {
+  return !!(state.mock && state.mock.strict && !state.mock.review);
+}
+function lockPickedForMock(q, pickedPos, isMulti) {
+  document.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true;
+    const p = Number(b.dataset.pos);
+    const on = isMulti ? (pickedPos || []).indexOf(p) >= 0 : p === pickedPos;
+    b.classList.toggle("sel", on);
+  });
+  const fi = $("#fillInput");
+  if (fi) fi.disabled = true;
+}
+function mockSubmittedFeedback() {
+  const fb = $("#fb");
+  if (!fb) return;
+  fb.className = "fb show";
+  fb.innerHTML = '<div class="res">已提交</div><p>严格模考已隐藏答案与解析；交卷后可统一查看。</p>';
+}
+function restoreMockAnswered(q, a) {
+  state.locked = true;
+  if (q.kind === "essay") {
+    const ea = $("#essayInput");
+    ea.value = a.picked || ""; ea.disabled = true;
+  } else if (q.kind === "fill") {
+    const fi = $("#fillInput");
+    fi.value = a.picked || ""; fi.disabled = true;
+  } else if (q.kind === "multi") {
+    lockPickedForMock(q, a.picked || [], true);
+  } else {
+    lockPickedForMock(q, a.picked, false);
+  }
+  mockSubmittedFeedback();
+  $("#selHint").classList.add("hidden");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "交卷" : "下一题";
+  $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+}
+function judgeStrict() {
+  const item = state.queue[state.idx], q = item.q;
+  let picked, correct = null;
+  if (q.kind === "essay") {
+    const ea = $("#essayInput");
+    picked = ea.value; ea.disabled = true;
+    state.answered[state.idx] = { picked, correct: null, id: q.id };
+    bumpDaily(null);
+  } else if (q.kind === "fill") {
+    const userText = $("#fillInput").value.trim();
+    if (!userText) return false;
+    correct = checkFill(q, userText); picked = userText;
+    $("#fillInput").disabled = true;
+    state.answered[state.idx] = { picked, correct, id: q.id };
+    bumpDaily(correct);
+  } else if (q.kind === "multi") {
+    if (!state.multiSel.length) return false;
+    const pos = state.multiSel.slice().sort((a, b) => a - b);
+    const orig = pos.map(p => item.optOrder[p]).sort((a, b) => a - b);
+    const ans = (q.ans || []).slice().sort((a, b) => a - b);
+    correct = orig.length === ans.length && orig.every((v, i) => v === ans[i]);
+    picked = pos;
+    lockPickedForMock(q, pos, true);
+    state.answered[state.idx] = { picked, correct, id: q.id };
+    bumpDaily(correct);
+  } else {
+    if (state.sel === null) return false;
+    const pos = state.sel, oi = item.optOrder[pos];
+    correct = oi === q.ans; picked = pos;
+    lockPickedForMock(q, pos, false);
+    state.answered[state.idx] = { picked, correct, id: q.id };
+    bumpDaily(correct);
+  }
+  state.locked = true;
+  mockSubmittedFeedback();
+  $("#selHint").classList.add("hidden");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").textContent = state.idx === state.queue.length - 1 ? "交卷" : "下一题";
+  const rc = state.answered.filter(a => a && a.correct === true).length;
+  $("#accText").textContent = "已答 " + state.answered.filter(Boolean).length;
+  $("#barFill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+  renderPanel();
+  if (window.innerWidth <= 600) setTimeout(() => { const fb = $("#fb"); if (fb) fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 80);
+  return true;
+}
 function judge() {
   if (state.locked) return;
+  if (isStrictMockNow()) { judgeStrict(); return; }
   const item = state.queue[state.idx];
   const q = item.q;
 
@@ -2899,6 +3628,7 @@ function judge() {
     state.locked = true;
     state.answered[state.idx] = { picked: essayText, correct: null, id: q.id };
     putProg(q.sub || "_", q.id, state.answered[state.idx]);
+    bumpDaily(null);
     showEssayAnswer(q);
     $("#selHint").classList.add("hidden");
     $("#nextBtn").disabled = false;
@@ -2944,10 +3674,15 @@ function judge() {
   const pickedRec = isFill ? userText : (q.kind === "multi" ? state.multiSel.slice().sort((a, b) => a - b) : state.sel);
   state.answered[state.idx] = { picked: pickedRec, correct: isRight, id: q.id };
   putProg(q.sub || "_", q.id, state.answered[state.idx]);
+  bumpDaily(isRight);
   updateSRS(q.id, isRight);
   if (isRight) {
-    if (state.mode === "wrong") { wrongSet.delete(q.id); save(LS_WRONG, wrongSet); }
+    if (state.mode === "wrong") {
+      bumpWrongStreak(q.id, true);
+      removeWrongIfMastered(q.id);
+    }
   } else {
+    bumpWrongStreak(q.id, false);
     wrongSet.add(q.id); save(LS_WRONG, wrongSet);
   }
 
@@ -2977,7 +3712,11 @@ function saveCurrentDraft() {
 function next() {
   if (!state.locked) return;
   saveCurrentNote(state.queue[state.idx].q);
-  if (state.idx === state.queue.length - 1) { saveCurrentDraft(); backHome(); return; }
+  if (state.idx === state.queue.length - 1) {
+    saveCurrentDraft();
+    if (state.mock && !state.mock.review) { finishMock(); return; }
+    backHome(); return;
+  }
   state.idx++;
   renderQuestion();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2992,6 +3731,80 @@ function prev() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+
+function startMock() {
+  const countRaw = Number($("#mockCount").value) || 0;
+  const minutes = Math.max(0, Number($("#mockMinutes").value) || 0);
+  const strict = $("#mockStrict").checked;
+  const includeEssay = $("#mockEssay").checked;
+  let list = pool();
+  if (!includeEssay) list = list.filter(q => q.kind !== "essay");
+  if (!list.length) { alert("当前范围没有可用于模拟的题目；若要包含大题，请勾选“包含大题”。"); return; }
+  const count = Math.min(countRaw || list.length, list.length);
+  if (countRaw > list.length) alert("题量超过可用题数，已按全部 " + list.length + " 题抽取。");
+  list = $("#mockOrder").value === "order" ? list.slice(0, count) : shuffle(list).slice(0, count);
+  state.mock = {
+    minutes, strict, essay: includeEssay,
+    deadline: minutes ? Date.now() + minutes * 60000 : 0,
+    timer: null, review: false, finished: false
+  };
+  startRound("mock", list);
+  if (minutes > 0) state.mock.timer = setInterval(updateMockPill, 1000);
+  updateMockPill();
+}
+function updateMockPill() {
+  const pill = $("#examPill");
+  if (!pill || !state.mock) return;
+  if (state.mock.minutes > 0) {
+    const ms = Math.max(0, state.mock.deadline - Date.now());
+    const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
+    pill.textContent = "模考剩余 " + m + ":" + String(s).padStart(2, "0");
+    pill.className = "pill exam-pill" + (ms < 60000 ? " urgent" : "");
+  } else {
+    pill.textContent = "模拟卷 · 不限时";
+    pill.className = "pill exam-pill";
+  }
+}
+function finishMock() {
+  if (!state.mock || state.mock.finished) return;
+  state.mock.finished = true;
+  if (state.mock.timer) clearInterval(state.mock.timer);
+  const items = state.queue;
+  let objN = 0, right = 0, wrong = 0, unanswered = 0, essayN = 0, essayDone = 0;
+  items.forEach((it, i) => {
+    const q = it.q, a = state.answered[i];
+    if (q.kind === "essay") { essayN++; if (a) essayDone++; return; }
+    objN++;
+    if (a && a.correct === true) right++;
+    else if (a && a.correct === false) wrong++;
+    else unanswered++;
+  });
+  const score = objN ? Math.round(right / objN * 100) : 0;
+  const secs = Math.round((Date.now() - state.startAt) / 1000);
+  const mm = Math.floor(secs / 60), ss = secs % 60;
+  $("#mrTitle").textContent = "模拟卷已交卷";
+  $("#mrBody").innerHTML =
+    '<div class="score-wrap"><span class="score">' + score + '</span><small>分（客观题）</small></div>' +
+    '<div class="stat-row">' +
+      '<div class="stat"><div class="v">' + right + '</div><div class="l">答对</div></div>' +
+      '<div class="stat"><div class="v">' + wrong + '</div><div class="l">答错</div></div>' +
+      '<div class="stat"><div class="v">' + unanswered + '</div><div class="l">未答</div></div>' +
+    '</div>' +
+    '<p style="margin:12px 0 4px;color:var(--sub)">大题 ' + essayN + ' 道，已作答 ' + essayDone + ' 道（不自动评分，可在解析中对照参考答案并自评）。</p>' +
+    '<p style="color:var(--sub)">用时 ' + mm + "′" + String(ss).padStart(2, "0") + '″。' +
+    (unanswered ? "有 " + unanswered + " 道题未作答，已按未答处理。" : "") + '</p>';
+  $("#mockResultModal").classList.add("open");
+}
+function reviewMock() {
+  $("#mockResultModal").classList.remove("open");
+  if (!state.mock) return;
+  state.mock.review = true;
+  state.idx = 0;
+  renderQuestion();
+  const mp = $("#examPill");
+  if (mp) { mp.textContent = "答案解析回看"; mp.className = "pill exam-pill"; }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 /* =========================================================
    结果页
    ========================================================= */
@@ -3049,6 +3862,10 @@ $("#againBtn").onclick = () => {
 $("#backBtn").onclick = backHome;
 
 function backHome() {
+  if (state.mock && state.mock.timer) clearInterval(state.mock.timer);
+  state.mock = null;
+  document.body.classList.remove("in-quiz", "panel-open");
+  $("#mockResultModal").classList.remove("open");
   $("#quiz").classList.add("hidden");
   $("#result").classList.add("hidden");
   $("#setup").classList.remove("hidden");
@@ -3069,7 +3886,10 @@ $("#resetData").onclick = () => {
   if (!confirm("清空所有错题记录、收藏和答题进度（含草稿）？")) return;
   wrongSet = new Set(); favSet = new Set();
   notesStore = {}; selfStore = {}; srsStore = {};
+  dailyStore = {}; favTagsStore = {}; wrongStreak = {}; corrStore = [];
   saveObj(LS_NOTES, notesStore); saveObj(LS_SELF, selfStore); saveObj(LS_SRS, srsStore);
+  saveObj(LS_DAILY, dailyStore); saveObj(LS_TAGS, favTagsStore); saveObj(LS_STREAK, wrongStreak);
+  localStorage.removeItem(LS_CORR);
   clearProgress();
   save(LS_WRONG, wrongSet); save(LS_FAV, favSet);
   renderSetup();
@@ -3131,6 +3951,100 @@ const scheduleNoteSave = () => {
 if (noteInputEl) noteInputEl.addEventListener("input", scheduleNoteSave);
 if (selfCommentEl) selfCommentEl.addEventListener("input", scheduleNoteSave);
 if (selfScoreEl) selfScoreEl.addEventListener("change", scheduleNoteSave);
+/* v2.1 事件 */
+document.querySelectorAll("#fontSeg button").forEach(b => b.onclick = () => {
+  settings.font = b.dataset.font; saveSettings(); applySettingsUI();
+});
+document.querySelectorAll("#themeSeg button").forEach(b => b.onclick = () => {
+  settings.theme = b.dataset.theme; saveSettings(); applySettingsUI();
+});
+const goalInputEl = $("#goalInput");
+if (goalInputEl) {
+  const saveGoal = () => {
+    const v = Math.max(5, Math.min(300, Number(goalInputEl.value) || 40));
+    goalInputEl.value = v; settings.dailyGoal = v; saveSettings(); renderGoal();
+  };
+  goalInputEl.addEventListener("change", saveGoal);
+  goalInputEl.addEventListener("keydown", e => { if (e.key === "Enter") goalInputEl.blur(); });
+}
+const wrongPolicyEl = $("#wrongPolicy");
+if (wrongPolicyEl) wrongPolicyEl.onchange = () => {
+  settings.wrongPolicy = wrongPolicyEl.value; saveSettings(); renderSetup();
+};
+$("#mockStartBtn").onclick = startMock;
+$("#mrReview").onclick = reviewMock;
+$("#mrHome").onclick = () => { $("#mockResultModal").classList.remove("open"); backHome(); };
+
+$("#panelToggle").onclick = () => document.body.classList.add("panel-open");
+$("#panelMask").onclick = () => document.body.classList.remove("panel-open");
+
+const tagPop = $("#tagPop"), tagInput = $("#tagInput");
+$("#tagBtn").onclick = (e) => {
+  e.stopPropagation();
+  const q = state.queue[state.idx] ? state.queue[state.idx].q : null;
+  if (!q) return;
+  const open = tagPop.classList.toggle("open");
+  if (open) { renderTagPop(q); setTimeout(() => tagInput.focus(), 40); }
+};
+tagInput.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === ",") { e.preventDefault(); addCurrentTag(); }
+});
+document.addEventListener("click", e => {
+  if (tagPop && tagPop.classList.contains("open") && !e.target.closest("#tagPop") && !e.target.closest("#tagBtn")) {
+    tagPop.classList.remove("open");
+  }
+});
+
+const corrModal = $("#corrModal");
+$("#corrBtn").onclick = () => {
+  $("#corrText").value = "";
+  corrModal.classList.add("open");
+  setTimeout(() => $("#corrText").focus(), 40);
+};
+$("#corrCancel").onclick = () => corrModal.classList.remove("open");
+corrModal.addEventListener("click", e => { if (e.target === corrModal) corrModal.classList.remove("open"); });
+$("#corrSave").onclick = () => {
+  const text = $("#corrText").value.trim();
+  const q = state.queue[state.idx] ? state.queue[state.idx].q : null;
+  if (!text) { alert("请先填写问题说明。"); return; }
+  if (!q) { alert("当前没有可关联的题目。"); return; }
+  addCorrection({
+    sub: q.sub || "", ch: q.ch || "", qid: q.id,
+    type: $("#corrType").value, text,
+    qtext: String(q.q || "").replace(/<[^>]+>/g, "").slice(0, 500)
+  });
+  corrModal.classList.remove("open");
+  alert("已保存到本机纠错记录，可在首页导出 CSV。");
+};
+$("#corrExportBtn").onclick = exportCorrectionsCSV;
+
+document.addEventListener("click", e => {
+  const img = e.target.closest("img");
+  if (!img || img.id === "lbImg" || img.closest("#lightbox") || img.closest("#printRoot")) return;
+  if (img.src) openLightbox(img.src);
+});
+$("#lbClose").onclick = closeLightbox;
+$("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  closeLightbox();
+  corrModal.classList.remove("open");
+  $("#mockResultModal").classList.remove("open");
+  document.body.classList.remove("panel-open");
+});
+
+$("#noteToggle").onclick = toggleNotePreview;
+
+function printPool(wrongOnly, withAnswers, title) {
+  let list = pool();
+  if (wrongOnly) list = list.filter(q => wrongSet.has(q.id));
+  const items = list.map(q => ({ q, optOrder: (q.opts || []).map((_, i) => i) }));
+  printQuestions(items, withAnswers, title);
+}
+$("#printCurBtn").onclick = () => printPool(false, false, SUBJECTS[state.activeSub].name + " · 当前筛选题目卷");
+$("#printWrongBtn").onclick = () => printPool(true, false, SUBJECTS[state.activeSub].name + " · 错题卷");
+$("#printAnsBtn").onclick = () => printPool(false, true, SUBJECTS[state.activeSub].name + " · 含答案解析卷");
+
 
 document.addEventListener("keydown", (e) => {
   if ($("#quiz").classList.contains("hidden")) return;
@@ -3138,7 +4052,7 @@ document.addEventListener("keydown", (e) => {
   const typing = tag === "input" || tag === "textarea";
   const k = e.key.toLowerCase();
   if (e.key === "Enter") {
-    if (tag === "textarea") return;  // 大题文本框保留换行，不回车提交
+    if (tag === "textarea" || ["tagInput", "goalInput", "mockCount", "mockMinutes"].indexOf(e.target.id) >= 0) return;  // 大题文本框保留换行，不回车提交
     e.preventDefault();
     if (state.locked) { next(); return; }
     const cur = state.queue[state.idx];
