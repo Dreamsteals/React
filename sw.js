@@ -1,6 +1,6 @@
 /* 刷题站离线缓存：导航请求优先网络，保证发布后能尽快拿到新版；
    静态资源采用 stale-while-revalidate，第二次打开更快。 */
-const CACHE_NAME = "phy-quiz-shell-v26";
+const CACHE_NAME = "phy-quiz-shell-v261";
 
 self.addEventListener("install", event => {
   self.skipWaiting();

@@ -875,6 +875,9 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .announce-modal .am-body{font-size:13px;line-height:1.8;color:var(--ink)}
   .announce-modal .am-body ul{margin:0;padding-left:20px}
   .announce-modal .modal-actions{margin-top:16px}
+  .ann-source{margin:10px 2px 0;color:var(--sub);font-size:10.5px;line-height:1.5}
+  .ann-source a{color:var(--brand);text-decoration:none}
+  .app-version{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:10px;font-weight:800;vertical-align:1px;white-space:nowrap}
   @media(max-width:600px){
     .mock-page-head{flex-direction:column;gap:10px}
     .mock-page-head .btn{width:100%}
@@ -903,7 +906,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <div class="logo">Φ</div>
     <div>
       <h1>期末刷题</h1>
-      <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题</div>
+      <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题<span class="app-version" id="appVersion">v2.6.1</span></div>
     </div>
     <nav class="topnav" id="topnav">
       <button type="button" class="announce-top" id="announceTopBtn" aria-label="查看更新公告" title="更新公告">
@@ -1208,6 +1211,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <details class="announce-history" id="announceHistory">
         <summary><span class="announce-summary-label">查看历次更新</span><span class="announce-summary-right"><span class="announce-unread hidden" id="announceUnread">有新公告</span><span class="announce-count" id="announceCount">0</span></span></summary>
         <div id="announceList"></div>
+        <p class="ann-source">版本时间与功能依据本站 Git 提交记录整理，完整记录见 <a href="https://github.com/Dreamsteals/React/commits/main" target="_blank" rel="noopener">GitHub 提交历史</a>。</p>
       </details>
     </div>
 
@@ -5698,37 +5702,113 @@ $("#mrRetry").onclick = () => {
   startMock();
 };
 
-/* ===== 更新公告：新版本自动弹一次，历史保留并折叠 ===== */
+/* ===== 更新公告：小版本可自动推送；历史公告仅折叠展示 ===== */
+const APP_VERSION = "v2.6.1";
 const LS_ANNOUNCE_READ = "phy_mc_announce_read_v1";
+/* push 默认为 true；仅整理历史、不自动弹窗的版本显式设为 false。
+   以后发布需要推送的小版本时，在数组最前面新增一条且保留 push:true。 */
 const ANNOUNCEMENTS = [
   {
     id: "v26-mock-kind-counts",
     version: "v2.6",
     date: "2026-12-24",
     title: "模拟卷可分题型设量，首页加载也做了精简",
+    push: false,
     html: "<ul>" +
       "<li>限时模拟改为独立组卷页：可选择科目、章节、考试时长和出题顺序。</li>" +
-      "<li>单选、多选、填空、大题分别设置数量；大题不再依赖统一开关，设为 0 就不抽，设为具体数量就按数量抽取。</li>" +
-      "<li>新增客观题满量、全部满量、清空和恢复默认题量，手机上使用加减按钮即可调整。</li>" +
-      "<li>科目导航、班级切换、首页信息密度和“我的”页操作区继续适配手机。</li>" +
-      "<li>首屏非必要模块延迟到对应页面再渲染；首次访问后会缓存站点资源，下次打开可减少重复传输，实际速度仍受网络、机型和浏览器缓存策略影响。</li>" +
-      "<li>我的页新增折叠的更新公告；已读最新版本后不会再次自动弹出，历史版本仍可随时展开查看。</li>" +
+      "<li>单选、多选、填空、大题分别设置数量；大题设为 0 时不抽取，设置具体数量后按数量抽取。</li>" +
+      "<li>新增客观题满量、全部满量、清空和恢复默认题量，手机上可使用加减按钮调整。</li>" +
+      "<li>首屏非必要模块延迟到对应页面渲染；首次访问后缓存站点资源，二次打开可减少重复传输，实际速度仍受网络、机型和浏览器缓存策略影响。</li>" +
+      "<li>“我的学习”新增折叠的更新公告，历史版本可随时展开。</li>" +
       "</ul>"
   },
   {
-    id: "v25-print-and-phys-analysis",
+    id: "v25-print-phys-class",
     version: "v2.5",
     date: "2026-12-24",
-    title: "打印范围、生理学解析与班级分流",
+    title: "打印范围、生理学解析、班级分流与手机导航优化",
+    push: false,
     html: "<ul>" +
       "<li>打印支持选择科目、章节、题型、错题和答案解析，跨科目可自动分组。</li>" +
-      "<li>补全生理学 240 道客观题解析，并保留 9 道大题原有参考答案与解题步骤。</li>" +
+      "<li>补全生理学客观题解析，并保留大题原有参考答案与解题步骤。</li>" +
       "<li>新增临床医学、智能运输工程两个班级；切换班级只改变可见科目和统计范围，不删除本机学习记录。</li>" +
       "<li>手机端科目选择改为大卡片，“我的”页常用操作整理为大按键。</li>" +
+      "<li>优化科目导航、首页信息层级和侧栏模考入口。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v24-mock-scope",
+    version: "v2.4",
+    date: "2026-12-23",
+    title: "模拟卷支持独立选择科目章节",
+    push: false,
+    html: "<ul>" +
+      "<li>模拟考试可独立选择科目与章节，不再受普通练习的题型、章节筛选影响。</li>" +
+      "<li>增加题量统计、考试倒计时、自动交卷和中途退出保护。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v23-home-aggregation",
+    version: "v2.3",
+    date: "2026-12-23",
+    title: "首页聚合为继续刷题和专项入口",
+    push: false,
+    html: "<ul>" +
+      "<li>首页突出“继续刷题”、错题、收藏、到期复习和当前范围统计。</li>" +
+      "<li>将章节、题型等筛选收入折叠区域，压缩手机首屏信息层级。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v22-mobile-mock-edit",
+    version: "v2.2",
+    date: "2026-12-23",
+    title: "手机信息架构、模考排序与提交后修改",
+    push: false,
+    html: "<ul>" +
+      "<li>重构手机端底部导航、科目选择、答题页和“我的”页布局。</li>" +
+      "<li>模拟卷支持题目排序、答题卡定位和提交后修改。</li>" +
+      "<li>优化选择题、填空题和大题在小屏上的显示与触控区域。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v21-stats-tags-print",
+    version: "v2.1",
+    date: "2026-12-23",
+    title: "学习统计、错题连对、标签纠错与模拟打印",
+    push: false,
+    html: "<ul>" +
+      "<li>新增学习统计、错题连续答对规则、收藏标签和纠错记录。</li>" +
+      "<li>新增薄弱考点分析、限时模拟和打印导出。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v20-notes-srs-backup",
+    version: "v2.0",
+    date: "2026-12-23",
+    title: "笔记自评、间隔复习、搜索、统计与备份",
+    push: false,
+    html: "<ul>" +
+      "<li>大题支持笔记、自评和参考答案对照。</li>" +
+      "<li>新增按记忆曲线安排的到期复习、题目搜索、学习统计和 JSON 备份导入导出。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v10-v19-question-bank",
+    version: "v1.0–v1.9",
+    date: "2026-12-08 至 2026-12-22",
+    title: "题库扩充、公式图片、本地进度与基础刷题体验",
+    push: false,
+    html: "<ul>" +
+      "<li>陆续接入大学物理、概率论、电工电子、工程力学、生理学、机械设计基础等科目题库。</li>" +
+      "<li>接入 KaTeX 公式渲染、题目图片、符号输入面板、填空题判分和大题参考答案。</li>" +
+      "<li>增加题目导航、考试倒计时、到期下线、答题草稿、对错记录和续刷定位。</li>" +
+      "<li>增加答题页返回按钮、末题完成后的返回流程，并优化图片资源加载。</li>" +
       "</ul>"
   }
 ];
 function latestAnnouncement() { return ANNOUNCEMENTS[0] || null; }
+function isPushedAnnouncement(a) { return !!a && a.push !== false; }
+function latestPushedAnnouncement() { return ANNOUNCEMENTS.find(isPushedAnnouncement) || null; }
 function readAnnouncementId() {
   try { return localStorage.getItem(LS_ANNOUNCE_READ) || ""; } catch (e) { return ""; }
 }
@@ -5738,8 +5818,8 @@ function markAnnouncementRead(id) {
   updateAnnouncementBadge();
 }
 function updateAnnouncementBadge() {
-  const latest = latestAnnouncement();
-  const unread = !latest || readAnnouncementId() !== latest.id;
+  const latest = latestPushedAnnouncement();
+  const unread = !!latest && readAnnouncementId() !== latest.id;
   const dot = $("#announceDot");
   const unreadPill = $("#announceUnread");
   if (dot) dot.classList.toggle("hidden", !unread);
@@ -5749,10 +5829,10 @@ function updateAnnouncementBadge() {
 function renderAnnouncementHistory() {
   const box = $("#announceList"), count = $("#announceCount");
   if (!box) return;
-  const latest = latestAnnouncement();
+  const latest = latestPushedAnnouncement();
   if (count) count.textContent = String(ANNOUNCEMENTS.length);
-  box.innerHTML = ANNOUNCEMENTS.map((a, i) => {
-    const isNew = latest && a.id === latest.id && readAnnouncementId() !== a.id;
+  box.innerHTML = ANNOUNCEMENTS.map(a => {
+    const isNew = isPushedAnnouncement(a) && latest && a.id === latest.id && readAnnouncementId() !== a.id;
     return '<details class="ann-item">' +
       "<summary><span>" + escapeHtml(a.title) +
         (isNew ? '<span class="ann-new">NEW</span>' : "") +
@@ -5762,10 +5842,12 @@ function renderAnnouncementHistory() {
     "</details>";
   }).join("");
 }
+let activeAnnouncementId = "";
 function openAnnouncement(id) {
   const a = ANNOUNCEMENTS.find(x => x.id === id) || latestAnnouncement();
   const modal = $("#announceModal");
   if (!a || !modal) return;
+  activeAnnouncementId = a.id;
   $("#announceTitle").textContent = a.title;
   $("#announceDate").textContent = a.version + " · " + a.date;
   $("#announceBody").innerHTML = a.html;
@@ -5775,18 +5857,19 @@ function openAnnouncement(id) {
 function closeAnnouncement() {
   const modal = $("#announceModal");
   if (!modal) return;
-  const latest = latestAnnouncement();
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
-  if (latest) markAnnouncementRead(latest.id);
+  if (activeAnnouncementId) markAnnouncementRead(activeAnnouncementId);
 }
 function maybeShowAnnouncement() {
   if (!currentClass || !localStorage.getItem(LS_ONBOARD)) return;
-  const latest = latestAnnouncement();
+  const latest = latestPushedAnnouncement();
   if (latest && readAnnouncementId() !== latest.id) {
     setTimeout(() => openAnnouncement(latest.id), 650);
   }
 }
+const versionEl = $("#appVersion");
+if (versionEl) versionEl.textContent = APP_VERSION;
 const announceTopBtn = $("#announceTopBtn");
 if (announceTopBtn) announceTopBtn.addEventListener("click", () => openAnnouncement());
 const announceCloseBtn = $("#announceCloseBtn");
