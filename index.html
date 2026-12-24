@@ -642,7 +642,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .hero-more[open] summary::after{transform:rotate(-135deg)}
   .hero-detail{font-size:12.5px;line-height:1.7;color:var(--sub);margin:0 0 8px}
   .hero-more .exam-schedule{margin:0 0 10px}
-  .exam-next{margin:0 0 12px;font-size:12px;line-height:1.5;color:#3f5c88;background:#eef3fb;border:1px solid #dce7f7;border-radius:9px;padding:7px 10px;cursor:pointer}
+  .exam-next{margin:0 0 12px;font-size:12px;line-height:1.5;color:#3f5c88;background:#eef3fb;border:1px solid #dce7f7;border-radius:9px;padding:7px 10px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
   .exam-next b{font-weight:700}
   .exam-next.urgent{color:#b42318;background:#fff0f0;border-color:#f3c9c6}
   #setup .sec-modes,#setup .modes{display:none}
@@ -659,6 +659,45 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     .filter-details{padding:0 12px}
   }
 
+
+  /* ===== 班级分流 ===== */
+  .class-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,var(--brand-soft),var(--card) 72%)}
+  .class-bar .cb-text{min-width:0}
+  .class-bar .cb-label,.profile-class .pc-label{display:block;font-size:11px;color:var(--sub);line-height:1.35;margin-bottom:2px}
+  .class-bar b,.profile-class b{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.35}
+  .class-bar .cb-desc,.profile-class small{display:block;font-size:11.5px;color:var(--sub);line-height:1.45;margin-top:2px}
+  .profile-class{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 2px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(135deg,var(--brand-soft),var(--card) 72%)}
+  .profile-class .pc-text{min-width:0;flex:1}
+  .class-modal{max-width:580px;padding:24px}
+  .class-modal .cm-kicker{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.6px;margin:0 0 6px}
+  .class-modal h3{margin:0 0 8px;font-size:21px}
+  .class-modal .cm-desc{margin:0;color:var(--sub);font-size:13px;line-height:1.7}
+  .class-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+  .class-card{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:15px;padding:17px 16px;cursor:pointer;color:var(--ink);font-family:inherit;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+  .class-card:hover{border-color:#b9cdec;box-shadow:0 8px 22px rgba(23,43,77,.09);transform:translateY(-1px)}
+  .class-card.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px rgba(42,93,176,.08)}
+  .class-card .cc-icon{display:block;font-size:25px;line-height:1;margin-bottom:10px}
+  .class-card .cc-name{display:block;font-size:16px;font-weight:800;margin-bottom:5px}
+  .class-card .cc-sub{display:block;font-size:12.5px;line-height:1.6;color:var(--sub)}
+  .class-card .cc-count{display:inline-block;margin-top:11px;font-size:11px;font-weight:700;color:var(--brand);background:rgba(42,93,176,.1);border-radius:999px;padding:3px 9px}
+  .class-note{font-size:12px;line-height:1.7;color:var(--sub);margin:13px 0 0}
+  @media(max-width:600px){
+    .modal-mask{padding:14px}
+    .modal{width:calc(100vw - 28px);max-width:calc(100vw - 28px);max-height:88vh}
+    .class-bar,.profile-class{align-items:stretch;flex-direction:column}
+    .class-bar .btn,.profile-class .btn{
+      align-self:flex-start;flex:0 0 auto;width:auto;min-width:92px;
+      padding:9px 14px;font-size:12.5px;white-space:nowrap
+    }
+    .class-modal{padding:20px 17px;border-radius:16px}
+    .class-options{grid-template-columns:1fr;gap:10px}
+    .class-card{padding:15px}
+    .class-bar .cb-text,.profile-class .pc-text,
+    .cb-label,.cb-desc,.pc-label,.profile-class small,
+    .class-modal .cm-desc,.class-card .cc-name,.class-card .cc-sub,.class-note{
+      min-width:0;white-space:normal;overflow-wrap:break-word;word-break:break-word
+    }
+  }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 </head>
@@ -683,6 +722,14 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   <section id="setup">
     <div class="card hero">
       <h2 class="t">开始练习</h2>
+      <div class="class-bar">
+        <span class="cb-text">
+          <span class="cb-label">当前班级</span>
+          <b data-class-name>选择中…</b>
+          <span class="cb-desc" data-class-desc></span>
+        </span>
+        <button type="button" class="btn ghost small" data-switch-class>切换班级</button>
+      </div>
       <p class="d" id="heroDesc">题库加载中…</p>
       <p class="exam-next hidden" id="examNext"></p>
       <details class="hero-more" id="heroMore">
@@ -804,6 +851,14 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <div class="card profile-hero">
       <h2 class="t">我的学习</h2>
       <p class="d">数据和笔记只保存在本机浏览器；换设备请在下方“数据与备份”导出。</p>
+      <div class="profile-class">
+        <span class="pc-text">
+          <span class="pc-label">当前班级 / 科目范围</span>
+          <b data-class-name>选择中…</b>
+          <small data-class-desc></small>
+        </span>
+        <button type="button" class="btn ghost small" data-switch-class>切换班级</button>
+      </div>
       <div class="stat-grid" id="statsGrid"></div>
     </div>
 
@@ -1034,6 +1089,33 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <button class="btn ghost small" id="mrHome" type="button">返回首页</button>
       <button class="btn ghost small" id="mrRetry" type="button">再考一次</button>
       <button class="btn primary small" id="mrReview" type="button">查看解析</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-mask" id="classModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal class-modal">
+    <p class="cm-kicker">CLASS SELECT</p>
+    <h3 id="classTitle">请选择你的班级</h3>
+    <p class="cm-desc">选择后只显示对应班级的科目，避免两个班级的题库混在一起。选择会保存在当前浏览器，之后默认不再弹出；仍可随时切换。</p>
+    <div class="class-options">
+      <button type="button" class="class-card" data-class="clinical">
+        <span class="cc-icon">🩺</span>
+        <span class="cc-name">临床医学</span>
+        <span class="cc-sub">生理学、保健食品</span>
+        <span class="cc-count">2 个科目</span>
+      </button>
+      <button type="button" class="class-card" data-class="transport">
+        <span class="cc-icon">🚦</span>
+        <span class="cc-name">智能运输工程</span>
+        <span class="cc-sub">大学物理、概率论、电工电子、工程力学、机械设计基础</span>
+        <span class="cc-count">5 个科目</span>
+      </button>
+    </div>
+    <p class="class-note">切换班级不会删除答题记录、错题、收藏和笔记；各科目进度仍按科目分别保存。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost small hidden" id="classCancel">取消</button>
     </div>
   </div>
 </div>
@@ -2808,7 +2890,7 @@ let printRenderedSub = null;
 function printSubjectKey() {
   const v = settings.printSubject;
   if (v === "all") return "all";
-  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v)) return state.activeSub;
+  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v) || !isClassSubject(v)) return state.activeSub;
   return v;
 }
 function printChapterOf(sub) {
@@ -2837,7 +2919,7 @@ function printScopeText() {
   const sub = printSubjectKey();
   const ch = printChapterOf(sub);
   const kind = printKindValue();
-  const parts = [sub === "all" ? "全部科目" : SUBJECTS[sub].name];
+  const parts = [sub === "all" ? "本班全部科目" : SUBJECTS[sub].name];
   if (sub !== "all" && ch !== "all") parts.push(ch);
   if (kind !== "all") parts.push(KIND_LABEL[kind]);
   return parts.join(" · ");
@@ -2875,15 +2957,15 @@ function renderPrintControls() {
   if (!subEl) return;
   const currentName = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "";
   const wanted = settings.printSubject || "current";
-  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted);
+  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted) && isClassSubject(wanted);
   const value = (wanted === "all" || validConcrete) ? wanted : "current";
   if (settings.printSubject !== value) { settings.printSubject = value; saveSettings(); }
 
   const opts = subEl.options || [];
-  const expectedCount = Object.keys(SUBJECTS).length + 2;
+  const expectedCount = visibleSubjectKeys().length + 2;
   const needRebuild = opts.length !== expectedCount ||
     !opts[0] || opts[0].value !== "current" || !opts[1] || opts[1].value !== "all" ||
-    Object.keys(SUBJECTS).some(k => {
+    visibleSubjectKeys().some(k => {
       const opt = subEl.querySelector('option[value="' + k + '"]');
       return !opt || opt.disabled !== !isExamOpen(k);
     });
@@ -2891,7 +2973,7 @@ function renderPrintControls() {
     subEl.innerHTML =
       '<option value="current">当前科目（' + escapeHtml(currentName) + '）</option>' +
       '<option value="all">全部科目（跨科打印）</option>' +
-      Object.keys(SUBJECTS).map(k => {
+      visibleSubjectKeys().map(k => {
         const closed = !isExamOpen(k);
         return '<option value="' + k + '"' + (closed ? ' disabled' : '') + '>' +
           escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止）" : "") + "</option>";
@@ -3080,6 +3162,95 @@ const SUBJECTS = {
   "生理": { name: "生理学", chapters: ["模拟卷一","模拟卷二","模拟卷三"] },
   "机设": { name: "机械设计基础", chapters: ["填空题","判断题","选择题","简答与计算"] }
 };
+
+const CLASS_STORAGE_KEY = "phy_mc_class_v1";
+const CLASS_DEFS = {
+  clinical: {
+    name: "临床医学",
+    desc: "生理学 · 保健食品",
+    subjects: ["生理", "保健"]
+  },
+  transport: {
+    name: "智能运输工程",
+    desc: "物理 · 概率论 · 电工电子 · 工程力学 · 机械设计基础",
+    subjects: ["物理", "概率", "电工", "动力", "机设"]
+  }
+};
+function readStoredClass() {
+  try {
+    const v = localStorage.getItem(CLASS_STORAGE_KEY);
+    return CLASS_DEFS[v] ? v : "";
+  } catch (e) { return ""; }
+}
+let currentClass = readStoredClass();
+function classKeys() {
+  return (CLASS_DEFS[currentClass] && CLASS_DEFS[currentClass].subjects) || [];
+}
+function visibleSubjectKeys() {
+  return classKeys().filter(k => SUBJECTS[k]);
+}
+function isClassSubject(sub) {
+  return classKeys().indexOf(sub) >= 0;
+}
+function applyClassToState() {
+  const keys = visibleSubjectKeys();
+  if (!keys.length) return;
+  if (keys.indexOf(state.activeSub) < 0 || !isExamOpen(state.activeSub)) {
+    state.activeSub = keys.find(k => isExamOpen(k)) || keys[0];
+  }
+  CHAPTERS = SUBJECTS[state.activeSub].chapters.slice();
+  state.activeChapters = new Set(CHAPTERS);
+  state.activeKind = "all";
+  state.favTag = "";
+}
+function renderClassUI() {
+  const meta = CLASS_DEFS[currentClass];
+  document.querySelectorAll("[data-class-name]").forEach(el => {
+    el.textContent = meta ? meta.name : "请选择班级";
+  });
+  document.querySelectorAll("[data-class-desc]").forEach(el => {
+    el.textContent = meta ? meta.desc : "选择后只显示对应科目";
+  });
+  document.querySelectorAll(".class-card").forEach(card => {
+    card.classList.toggle("on", card.dataset.class === currentClass);
+  });
+}
+function openClassPicker(required) {
+  const modal = $("#classModal");
+  if (!modal) return;
+  renderClassUI();
+  const cancel = $("#classCancel");
+  if (cancel) cancel.classList.toggle("hidden", !!required);
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeClassPicker() {
+  const modal = $("#classModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+function chooseClass(key) {
+  if (!CLASS_DEFS[key]) return;
+  const changed = key !== currentClass;
+  currentClass = key;
+  try { localStorage.setItem(CLASS_STORAGE_KEY, key); } catch (e) {}
+  applyClassToState();
+  renderClassUI();
+  if (typeof renderSetup === "function") renderSetup();
+  if (changed) {
+    const search = $("#searchInput");
+    const results = $("#searchResults");
+    if (search) search.value = "";
+    if (results) { results.innerHTML = ""; results.classList.add("hidden"); }
+    if (typeof showView === "function") showView("home");
+  }
+  closeClassPicker();
+  if (typeof LS_ONBOARD !== "undefined" && !localStorage.getItem(LS_ONBOARD)) {
+    setTimeout(openOnboard, 350);
+  }
+}
+
 let CHAPTERS = SUBJECTS["物理"].chapters;
 const state = {
   activeSub: "物理",
@@ -3275,7 +3446,7 @@ const isExamOpen = (sub) => {
   const d = EXAM_DATES[sub];
   return !d || Date.now() < d.getTime();
 };
-const activeQuestions = () => QUESTIONS.filter(q => isExamOpen(q.sub));
+const activeQuestions = () => QUESTIONS.filter(q => isExamOpen(q.sub) && isClassSubject(q.sub));
 const inSub = (q, sub) => q.sub === sub;
 const subCount = (sub) => activeQuestions().filter(q => inSub(q, sub)).length;
 const pool = () => activeQuestions().filter(q =>
@@ -3290,7 +3461,7 @@ const countOf = (kind) => activeQuestions().filter(q => q.kind === kind && q.sub
    ========================================================= */
 function renderSetup() {
   if (!isExamOpen(state.activeSub)) {
-    const firstOpen = Object.keys(SUBJECTS).find(isExamOpen);
+    const firstOpen = visibleSubjectKeys().find(isExamOpen);
     if (firstOpen) {
       state.activeSub = firstOpen;
       CHAPTERS = SUBJECTS[firstOpen].chapters;
@@ -3306,12 +3477,12 @@ function renderSetup() {
   }
   const heroDetail = $("#heroDetail");
   if (heroDetail) {
-    const parts = Object.keys(SUBJECTS).map(k => SUBJECTS[k].name + " " + subCount(k) + " 题");
+    const parts = visibleSubjectKeys().map(k => SUBJECTS[k].name + " " + subCount(k) + " 题");
     heroDetail.textContent = parts.join("、") + "。";
   }
   const schedule = $("#examSchedule");
   if (schedule) {
-    schedule.innerHTML = Object.keys(SUBJECTS).map(k => {
+    schedule.innerHTML = visibleSubjectKeys().map(k => {
       const info = examInfo(k);
       return '<span class="exam-item' + (info.open ? "" : " done") + '">' +
         SUBJECTS[k].name + "：" + info.label + "</span>";
@@ -3320,7 +3491,7 @@ function renderSetup() {
   const examNext = $("#examNext");
   if (examNext) {
     let best = null;
-    Object.keys(SUBJECTS).forEach(k => {
+    visibleSubjectKeys().forEach(k => {
       const d = EXAM_DATES[k];
       if (d && d.getTime() > Date.now() && (!best || d.getTime() < best.t)) {
         best = { k, t: d.getTime(), info: examInfo(k) };
@@ -3357,7 +3528,7 @@ function renderSetup() {
     };
     sbox.appendChild(b);
   };
-  Object.keys(SUBJECTS).forEach(k => smk(k));
+  visibleSubjectKeys().forEach(k => smk(k));
 
   // ---- 题型（单选）----
   const tbox = $("#typeChips");
@@ -3502,6 +3673,7 @@ function renderStats() {
   if (!el) return;
   let answered = 0, right = 0, wrong = 0, noteN = 0, selfN = 0;
   Object.keys(progress).forEach(sub => {
+    if (!isClassSubject(sub)) return;
     Object.keys(progress[sub]).forEach(qid => {
       const r = progress[sub][qid];
       answered++;
@@ -3510,19 +3682,26 @@ function renderStats() {
     });
   });
   Object.keys(notesStore).forEach(sub => {
+    if (!isClassSubject(sub)) return;
     Object.keys(notesStore[sub]).forEach(qid => {
       if (notesStore[sub][qid].text && notesStore[sub][qid].text.trim()) noteN++;
     });
   });
-  Object.keys(selfStore).forEach(sub => { selfN += Object.keys(selfStore[sub]).length; });
+  Object.keys(selfStore).forEach(sub => {
+    if (!isClassSubject(sub)) return;
+    selfN += Object.keys(selfStore[sub]).length;
+  });
   const obj = right + wrong;
   const acc = obj ? Math.round(right / obj * 100) + "%" : "—";
+  const classIdSet = new Set(QUESTIONS.filter(q => isClassSubject(q.sub)).map(q => q.id));
+  const wrongN = [...wrongSet].filter(id => classIdSet.has(id)).length;
+  const favN = [...favSet].filter(id => classIdSet.has(id)).length;
   const cell = (v, l) => '<div class="stat-cell"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>';
   el.innerHTML =
     cell(answered, "已作答") +
     cell(acc, "客观题正确率") +
-    cell(wrongSet.size, "错题本") +
-    cell(favSet.size, "收藏") +
+    cell(wrongN, "错题本") +
+    cell(favN, "收藏") +
     cell(noteN + " / " + selfN, "笔记 / 自评");
 }
 
@@ -4369,7 +4548,7 @@ let mockRenderedSub = null;
 function mockSubjectKey() {
   const v = settings.mockSubject;
   if (v === "all") return "all";
-  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v)) return state.activeSub;
+  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v) || !isClassSubject(v)) return state.activeSub;
   return v;
 }
 function mockChapterOf(sub) {
@@ -4394,7 +4573,7 @@ function mockKindCounts(list) {
 }
 function mockScopeText() {
   const sub = mockSubjectKey();
-  if (sub === "all") return "全部科目（跨科综合）";
+  if (sub === "all") return "本班全部科目（跨科综合）";
   const ch = mockChapterOf(sub);
   return SUBJECTS[sub].name + (ch !== "all" ? " · " + ch : " · 全部章节");
 }
@@ -4412,15 +4591,15 @@ function renderMockControls() {
   if (!subjectEl) return;
   const currentName = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "";
   const wanted = settings.mockSubject || "current";
-  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted);
+  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted) && isClassSubject(wanted);
   const value = (wanted === "all" || validConcrete) ? wanted : "current";
   if (settings.mockSubject !== value) { settings.mockSubject = value; saveSettings(); }
 
   const opts = subjectEl.options || [];
-  const expectedCount = Object.keys(SUBJECTS).length + 2;
+  const expectedCount = visibleSubjectKeys().length + 2;
   const needRebuild = opts.length !== expectedCount ||
     !opts[0] || opts[0].value !== "current" || !opts[1] || opts[1].value !== "all" ||
-    Object.keys(SUBJECTS).some(k => {
+    visibleSubjectKeys().some(k => {
       const opt = subjectEl.querySelector('option[value="' + k + '"]');
       return !opt || opt.disabled !== !isExamOpen(k);
     });
@@ -4428,7 +4607,7 @@ function renderMockControls() {
     subjectEl.innerHTML =
       '<option value="current">当前科目（' + escapeHtml(currentName) + '）</option>' +
       '<option value="all">全部科目（跨科综合）</option>' +
-      Object.keys(SUBJECTS).map(k => {
+      visibleSubjectKeys().map(k => {
         const closed = !isExamOpen(k);
         return '<option value="' + k + '"' + (closed ? ' disabled' : '') + '>' +
           escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止）" : "") + "</option>";
@@ -4475,7 +4654,7 @@ function updateMockMeta() {
   }
   const sub = mockSubjectKey();
   const ch = mockChapterOf(sub);
-  const closedN = Object.keys(SUBJECTS).filter(k => !isExamOpen(k)).length;
+  const closedN = visibleSubjectKeys().filter(k => !isExamOpen(k)).length;
   if (usable <= 0) {
     meta.className = "mock-scope warn";
     let reason;
@@ -5012,6 +5191,18 @@ function showView(name) {
 document.querySelectorAll("[data-view]").forEach(b => {
   b.onclick = () => showView(b.dataset.view);
 });
+document.querySelectorAll("[data-switch-class]").forEach(btn => {
+  btn.addEventListener("click", () => openClassPicker(false));
+});
+document.querySelectorAll(".class-card").forEach(card => {
+  card.addEventListener("click", () => chooseClass(card.dataset.class));
+});
+$("#classCancel").addEventListener("click", closeClassPicker);
+$("#classModal").addEventListener("click", e => {
+  if (e.target === $("#classModal") && $("#classCancel") && !$("#classCancel").classList.contains("hidden")) {
+    closeClassPicker();
+  }
+});
 document.querySelectorAll("[data-quick]").forEach(b => {
   b.onclick = () => {
     const q = b.dataset.quick;
@@ -5051,10 +5242,16 @@ $("#mrRetry").onclick = () => {
 };
 
 /* 初始化 */
+applyClassToState();
+renderClassUI();
 state.shuffleOpts = $("#shuffleOpts").checked;
 window.addEventListener("beforeunload", saveCurrentDraft);
 renderSetup();
-if (!localStorage.getItem(LS_ONBOARD)) setTimeout(openOnboard, 600);
+if (!currentClass) {
+  openClassPicker(true);
+} else if (!localStorage.getItem(LS_ONBOARD)) {
+  setTimeout(openOnboard, 600);
+}
 
 // 页面一直开着时，到考试截止时间也自动下线当前科目
 setInterval(() => {
