@@ -614,7 +614,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .resume-card .btn.primary{background:#fff;color:#244f96}
   .resume-card .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.38)}
   .resume-card .btn:disabled{opacity:.5;cursor:not-allowed}
-  .home-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 2px}
+  .home-entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 2px}
   .entry-card{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--ink);font-family:inherit;box-shadow:var(--shadow);transition:transform .12s ease,border-color .15s}
   .entry-card:hover{border-color:#b9cdec}
   .entry-card:active{transform:scale(.985)}
@@ -688,6 +688,20 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .rail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 10px}
   .rail-title{font-size:14px;font-weight:800;color:var(--ink)}
   .rail-hint{font-size:10.5px;color:var(--sub);white-space:nowrap}
+  .rail-divider{height:1px;background:var(--line);margin:11px 2px 10px}
+  .rail-mock{
+    width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;
+    border:1px solid #d7e4fb;border-radius:13px;background:linear-gradient(135deg,#f5f9ff,#e9f1ff);
+    color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;
+    transition:transform .15s,border-color .15s,box-shadow .15s
+  }
+  .rail-mock:hover{transform:translateY(-1px);border-color:#a9c4f2;box-shadow:0 8px 18px rgba(42,93,176,.12)}
+  .rail-mock:active{transform:translateY(0)}
+  .rm-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:11px;background:#fff;border:1px solid #d7e4fb;font-size:17px}
+  .rm-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+  .rm-text b{font-size:12.5px;line-height:1.25}
+  .rm-text small{font-size:10.5px;line-height:1.35;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rm-arrow{flex:0 0 auto;color:var(--brand);font-size:20px;font-weight:800;line-height:1}
   #subjectRail #subChips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:9px;overflow:visible;padding:0}
   #subjectRail .chip{
     width:100%;min-width:0;flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:10px;
@@ -713,7 +727,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     .rail-head{margin-bottom:8px}
     #subjectRail #subChips{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
     #subjectRail #subChips::-webkit-scrollbar{display:none}
-    #subjectRail .chip{width:auto;min-width:150px;flex:0 0 150px;padding:10px}
+    #subjectRail .chip{width:auto;min-width:158px;flex:0 0 158px;padding:10px}
+    #subjectRail .sub-name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #subjectRail .sub-meta{flex-direction:column;align-items:flex-start;gap:2px}
+    #subjectRail .exam-date{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   }
   @media(max-width:600px){
     .rail-head{margin-bottom:9px}
@@ -723,14 +740,20 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       gap:8px;overflow:visible;padding-bottom:0
     }
     #subjectRail .chip{
-      width:100%;min-width:0;flex:none;min-height:96px;
+      width:100%;min-width:0;flex:none;min-height:88px;
       flex-direction:column;align-items:flex-start;justify-content:flex-start;
-      gap:7px;padding:11px;border-radius:13px
+      gap:6px;padding:10px;border-radius:13px
     }
-    #subjectRail .sub-icon{width:32px;height:32px;flex-basis:32px;font-size:16px;border-radius:10px}
-    #subjectRail .sub-name{font-size:12.5px}
-    #subjectRail .sub-meta{display:flex;flex-wrap:wrap;gap:3px 6px;font-size:10px}
-    #subjectRail .exam-date{flex-basis:100%;white-space:normal}
+    #subjectRail .sub-icon{width:30px;height:30px;flex-basis:30px;font-size:15px;border-radius:9px}
+    #subjectRail .sub-name{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    #subjectRail .sub-meta{display:flex;flex-wrap:nowrap;gap:4px;width:100%;min-width:0;font-size:9.5px}
+    #subjectRail .sub-count{flex:0 0 auto}
+    #subjectRail .exam-date{flex:0 0 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rail-divider{margin:9px 2px 8px}
+    .rail-mock{min-height:58px;padding:9px 10px;border-radius:12px}
+    .rm-icon{width:32px;height:32px;flex-basis:32px;font-size:16px;border-radius:10px}
+    .rm-text b{font-size:12px}
+    .rm-text small{font-size:9.5px}
   }
 
   /* ===== 我的页大按钮分组 ===== */
@@ -788,7 +811,8 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     .goal-main{font-size:12.5px;white-space:normal;line-height:1.35}
     .goal-sub{font-size:10.5px}
     .goal-input{width:54px;padding:5px 7px}
-    .home-entries{gap:8px;margin:10px 0 2px}
+    .home-entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 2px}
+    .home-entries .entry-card:last-child{grid-column:1/-1}
     .entry-card{gap:8px;padding:11px 10px;border-radius:13px}
     .ec-ico{width:32px;height:32px;border-radius:10px}
     .ec-body b{font-size:12.5px}
@@ -828,18 +852,19 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           <span class="rail-hint">点击切换</span>
         </div>
         <div class="chips rail-list" id="subChips" role="group" aria-label="选择科目"></div>
+        <div class="rail-divider" aria-hidden="true"></div>
+        <button type="button" class="rail-mock" id="railMockBtn">
+          <span class="rm-icon" aria-hidden="true">⏱️</span>
+          <span class="rm-text">
+            <b>限时模拟</b>
+            <small id="railMockMeta">按当前科目快速组卷</small>
+          </span>
+          <span class="rm-arrow" aria-hidden="true">›</span>
+        </button>
       </div>
     </aside>
     <div class="card hero">
       <h2 class="t">开始练习</h2>
-      <div class="class-bar">
-        <span class="cb-text">
-          <span class="cb-label">当前班级</span>
-          <b data-class-name>选择中…</b>
-          <span class="cb-desc" data-class-desc></span>
-        </span>
-        <button type="button" class="btn ghost small" data-switch-class>切换班级</button>
-      </div>
       <p class="d" id="heroDesc">题库加载中…</p>
       <p class="exam-next hidden" id="examNext"></p>
       <details class="hero-more" id="heroMore">
@@ -847,16 +872,6 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         <p class="hero-detail" id="heroDetail"></p>
         <p class="exam-schedule" id="examSchedule"></p>
       </details>
-      <div class="goal-bar" id="goalBar">
-        <div>
-          <div class="goal-main" id="goalText">今日 0 / 40 题</div>
-          <div class="goal-sub" id="weekText">本周已练 0 天</div>
-        </div>
-        <div class="goal-track"><i class="goal-fill" id="goalFill"></i></div>
-        <label class="goal-sub" style="display:flex;align-items:center;gap:5px;white-space:nowrap">每日
-          <input class="goal-input" id="goalInput" type="number" min="5" max="300" step="5" value="40">题
-        </label>
-      </div>
       <div class="resume-card hidden" id="resumeCard">
         <div class="rc-top">
           <div class="rc-text">
@@ -887,11 +902,6 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           <span class="ec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
           <span class="ec-body"><b>到期复习</b><small>按记忆曲线安排</small></span>
           <span class="ec-num" id="homeQDue">0</span>
-        </button>
-        <button type="button" class="entry-card" data-quick="mock">
-          <span class="ec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/><path d="M9.6 13.2l1.6 1.6 3.2-3.4"/></svg></span>
-          <span class="ec-body"><b>限时模拟</b><small>选择→填空→大题</small></span>
-          <span class="ec-num" id="homeQMock">0</span>
         </button>
       </div>
       <p class="entry-scope" id="entryScope"></p>
@@ -3760,7 +3770,6 @@ function renderSetup() {
   renderPrintControls();
   renderHomeEntries(n, doneIn, wrongIn, favIn, dueN);
   applySettingsUI();
-  renderGoal();
   renderWeak();
   renderFavTagFilter();
   renderStats();
@@ -3809,10 +3818,9 @@ function renderHomeEntries(n, doneIn, wrongIn, favIn, dueN) {
   setEntry("homeQWrong", wrongIn);
   setEntry("homeQFav", favIn);
   setEntry("homeQDue", dueN);
-  setEntry("homeQMock", n);
   const scope = $("#entryScope");
   if (scope) {
-    scope.textContent = "当前范围：" + name + "；错题、收藏、到期与可抽题量均按当前科目、题型和章节统计。";
+    scope.textContent = "当前范围：" + name + "；错题、收藏和到期数量均按当前科目、题型和章节统计。";
   }
 }
 
@@ -4788,6 +4796,7 @@ function renderMockControls() {
   }
   syncMockInputs();
   updateMockMeta();
+  updateRailMockMeta();
 }
 function updateMockMeta() {
   const meta = $("#mockScopeMeta"), btn = $("#mockStartBtn"), countEl = $("#mockCount");
@@ -4829,6 +4838,13 @@ function updateMockMeta() {
   meta.innerHTML = "范围：<b>" + escapeHtml(mockScopeText()) + "</b>；可抽 <b>" + usable +
     "</b> 题（" + parts.join("，") + "），本次将抽取 <b>" + want + "</b> 题。";
   if (btn) btn.disabled = false;
+}
+function updateRailMockMeta() {
+  const el = $("#railMockMeta");
+  if (!el) return;
+  const count = Math.max(1, Number(settings.mockCount) || 20);
+  const minutes = Number(settings.mockMinutes) || 0;
+  el.textContent = mockScopeText() + " · " + count + "题" + (minutes > 0 ? " · " + minutes + "分钟" : " · 不限时");
 }
 function startMock() {
   const countRaw = Number($("#mockCount").value) || 0;
@@ -5117,6 +5133,8 @@ if (wrongPolicyEl) wrongPolicyEl.onchange = () => {
   settings.wrongPolicy = wrongPolicyEl.value; saveSettings(); renderSetup();
 };
 $("#mockStartBtn").onclick = startMock;
+const railMockBtn = $("#railMockBtn");
+if (railMockBtn) railMockBtn.onclick = startMock;
 const mockSubjectEl = $("#mockSubject");
 if (mockSubjectEl) mockSubjectEl.onchange = () => {
   let v = mockSubjectEl.value;
