@@ -777,8 +777,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .action-tile.danger b,.action-tile.danger small{color:#b42318}
   .print-fields{margin:12px 0 4px}
   @media(max-width:600px){
+    #profile,.profile-stack,.profile-stack>.card,.print-fields,.action-grid,.action-tile,.at-text{min-width:0;max-width:100%}
     .action-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .action-tile{flex-direction:column;align-items:flex-start;gap:8px;min-height:92px;padding:11px;border-radius:13px}
+    .action-tile b,.action-tile small{overflow-wrap:anywhere}
     .action-tile .at-ico{width:32px;height:32px;flex-basis:32px;font-size:16px;border-radius:10px}
     .action-tile b{font-size:12px}
     .action-tile small{font-size:10px}
@@ -823,6 +825,74 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     .badges{display:none}
     #setup .sec{margin-top:14px!important}
   }
+
+  /* ===== v2.6 独立模考页 / 更新公告 ===== */
+  .mock-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .mock-page-head h2{margin:0 0 5px;font-size:21px;line-height:1.3}
+  .mock-page-head p{margin:0;color:var(--sub);font-size:12.5px;line-height:1.65}
+  .mock-page-head .btn{flex:0 0 auto}
+  .mock-kind-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 9px}
+  .mock-kind-title{font-size:13.5px;font-weight:800;color:var(--ink)}
+  .mock-preset-row{display:flex;gap:7px;flex-wrap:wrap}
+  .mock-preset{border:1px solid var(--line);background:var(--card);color:var(--brand);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .mock-preset:hover{border-color:#a9c4f2;background:var(--brand-soft)}
+  .mock-kind-list{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+  .mock-kind-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+  .mk-info{min-width:0}
+  .mk-info b{display:block;font-size:13px;line-height:1.35}
+  .mk-info small{display:block;margin-top:3px;color:var(--sub);font-size:11px;line-height:1.45}
+  .mk-stepper{display:flex;align-items:center;gap:6px}
+  .mk-step{width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--brand);font-size:18px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit}
+  .mk-step:active{transform:scale(.95)}
+  .mk-count{width:62px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-align:center;font-size:13px;font-weight:800;font-family:inherit}
+  .mock-start-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .mock-start-row .btn.primary{flex:1 1 220px;min-height:44px}
+  .announce-top{position:relative;display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--sub);font-size:16px;cursor:pointer}
+  .announce-dot{position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#e5484d;border:1.5px solid var(--card)}
+  .announce-history{margin-top:10px;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:0 12px}
+  .announce-history>summary{list-style:none;cursor:pointer;padding:12px 2px;font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .announce-history>summary::-webkit-details-marker{display:none}
+  .announce-history>summary::after{content:"⌄";color:var(--sub);font-weight:700;flex:0 0 auto}
+  .announce-history[open]>summary::after{content:"⌃"}
+  .announce-summary-label{min-width:0;overflow-wrap:anywhere}
+  .announce-summary-right{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}
+  .announce-count{font-size:10.5px;color:#fff;background:var(--brand);border-radius:999px;padding:2px 7px;font-weight:800}
+  .announce-unread{font-size:10px;color:#c9373d;background:#fdecec;border:1px solid #f6cfd1;border-radius:999px;padding:2px 7px;font-weight:800;white-space:nowrap}
+  .ann-item{padding:12px 0;border-top:1px solid var(--line)}
+  .ann-item:first-child{border-top:0}
+  .ann-item>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:800;line-height:1.45;color:var(--ink);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .ann-item>summary::-webkit-details-marker{display:none}
+  .ann-item>summary::after{content:"⌄";color:var(--sub);flex:0 0 auto}
+  .ann-item[open]>summary::after{content:"⌃"}
+  .ann-meta{display:block;margin-top:4px;font-size:10.5px;font-weight:600;color:var(--sub)}
+  .ann-new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#fdecec;color:#c9373d;font-size:9.5px;vertical-align:1px}
+  .ann-body{margin:9px 0 0;color:var(--sub);font-size:12.5px;line-height:1.75}
+  .ann-body ul{margin:0;padding-left:18px}
+  .ann-body li{margin:4px 0}
+  .announce-modal .modal{max-width:560px}
+  .announce-modal h3{margin:0 0 5px;font-size:19px;line-height:1.35}
+  .announce-modal .am-date{font-size:11.5px;color:var(--sub);margin-bottom:12px}
+  .announce-modal .am-body{font-size:13px;line-height:1.8;color:var(--ink)}
+  .announce-modal .am-body ul{margin:0;padding-left:20px}
+  .announce-modal .modal-actions{margin-top:16px}
+  @media(max-width:600px){
+    .mock-page-head{flex-direction:column;gap:10px}
+    .mock-page-head .btn{width:100%}
+    .mock-page-head h2{font-size:18px}
+    .mock-grid{grid-template-columns:1fr;gap:11px}
+    .mock-kind-toolbar{flex-direction:column;align-items:stretch;gap:8px}
+    .mock-preset-row{width:100%}
+    .mock-preset{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
+    .mock-scope{overflow-wrap:anywhere}
+    .mock-kind-row{grid-template-columns:1fr;gap:9px;padding:11px}
+    .mk-stepper{width:100%;justify-content:space-between}
+    .mk-step{width:38px;height:38px}
+    .mk-count{flex:1;width:auto;height:38px}
+    .mock-start-row{flex-direction:column;align-items:stretch}
+    .mock-start-row .btn{width:100%;flex:1 1 auto;white-space:normal}
+    .mock-preset{padding:6px 8px}
+    .announce-top{width:36px;height:36px}
+  }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
 </head>
@@ -836,6 +906,9 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题</div>
     </div>
     <nav class="topnav" id="topnav">
+      <button type="button" class="announce-top" id="announceTopBtn" aria-label="查看更新公告" title="更新公告">
+        📢<span class="announce-dot hidden" id="announceDot"></span>
+      </button>
       <button type="button" class="nav-btn active" data-view="home">刷题</button>
       <button type="button" class="nav-btn" data-view="me">我的</button>
     </nav>
@@ -963,6 +1036,63 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <p class="tip">选择题/多选题：<span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span> <span class="kbd">5</span> 选择（多选可点多个，可改） · 填空题：直接打字，或点符号按钮插入 μ₀、/ 等 · <span class="kbd">Enter</span> 确认／下一题 · <span class="kbd">F</span> 收藏</p>
   </section>
 
+  <!-- ===== 视图：限时模拟组卷 ===== -->
+  <section id="mockSetup" class="hidden">
+    <div class="card mock-page">
+      <div class="mock-page-head">
+        <div>
+          <h2>限时模拟组卷</h2>
+          <p>选择科目、章节、时长和各题型数量；大题也可以单独设置数量，交卷后可对照参考答案自评。</p>
+        </div>
+        <button type="button" class="btn ghost small" id="mockBackBtn">← 返回刷题</button>
+      </div>
+
+      <div class="mock-grid">
+        <div class="field full">
+          <label for="mockSubject">考试科目</label>
+          <select id="mockSubject" aria-label="考试科目"></select>
+        </div>
+        <div class="field full">
+          <label for="mockChapter">章节范围</label>
+          <select id="mockChapter" aria-label="章节范围"></select>
+        </div>
+        <div class="field">
+          <label for="mockMinutes">限时（分钟，0 不限）</label>
+          <input id="mockMinutes" type="number" min="0" max="300" step="5" value="30" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="mockOrder">出题顺序</label>
+          <select id="mockOrder">
+            <option value="random">随机打乱</option>
+            <option value="order">按原卷顺序</option>
+          </select>
+        </div>
+        <input type="hidden" id="mockCount" value="20">
+      </div>
+
+      <div class="mock-kind-toolbar">
+        <span class="mock-kind-title">各题型数量</span>
+        <div class="mock-preset-row" aria-label="快捷题量">
+          <button type="button" class="mock-preset" data-mock-preset="objective">客观题满量</button>
+          <button type="button" class="mock-preset" data-mock-preset="all">全部满量</button>
+          <button type="button" class="mock-preset" data-mock-preset="clear">清空</button>
+        </div>
+      </div>
+      <div class="mock-kind-list" id="mockKindList" aria-label="各题型抽题数量"></div>
+
+      <div class="mock-scope" id="mockScopeMeta" aria-live="polite"></div>
+
+      <div class="check-row" style="margin:12px 0 0">
+        <label><input type="checkbox" id="mockStrict" checked> 交卷前隐藏答案、解析和错题收录（严格模考）</label>
+      </div>
+
+      <div class="mock-start-row">
+        <button type="button" class="btn primary" id="mockStartBtn">开始模拟</button>
+        <button type="button" class="btn ghost" id="mockResetBtn">恢复默认题量</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 视图：我的 ===== -->
   <section id="profile" class="hidden">
     <div class="card profile-hero">
@@ -994,25 +1124,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         <span>在“错题重练”中达到连续答对次数后自动移出错题本；答错会重新计数。</span>
       </div>
       </div>
-      <div class="mock-card">
-        <h3>限时模拟卷</h3>
-        <p>可选择科目、章节和题量；默认抽取所选范围的选择、多选与填空题，勾选后可加入大题。严格模式下交卷前不显示答案、解析和错题收录，交卷后统一评分并可回看解析。</p>
-        <div class="mock-grid">
-          <div class="field full"><label for="mockSubject">考试科目</label><select id="mockSubject" aria-label="考试科目"></select></div>
-          <div class="field full"><label for="mockChapter">章节范围</label><select id="mockChapter" aria-label="章节范围"></select></div>
-          <div class="field"><label for="mockCount">题量</label><input id="mockCount" type="number" min="1" max="500" value="20" inputmode="numeric"></div>
-          <div class="field"><label for="mockMinutes">限时（分钟，0 不限）</label><input id="mockMinutes" type="number" min="0" max="300" step="5" value="30" inputmode="numeric"></div>
-          <div class="field mock-order-field"><label for="mockOrder">出题顺序</label>
-            <select id="mockOrder"><option value="random">随机打乱</option><option value="order">按原卷顺序</option></select>
-          </div>
-        </div>
-        <div class="mock-scope" id="mockScopeMeta" aria-live="polite"></div>
-        <div class="check-row">
-          <label><input type="checkbox" id="mockStrict" checked> 交卷前隐藏答案与解析（严格模考）</label>
-          <label><input type="checkbox" id="mockEssay"> 包含大题（大题不自动评分，交卷后可自评）</label>
-        </div>
-        <button class="btn primary small" id="mockStartBtn" type="button">开始模拟</button>
-      </div>
+      <!-- 限时模拟已迁移到独立组卷页，入口在首页科目栏下方 -->
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -1089,6 +1201,14 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         </button>
       </div>
       <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2 class="sec">更新公告</h2>
+      <details class="announce-history" id="announceHistory">
+        <summary><span class="announce-summary-label">查看历次更新</span><span class="announce-summary-right"><span class="announce-unread hidden" id="announceUnread">有新公告</span><span class="announce-count" id="announceCount">0</span></span></summary>
+        <div id="announceList"></div>
+      </details>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -1242,6 +1362,17 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   </div>
 </div>
 
+
+<div class="modal-mask announce-modal" id="announceModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal">
+    <h3 id="announceTitle">更新公告</h3>
+    <div class="am-date" id="announceDate"></div>
+    <div class="am-body" id="announceBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn primary small" id="announceCloseBtn">我知道了</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal-mask" id="classModal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal class-modal">
@@ -2770,7 +2901,7 @@ const LS_STREAK    = "phy_mc_wrong_streak_v1";
 
 const settings = Object.assign({
   font: "normal", theme: "light", dailyGoal: 40, wrongPolicy: "twice",
-  mockSubject: "current", mockChapters: {},
+  mockSubject: "current", mockChapters: {}, mockKindScopes: {},
   mockCount: 20, mockMinutes: 30, mockOrder: "random",
   mockStrict: true, mockEssay: false,
   printSubject: "current", printChapters: {}, printKind: "all"
@@ -3387,6 +3518,8 @@ function chooseClass(key) {
   applyClassToState();
   renderClassUI();
   if (typeof renderSetup === "function") renderSetup();
+  if (typeof renderMockControls === "function") renderMockControls();
+  if (typeof renderPrintControls === "function") renderPrintControls();
   if (changed) {
     const search = $("#searchInput");
     const results = $("#searchResults");
@@ -3766,14 +3899,9 @@ function renderSetup() {
         ? "只做做错过的题，连续答对 3 次后移出；答错重新计数"
         : "只做做错过的题，连续答对 2 次后移出；答错重新计数";
   }
-  renderMockControls();
-  renderPrintControls();
   renderHomeEntries(n, doneIn, wrongIn, favIn, dueN);
   applySettingsUI();
-  renderWeak();
-  renderFavTagFilter();
-  renderStats();
-  renderSearch();
+  try { updateRailMockMeta(); } catch (e) {}
 }
 
 function renderHomeEntries(n, doneIn, wrongIn, favIn, dueN) {
@@ -4013,6 +4141,7 @@ function startRound(mode, customList) {
   state.startAt = Date.now();
   state.locked = false;
   $("#setup").classList.add("hidden");
+  $("#mockSetup").classList.add("hidden");
   $("#profile").classList.add("hidden");
   $("#result").classList.add("hidden");
   $("#quiz").classList.remove("hidden");
@@ -4715,13 +4844,19 @@ function mockChapterOf(sub) {
   const saved = settings.mockChapters && settings.mockChapters[sub];
   return (saved === "all" || SUBJECTS[sub].chapters.indexOf(saved) >= 0) ? saved : "all";
 }
+const MOCK_KIND_DEFS = [
+  { key: "choice", label: "单选题", short: "单选" },
+  { key: "multi", label: "多选题", short: "多选" },
+  { key: "fill", label: "填空题", short: "填空" },
+  { key: "essay", label: "大题 / 问答题", short: "大题" }
+];
 function mockScopeQuestions(includeEssay) {
   const sub = mockSubjectKey();
   const ch = mockChapterOf(sub);
   return activeQuestions().filter(q => {
     if (sub !== "all" && q.sub !== sub) return false;
     if (sub !== "all" && ch !== "all" && q.ch !== ch) return false;
-    if (!includeEssay && q.kind === "essay") return false;
+    if (includeEssay === false && q.kind === "essay") return false;
     return true;
   });
 }
@@ -4730,11 +4865,109 @@ function mockKindCounts(list) {
   list.forEach(q => { c[q.kind] = (c[q.kind] || 0) + 1; });
   return c;
 }
+function mockAvailability() {
+  return mockKindCounts(mockScopeQuestions(true));
+}
+function mockScopeKey(sub, ch) {
+  return (sub || mockSubjectKey()) + "||" + (ch || mockChapterOf(sub));
+}
+function distributeMockTotal(total, available, includeEssay) {
+  const keys = MOCK_KIND_DEFS.map(d => d.key)
+    .filter(k => includeEssay || k !== "essay")
+    .filter(k => (available[k] || 0) > 0);
+  const result = { choice: 0, multi: 0, fill: 0, essay: 0 };
+  const sum = keys.reduce((n, k) => n + available[k], 0);
+  if (!sum || total <= 0) return result;
+  total = Math.min(total, sum);
+  const raw = keys.map(k => ({ key: k, value: total * available[k] / sum }));
+  raw.forEach(x => { result[x.key] = Math.floor(x.value); });
+  let remain = total - Object.values(result).reduce((a, b) => a + b, 0);
+  raw.sort((a, b) => (b.value - Math.floor(b.value)) - (a.value - Math.floor(a.value)));
+  for (let i = 0; remain > 0 && i < raw.length; i++, remain--) result[raw[i].key]++;
+  return result;
+}
+function defaultMockKindCounts(available) {
+  const oldTotal = Math.max(0, Number(settings.mockCount) || 20);
+  const includeEssay = settings.mockEssay === true;
+  return distributeMockTotal(oldTotal, available, includeEssay);
+}
+function getMockKindCounts() {
+  const available = mockAvailability();
+  const key = mockScopeKey();
+  settings.mockKindScopes = settings.mockKindScopes || {};
+  let saved = settings.mockKindScopes[key];
+  if (!saved || typeof saved !== "object") {
+    saved = defaultMockKindCounts(available);
+    settings.mockKindScopes[key] = saved;
+  }
+  const counts = { choice: 0, multi: 0, fill: 0, essay: 0 };
+  MOCK_KIND_DEFS.forEach(d => {
+    const n = Number(saved[d.key]);
+    counts[d.key] = Number.isFinite(n) ? Math.max(0, Math.min(available[d.key] || 0, Math.floor(n))) : 0;
+  });
+  return counts;
+}
+function saveMockKindCounts(counts) {
+  const key = mockScopeKey();
+  settings.mockKindScopes = settings.mockKindScopes || {};
+  settings.mockKindScopes[key] = counts;
+  saveSettings();
+}
+function setMockKindCount(kind, value) {
+  const available = mockAvailability();
+  const counts = getMockKindCounts();
+  if (!Object.prototype.hasOwnProperty.call(counts, kind)) return;
+  counts[kind] = Math.max(0, Math.min(available[kind] || 0, Math.floor(Number(value) || 0)));
+  saveMockKindCounts(counts);
+  const input = $("#mockCount_" + kind);
+  if (input && document.activeElement !== input) input.value = String(counts[kind]);
+  updateMockMeta();
+  updateRailMockMeta();
+  return counts[kind];
+}
+function setMockPreset(mode) {
+  const available = mockAvailability();
+  let counts;
+  if (mode === "clear") {
+    counts = { choice: 0, multi: 0, fill: 0, essay: 0 };
+  } else if (mode === "all") {
+    counts = Object.assign({}, available);
+  } else {
+    counts = distributeMockTotal(
+      MOCK_KIND_DEFS.reduce((n, d) => n + available[d.key], 0),
+      available,
+      false
+    );
+    counts.essay = 0;
+  }
+  saveMockKindCounts(counts);
+  renderMockKindRows();
+  updateMockMeta();
+  updateRailMockMeta();
+}
 function mockScopeText() {
   const sub = mockSubjectKey();
   if (sub === "all") return "本班全部科目（跨科综合）";
   const ch = mockChapterOf(sub);
   return SUBJECTS[sub].name + (ch !== "all" ? " · " + ch : " · 全部章节");
+}
+function renderMockKindRows() {
+  const box = $("#mockKindList");
+  if (!box) return;
+  const available = mockAvailability();
+  const counts = getMockKindCounts();
+  box.innerHTML = MOCK_KIND_DEFS.map(d => {
+    const max = available[d.key] || 0;
+    const value = counts[d.key] || 0;
+    return '<div class="mock-kind-row" data-kind="' + d.key + '">' +
+      '<div class="mk-info"><b>' + d.label + '</b>' +
+      '<small>本范围可抽 <b>' + max + '</b> 题</small></div>' +
+      '<div class="mk-stepper">' +
+        '<button type="button" class="mk-step" data-step="-1" aria-label="减少' + d.label + '数量">−</button>' +
+        '<input class="mk-count" id="mockCount_' + d.key + '" type="number" min="0" max="' + max + '" value="' + value + '" inputmode="numeric" aria-label="' + d.label + '数量">' +
+        '<button type="button" class="mk-step" data-step="1" aria-label="增加' + d.label + '数量">＋</button>' +
+      "</div></div>";
+  }).join("");
 }
 function syncMockInputs() {
   const count = $("#mockCount"), mins = $("#mockMinutes"), order = $("#mockOrder"),
@@ -4794,6 +5027,7 @@ function renderMockControls() {
     }
     chapterEl.value = sub === "all" ? "all" : mockChapterOf(sub);
   }
+  renderMockKindRows();
   syncMockInputs();
   updateMockMeta();
   updateRailMockMeta();
@@ -4801,72 +5035,75 @@ function renderMockControls() {
 function updateMockMeta() {
   const meta = $("#mockScopeMeta"), btn = $("#mockStartBtn"), countEl = $("#mockCount");
   if (!meta) return;
-  const essayEl = $("#mockEssay");
-  const includeEssay = !!(essayEl && essayEl.checked);
-  const all = mockScopeQuestions(true);
-  const objN = all.filter(q => q.kind !== "essay").length;
-  const essayN = all.length - objN;
-  const usable = includeEssay ? all.length : objN;
-  if (countEl) {
-    countEl.max = String(Math.max(1, usable || 1));
-    const raw = Number(countEl.value) || 0;
-    if (usable > 0 && raw > usable) countEl.value = String(usable);
-  }
+  const available = mockAvailability();
+  const counts = getMockKindCounts();
+  const allN = MOCK_KIND_DEFS.reduce((n, d) => n + (available[d.key] || 0), 0);
+  const want = MOCK_KIND_DEFS.reduce((n, d) => n + (counts[d.key] || 0), 0);
+  if (countEl) countEl.value = String(want);
   const sub = mockSubjectKey();
   const ch = mockChapterOf(sub);
   const closedN = visibleSubjectKeys().filter(k => !isExamOpen(k)).length;
-  if (usable <= 0) {
+  if (allN <= 0) {
     meta.className = "mock-scope warn";
     let reason;
     if (sub === "all") reason = "当前没有可抽取的开放科目题目";
     else if (!isExamOpen(sub)) reason = "该科目已截止，不能组卷；可选择其他科目或“全部科目”。";
-    else if (ch !== "all" && objN === 0 && essayN > 0 && !includeEssay)
-      reason = "所选章节目前只有大题；勾选“包含大题”后即可组卷。";
-    else if (ch !== "all") reason = "所选章节在当前题型范围下没有题目，请更换章节、题型或勾选大题。";
-    else reason = "该科目在当前题型范围下没有题目，请勾选大题或更换科目。";
+    else if (ch !== "all") reason = "所选章节在当前题型范围下没有题目，请更换章节或范围。";
+    else reason = "该科目当前没有可用于模拟的题目，请更换科目或章节。";
     if (sub === "all" && closedN > 0) reason += "（" + closedN + " 个已截止科目已自动排除）";
     meta.textContent = reason;
     if (btn) btn.disabled = true;
     return;
   }
-  const raw = countEl ? (Number(countEl.value) || 0) : 0;
-  const want = raw > 0 ? Math.min(raw, usable) : usable;
-  const parts = ["客观题 " + objN + " 道"];
-  if (essayN > 0) parts.push("大题 " + essayN + " 道" + (includeEssay ? "" : "（未勾选）"));
-  if (sub === "all" && closedN > 0) parts.push(closedN + " 个已截止科目不计入");
+  if (want <= 0) {
+    meta.className = "mock-scope warn";
+    meta.textContent = "请至少为一种题型设置大于 0 的题量；大题数量单独设置，不会自动加入。";
+    if (btn) btn.disabled = true;
+    return;
+  }
   meta.className = "mock-scope";
-  meta.innerHTML = "范围：<b>" + escapeHtml(mockScopeText()) + "</b>；可抽 <b>" + usable +
-    "</b> 题（" + parts.join("，") + "），本次将抽取 <b>" + want + "</b> 题。";
+  const parts = MOCK_KIND_DEFS.map(d => d.short + " " + counts[d.key] + "/" + available[d.key]);
+  if (sub === "all" && closedN > 0) parts.push(closedN + " 个已截止科目不计入");
+  meta.innerHTML = "范围：<b>" + escapeHtml(mockScopeText()) + "</b>；本次共抽取 <b>" + want +
+    "</b> 题（" + parts.join("，") + "）。";
   if (btn) btn.disabled = false;
 }
 function updateRailMockMeta() {
   const el = $("#railMockMeta");
   if (!el) return;
-  const count = Math.max(1, Number(settings.mockCount) || 20);
+  const counts = getMockKindCounts();
+  const total = MOCK_KIND_DEFS.reduce((n, d) => n + (counts[d.key] || 0), 0);
   const minutes = Number(settings.mockMinutes) || 0;
-  el.textContent = mockScopeText() + " · " + count + "题" + (minutes > 0 ? " · " + minutes + "分钟" : " · 不限时");
+  el.textContent = mockScopeText() + " · " + total + "题" + (minutes > 0 ? " · " + minutes + "分钟" : " · 不限时");
 }
 function startMock() {
-  const countRaw = Number($("#mockCount").value) || 0;
   const minutes = Math.max(0, Number($("#mockMinutes").value) || 0);
-  const strict = $("#mockStrict").checked;
-  const includeEssay = $("#mockEssay").checked;
+  const strict = $("#mockStrict") ? $("#mockStrict").checked : true;
   const sub = mockSubjectKey();
   const chapter = mockChapterOf(sub);
-  let list = mockScopeQuestions(includeEssay);
+  const availableQuestions = mockScopeQuestions(true);
+  const counts = getMockKindCounts();
+  let list = [];
+  MOCK_KIND_DEFS.forEach(d => {
+    const pool = availableQuestions.filter(q => q.kind === d.key);
+    const n = Math.min(counts[d.key] || 0, pool.length);
+    const picked = $("#mockOrder").value === "order"
+      ? pool.slice(0, n)
+      : shuffle(pool).slice(0, n);
+    list = list.concat(picked);
+  });
   if (!list.length) {
     updateMockMeta();
     const meta = $("#mockScopeMeta");
     alert((meta && meta.textContent) ? meta.textContent : "当前范围没有可用于模拟的题目。");
     return;
   }
-  const count = Math.min(countRaw || list.length, list.length);
-  if (countRaw > list.length) alert("题量超过可用题数，已按全部 " + list.length + " 题抽取。");
-  list = $("#mockOrder").value === "order" ? list.slice(0, count) : shuffle(list).slice(0, count);
+  settings.mockEssay = counts.essay > 0;
+  saveSettings();
   list = sortMockQuestions(list);
   if (state.mock && state.mock.timer) clearInterval(state.mock.timer);
   state.mock = {
-    minutes, strict, essay: includeEssay,
+    minutes, strict, essay: counts.essay > 0,
     scope: { sub, chapter, label: mockScopeText(), total: list.length, counts: mockKindCounts(list) },
     deadline: minutes ? Date.now() + minutes * 60000 : 0,
     timer: null, review: false, finished: false
@@ -5134,7 +5371,19 @@ if (wrongPolicyEl) wrongPolicyEl.onchange = () => {
 };
 $("#mockStartBtn").onclick = startMock;
 const railMockBtn = $("#railMockBtn");
-if (railMockBtn) railMockBtn.onclick = startMock;
+if (railMockBtn) railMockBtn.onclick = openMockSetup;
+const mockBackBtn = $("#mockBackBtn");
+if (mockBackBtn) mockBackBtn.onclick = () => showView("home");
+const mockResetBtn = $("#mockResetBtn");
+if (mockResetBtn) mockResetBtn.onclick = () => {
+  const sub = mockSubjectKey(), ch = mockChapterOf(sub);
+  settings.mockKindScopes = settings.mockKindScopes || {};
+  delete settings.mockKindScopes[mockScopeKey(sub, ch)];
+  settings.mockCount = 20;
+  settings.mockEssay = false;
+  saveSettings();
+  renderMockControls();
+};
 const mockSubjectEl = $("#mockSubject");
 if (mockSubjectEl) mockSubjectEl.onchange = () => {
   let v = mockSubjectEl.value;
@@ -5152,7 +5401,8 @@ if (mockChapterEl) mockChapterEl.onchange = () => {
     settings.mockChapters[sub] = mockChapterEl.value;
   }
   saveSettings();
-  updateMockMeta();
+  mockRenderedSub = null;
+  renderMockControls();
 };
 ["mockCount", "mockMinutes"].forEach(id => {
   const el = $("#" + id);
@@ -5177,6 +5427,29 @@ if (mockEssayEl) mockEssayEl.onchange = () => {
   saveSettings();
   updateMockMeta();
 };
+const mockKindListEl = $("#mockKindList");
+if (mockKindListEl) {
+  mockKindListEl.addEventListener("click", e => {
+    const btn = e.target.closest("[data-step]");
+    if (!btn) return;
+    const row = btn.closest(".mock-kind-row");
+    const input = row && row.querySelector(".mk-count");
+    if (!input) return;
+    const next = (Number(input.value) || 0) + Number(btn.dataset.step);
+    const clamped = setMockKindCount(row.dataset.kind, next);
+    input.value = String(clamped);
+  });
+  mockKindListEl.addEventListener("change", e => {
+    const input = e.target.closest(".mk-count");
+    if (!input) return;
+    const row = input.closest(".mock-kind-row");
+    const clamped = setMockKindCount(row.dataset.kind, input.value);
+    input.value = String(clamped);
+  });
+}
+document.querySelectorAll("[data-mock-preset]").forEach(btn => {
+  btn.addEventListener("click", () => setMockPreset(btn.dataset.mockPreset));
+});
 $("#mrReview").onclick = reviewMock;
 $("#mrHome").onclick = () => { $("#mockResultModal").classList.remove("open"); backHome(); };
 
@@ -5344,18 +5617,34 @@ function openOnboard() { obIndex = 0; renderOb(); $("#onboardModal").classList.a
 function closeOnboard() {
   $("#onboardModal").classList.remove("open");
   try { localStorage.setItem(LS_ONBOARD, "1"); } catch (e) {}
+  setTimeout(maybeShowAnnouncement, 450);
 }
 function setNav(name) {
-  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  const navName = name === "mock" ? "home" : name;
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === navName));
 }
 function showView(name) {
   if (!$("#quiz").classList.contains("hidden")) return;
   $("#setup").classList.toggle("hidden", name !== "home");
+  $("#mockSetup").classList.toggle("hidden", name !== "mock");
   $("#profile").classList.toggle("hidden", name !== "me");
   $("#result").classList.add("hidden");
   setNav(name);
-  if (name === "me") { try { renderStats(); } catch (e) {} }
+  if (name === "me") {
+    try {
+      renderStats();
+      renderWeak();
+      renderFavTagFilter();
+      renderPrintControls();
+    } catch (e) {}
+  }
+  if (name === "mock") {
+    try { renderMockControls(); } catch (e) {}
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function openMockSetup() {
+  showView("mock");
 }
 document.querySelectorAll("[data-view]").forEach(b => {
   b.onclick = () => showView(b.dataset.view);
@@ -5376,8 +5665,7 @@ document.querySelectorAll("[data-quick]").forEach(b => {
   b.onclick = () => {
     const q = b.dataset.quick;
     if (q === "mock") {
-      showView("me");
-      setTimeout(() => { const el = $("#mockCount"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+      openMockSetup();
       return;
     }
     showView("home");
@@ -5410,6 +5698,113 @@ $("#mrRetry").onclick = () => {
   startMock();
 };
 
+/* ===== 更新公告：新版本自动弹一次，历史保留并折叠 ===== */
+const LS_ANNOUNCE_READ = "phy_mc_announce_read_v1";
+const ANNOUNCEMENTS = [
+  {
+    id: "v26-mock-kind-counts",
+    version: "v2.6",
+    date: "2026-12-24",
+    title: "模拟卷可分题型设量，首页加载也做了精简",
+    html: "<ul>" +
+      "<li>限时模拟改为独立组卷页：可选择科目、章节、考试时长和出题顺序。</li>" +
+      "<li>单选、多选、填空、大题分别设置数量；大题不再依赖统一开关，设为 0 就不抽，设为具体数量就按数量抽取。</li>" +
+      "<li>新增客观题满量、全部满量、清空和恢复默认题量，手机上使用加减按钮即可调整。</li>" +
+      "<li>科目导航、班级切换、首页信息密度和“我的”页操作区继续适配手机。</li>" +
+      "<li>首屏非必要模块延迟到对应页面再渲染；首次访问后会缓存站点资源，下次打开可减少重复传输，实际速度仍受网络、机型和浏览器缓存策略影响。</li>" +
+      "<li>我的页新增折叠的更新公告；已读最新版本后不会再次自动弹出，历史版本仍可随时展开查看。</li>" +
+      "</ul>"
+  },
+  {
+    id: "v25-print-and-phys-analysis",
+    version: "v2.5",
+    date: "2026-12-24",
+    title: "打印范围、生理学解析与班级分流",
+    html: "<ul>" +
+      "<li>打印支持选择科目、章节、题型、错题和答案解析，跨科目可自动分组。</li>" +
+      "<li>补全生理学 240 道客观题解析，并保留 9 道大题原有参考答案与解题步骤。</li>" +
+      "<li>新增临床医学、智能运输工程两个班级；切换班级只改变可见科目和统计范围，不删除本机学习记录。</li>" +
+      "<li>手机端科目选择改为大卡片，“我的”页常用操作整理为大按键。</li>" +
+      "</ul>"
+  }
+];
+function latestAnnouncement() { return ANNOUNCEMENTS[0] || null; }
+function readAnnouncementId() {
+  try { return localStorage.getItem(LS_ANNOUNCE_READ) || ""; } catch (e) { return ""; }
+}
+function markAnnouncementRead(id) {
+  if (!id) return;
+  try { localStorage.setItem(LS_ANNOUNCE_READ, id); } catch (e) {}
+  updateAnnouncementBadge();
+}
+function updateAnnouncementBadge() {
+  const latest = latestAnnouncement();
+  const unread = !latest || readAnnouncementId() !== latest.id;
+  const dot = $("#announceDot");
+  const unreadPill = $("#announceUnread");
+  if (dot) dot.classList.toggle("hidden", !unread);
+  if (unreadPill) unreadPill.classList.toggle("hidden", !unread);
+  if (!unread) document.querySelectorAll("#announceList .ann-new").forEach(el => el.remove());
+}
+function renderAnnouncementHistory() {
+  const box = $("#announceList"), count = $("#announceCount");
+  if (!box) return;
+  const latest = latestAnnouncement();
+  if (count) count.textContent = String(ANNOUNCEMENTS.length);
+  box.innerHTML = ANNOUNCEMENTS.map((a, i) => {
+    const isNew = latest && a.id === latest.id && readAnnouncementId() !== a.id;
+    return '<details class="ann-item">' +
+      "<summary><span>" + escapeHtml(a.title) +
+        (isNew ? '<span class="ann-new">NEW</span>' : "") +
+        '<span class="ann-meta">' + escapeHtml(a.version + " · " + a.date) + "</span>" +
+      "</span></summary>" +
+      '<div class="ann-body">' + a.html + "</div>" +
+    "</details>";
+  }).join("");
+}
+function openAnnouncement(id) {
+  const a = ANNOUNCEMENTS.find(x => x.id === id) || latestAnnouncement();
+  const modal = $("#announceModal");
+  if (!a || !modal) return;
+  $("#announceTitle").textContent = a.title;
+  $("#announceDate").textContent = a.version + " · " + a.date;
+  $("#announceBody").innerHTML = a.html;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeAnnouncement() {
+  const modal = $("#announceModal");
+  if (!modal) return;
+  const latest = latestAnnouncement();
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  if (latest) markAnnouncementRead(latest.id);
+}
+function maybeShowAnnouncement() {
+  if (!currentClass || !localStorage.getItem(LS_ONBOARD)) return;
+  const latest = latestAnnouncement();
+  if (latest && readAnnouncementId() !== latest.id) {
+    setTimeout(() => openAnnouncement(latest.id), 650);
+  }
+}
+const announceTopBtn = $("#announceTopBtn");
+if (announceTopBtn) announceTopBtn.addEventListener("click", () => openAnnouncement());
+const announceCloseBtn = $("#announceCloseBtn");
+if (announceCloseBtn) announceCloseBtn.addEventListener("click", closeAnnouncement);
+const announceModal = $("#announceModal");
+if (announceModal) announceModal.addEventListener("click", e => {
+  if (e.target === announceModal) closeAnnouncement();
+});
+renderAnnouncementHistory();
+updateAnnouncementBadge();
+
+/* 二次访问缓存：仅在 http(s) 静态部署环境启用，本地 file:// 自动跳过 */
+if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
 /* 初始化 */
 applyClassToState();
 renderClassUI();
@@ -5420,6 +5815,8 @@ if (!currentClass) {
   openClassPicker(true);
 } else if (!localStorage.getItem(LS_ONBOARD)) {
   setTimeout(openOnboard, 600);
+} else {
+  setTimeout(maybeShowAnnouncement, 700);
 }
 
 // 页面一直开着时，到考试截止时间也自动下线当前科目
