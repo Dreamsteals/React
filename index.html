@@ -230,9 +230,25 @@
     .stat-cell .l{font-size:10.5px;line-height:1.3}
     .stat-cell:last-child{grid-column:1/-1}
     .topbar{flex-direction:column;align-items:stretch;gap:8px}
-    .topbar .left{min-width:0;flex:1 1 auto}
-    .topbar .right-actions{justify-content:flex-start;flex-wrap:wrap}
-    .exam-pill{white-space:normal;max-width:100%;text-align:left}
+    .topbar .left{min-width:0;flex:1 1 auto;flex-wrap:wrap;row-gap:6px;gap:6px}
+    #qPos{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+    #qChapter{flex:1 1 110px;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #examPill{flex:0 0 100%;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .topbar .right-actions{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+    .exam-pill{white-space:nowrap;max-width:100%;text-align:left}
+    #panelToggle{
+      min-height:34px;padding:6px 11px;border-color:transparent;color:#fff;
+      background:linear-gradient(135deg,#2a5db0,#4b8ce0);
+      box-shadow:0 5px 14px rgba(42,93,176,.25);
+    }
+    #panelToggle .panel-entry-count{background:rgba(255,255,255,.22);color:#fff}
+    #tagBtn,#corrBtn{min-height:34px;padding:6px 9px}
+    #favBtn{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
+    #accText{margin-left:0;align-self:center;font-variant-numeric:tabular-nums}
+    @media(max-width:430px){
+      #tagBtn .btn-label,#corrBtn .btn-label{display:none}
+      #tagBtn,#corrBtn{width:34px;padding:0;justify-content:center}
+    }
 
     .card{padding:16px 14px 14px;border-radius:12px}
     .card + .card{margin-top:12px}
@@ -264,15 +280,24 @@
     .fb .res{font-size:13.5px}
 
     /* 按钮：整行高一点，确认键更好按 */
-    .actions{gap:8px;margin-top:13px}
-    .btn{padding:14px 14px;font-size:15px;border-radius:11px}
-    .btn.ghost{flex:0 0 76px;padding:14px 8px}
+    .actions{display:grid;grid-template-columns:62px 82px minmax(0,1fr);gap:8px;margin-top:13px}
+    .actions .btn{padding:14px 10px;font-size:14.5px;border-radius:11px}
+    .actions .btn.ghost{flex:none;width:100%;padding:14px 6px}
+    #bottomPanelBtn{
+      display:inline-flex;align-items:center;justify-content:center;gap:4px;
+      min-height:48px;padding:10px 6px;font-size:13px;font-weight:700;
+      color:var(--brand);background:var(--brand-soft);border:1px solid #c9dcf5;
+    }
+    #bottomPanelBtn span{font-size:14px}
+    #nextBtn{min-width:0;padding-left:8px;padding-right:8px}
     .fav{font-size:20px;line-height:1;padding:3px 6px}
 
     /* 手机端：选题面板放到题目下方，不再侧栏 */
     .quiz-wrap{grid-template-columns:1fr;gap:12px}
     .panel{position:static;padding:13px 12px}
-    .qgrid{grid-template-columns:repeat(6,1fr);gap:7px}
+    .panel .panel-meta{font-size:12px;line-height:1.5}
+    .qgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+    .qgrid button{aspect-ratio:auto;min-height:38px;border-radius:9px;font-size:12.5px}
     .qlegend{margin-top:9px}
 
     .score{font-size:40px}
@@ -290,6 +315,11 @@
     .qtext{font-size:15px}
     .opt{font-size:14.5px}
     .stat .v{font-size:16px}
+    .actions{grid-template-columns:56px 74px minmax(0,1fr);gap:6px}
+    .btn{font-size:13.5px;padding-left:5px;padding-right:5px}
+    #bottomPanelBtn{font-size:12px}
+    .qgrid{gap:5px}
+    .qgrid button{min-height:36px;font-size:12px}
   }
   .qmock{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fff3d6;border:1px solid #f0d48a;border-radius:999px;padding:1px 8px;margin-right:7px;vertical-align:1px;white-space:nowrap}.qorig{display:inline-block;font-size:11px;font-weight:700;color:#33507f;background:#eaf1fc;border:1px solid #c9d9f3;border-radius:999px;padding:1px 8px;margin-right:7px;vertical-align:1px;white-space:nowrap}
   /* ---- 填空题输入 ---- */
@@ -394,6 +424,7 @@ html[data-theme="dark"] .opt .k{background:#263550;color:#b9d0ff}
 html[data-theme="dark"] .opt.sel{background:#24365f;border-color:var(--brand)}
 html[data-theme="dark"] .qgrid button.done.ok{background:var(--ok-soft);color:var(--ok);border-color:#2c7a5e}
 html[data-theme="dark"] .qgrid button.done.bad{background:var(--bad-soft);color:var(--bad);border-color:#8a3d3a}
+html[data-theme="dark"] #bottomPanelBtn{background:var(--brand-soft);color:#b9d0ff;border-color:#33486f}
 html[data-theme="dark"] .qgrid button.fav::after{color:var(--warn)}
 html[data-theme="dark"] .fb,html[data-theme="dark"] .essay-ans,html[data-theme="dark"] .note-box,
 html[data-theme="dark"] .goal-bar,html[data-theme="dark"] .weak-box,html[data-theme="dark"] .mock-card,
@@ -424,6 +455,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 }
 .iconbtn:hover{color:var(--brand);border-color:var(--brand)}
 .iconbtn.on{color:#fff;background:var(--brand);border-color:var(--brand)}
+.panel-entry{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.panel-entry-ico{font-size:13px;line-height:1}
+.panel-entry-count{min-width:31px;padding:1px 5px;border-radius:999px;background:rgba(42,93,176,.12);color:var(--brand);font-size:10.5px;line-height:1.45;text-align:center;font-variant-numeric:tabular-nums}
+#bottomPanelBtn{display:none}
 .topbar .right-actions{position:relative;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .goal-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 2px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--brand-soft),transparent)}
 .goal-main{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
@@ -497,6 +532,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   }
   html[data-theme="dark"] #quiz .actions{background:rgba(27,36,52,.97)}
   #quitBtn{display:none}
+  #bottomPanelBtn{display:inline-flex}
   #qPanel{
     position:fixed!important;left:0;right:0;bottom:0;top:auto!important;max-height:74vh;overflow:auto;
     border-radius:18px 18px 0 0;z-index:45;transform:translateY(112%);transition:transform .26s ease;
@@ -906,7 +942,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <div class="logo">Φ</div>
     <div>
       <h1>期末刷题</h1>
-      <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题<span class="app-version" id="appVersion">v2.6.1</span></div>
+      <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题<span class="app-version" id="appVersion">v2.7.1</span></div>
     </div>
     <nav class="topnav" id="topnav">
       <button type="button" class="announce-top" id="announceTopBtn" aria-label="查看更新公告" title="更新公告">
@@ -1232,10 +1268,14 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         <span class="pill exam-pill" id="examPill"></span>
       </div>
       <div class="right-actions">
-        <button class="iconbtn" id="panelToggle" type="button">题号</button>
-        <button class="iconbtn" id="tagBtn" type="button" title="给本题加标签">🏷 标签</button>
-        <button class="iconbtn" id="corrBtn" type="button" title="报告题目或答案问题">纠错</button>
-        <button class="fav" id="favBtn" title="收藏本题">★</button>
+        <button class="iconbtn panel-entry" id="panelToggle" type="button" aria-label="打开题号预览和答题卡">
+          <span class="panel-entry-ico" aria-hidden="true">▦</span>
+          <span class="panel-entry-text">题号</span>
+          <b class="panel-entry-count" id="panelBadge">0/0</b>
+        </button>
+        <button class="iconbtn" id="tagBtn" type="button" title="给本题加标签"><span aria-hidden="true">🏷</span><span class="btn-label">标签</span></button>
+        <button class="iconbtn" id="corrBtn" type="button" title="报告题目或答案问题"><span aria-hidden="true">!</span><span class="btn-label">纠错</span></button>
+        <button class="fav" id="favBtn" title="收藏本题" aria-label="收藏本题">★</button>
         <span id="accText" style="margin-left:2px">正确 0</span>
         <div class="tag-pop" id="tagPop">
           <div class="tp-title">本题标签（回车添加，可用于收藏筛选）</div>
@@ -1284,6 +1324,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
           </div>
           <div class="actions">
             <button class="btn ghost" id="prevBtn" disabled>上一题</button>
+            <button class="btn ghost mobile-panel-btn" id="bottomPanelBtn" type="button" aria-label="打开题号预览和答题卡"><span aria-hidden="true">▦</span>题号</button>
             <button class="btn primary" id="nextBtn" disabled>确认作答</button>
             <button class="btn ghost" id="quitBtn">返回</button>
           </div>
@@ -2786,6 +2827,8 @@ const QUESTIONS = [
 {id:"JD-C20",sub:"机设",ch:"选择题",src:"机械设计基础·选择题·21",kind:"choice",q:"对于一般用途的阶梯轴，当各段直径相差不大、力学性能相差不大时，适合选择（　）。",opts:["自由锻件","冲压件","棒料","砂型铸造"],ans:2,ana:"直径相差不大的一般阶梯轴直接选用棒料下料。",kp:"毛坯选择"},
 {id:"JD-C21",sub:"机设",ch:"选择题",src:"机械设计基础·选择题·22",kind:"choice",q:"划分加工阶段的依据是（　）。",opts:["主要表面的加工过程","次要表面的加工过程","外圆表面的加工过程","内孔表面的加工过程"],ans:0,ana:"加工阶段按主要表面的加工过程划分。",kp:"工艺过程划分"},
 {id:"JD-C22",sub:"机设",ch:"选择题",src:"机械设计基础·选择题·23",kind:"choice",q:"选择定位基准的顺序是（　）。",opts:["先选粗基准","先选精基准","粗、精基准同时选","以上三项都不是"],ans:1,ana:"先确定精基准（定位基面），再据此选择粗基准。",kp:"基准选择顺序"},
+{id:"JD-C23",sub:"机设",ch:"选择题",src:"机械设计基础·新增轴承代号选择题·1",kind:"choice",q:"根据滚动轴承代号的含义，下列对“6308”的解释，正确的是（　）。",opts:["深沟球轴承，中系列；内径 $d=40\\,\\mathrm{mm}$；按课件说明为公差等级 0 级、游隙组 0 组","深沟球轴承，轻系列；内径 $d=80\\,\\mathrm{mm}$；公差等级 0 级、游隙组 0 组","角接触球轴承，中系列；内径 $d=40\\,\\mathrm{mm}$；公差等级 4 级","圆锥滚子轴承，中系列；内径 $d=40\\,\\mathrm{mm}$；游隙组 0 组"],ans:0,ana:"“6”表示深沟球轴承；“3”表示中系列；内径代号“08”对应 $d=08\\times5=40\\,\\mathrm{mm}$。按本题课件表述，公差等级为 0 级、游隙组为 0 组。严格按标准代号理解，普通公差等级常可省略为 P0，普通游隙也常用 C0 表示；若试卷给出的是省略代号的课件口径，以题干课件为准。",kp:"滚动轴承代号：6308"},
+{id:"JD-C24",sub:"机设",ch:"选择题",src:"机械设计基础·新增轴承代号选择题·2",kind:"choice",q:"根据滚动轴承代号的含义，下列对“7214AC/P4”的解释，正确的是（　）。",opts:["角接触球轴承，轻系列；内径 $d=70\\,\\mathrm{mm}$；公称接触角 $\\alpha=25°$；公差等级为 4 级","深沟球轴承，轻系列；内径 $d=70\\,\\mathrm{mm}$；公称接触角 $\\alpha=25°$；公差等级为 4 级","角接触球轴承，中系列；内径 $d=140\\,\\mathrm{mm}$；公称接触角 $\\alpha=15°$；公差等级为 4 级","圆锥滚子轴承，轻系列；内径 $d=70\\,\\mathrm{mm}$；公称接触角 $\\alpha=25°$；公差等级为 0 级"],ans:0,ana:"“7”表示角接触球轴承；“2”表示轻系列；内径代号“14”对应 $d=14\\times5=70\\,\\mathrm{mm}$；“AC”表示公称接触角 $\\alpha=25°$；“/P4”表示公差等级为 4 级。课件另将游隙组说明为 0 组；严格的游隙代号通常需以 C0、C2、C3 等单独标注，未标注时一般按普通组理解，具体以任课教师和教材口径为准。",kp:"滚动轴承代号：7214AC/P4"},
 {id:"JD-Q01",sub:"机设",ch:"简答与计算",src:"机械设计基础·简答题·1",kind:"essay",q:"弹性滑动与打滑的区别。",ans:"弹性滑动：带为弹性体，紧边与松边拉力不同导致变形量不同而引起的相对滑动，是不可避免的正常现象。\n打滑：过载引起的全面滑动，是可以避免的失效形式。\n弹性滑动使传动比不准确；打滑则使传动失效。",ana:"",kp:"弹性滑动与打滑"},
 {id:"JD-Q02",sub:"机设",ch:"简答与计算",src:"机械设计基础·简答题·2",kind:"essay",q:"轴承代号 30208 的含义。",ans:"“3”表示圆锥滚子轴承；\n“02”表示尺寸系列（宽度系列 0，直径系列 2）；\n“08”表示内径代号，内径 $d=8\\times5=40\\,\\mathrm{mm}$；\n该轴承可同时承受径向载荷和单向轴向载荷。",ana:"",kp:"轴承代号含义"},
 {id:"JD-Q03",sub:"机设",ch:"简答与计算",src:"机械设计基础·简答题·3",kind:"essay",q:"螺纹联接防松的必要性及常用方法。",ans:"必要性：在冲击、振动或变载荷下，螺纹副间摩擦力可能减小或瞬间消失，导致联接松动，影响机器正常工作甚至引发事故。\n方法举例：双螺母对顶防松（摩擦防松）；开口销与六角开槽螺母配合（机械防松）；端焊或粘接（永久防松）。",ana:"",kp:"螺纹防松"},
@@ -4160,7 +4203,13 @@ function renderQuestion() {
   const q = item.q;
 
   $("#qPos").textContent = (state.idx + 1) + " / " + state.queue.length;
-  $("#qChapter").textContent = (q.mock ? "模拟 · " : "") + SUBJECTS[q.sub].name + " · " + KIND_LABEL[q.kind] + " · " + q.ch;
+  const kindLabel = KIND_LABEL[q.kind] || "";
+  const chapterParts = [(q.mock ? "模拟 · " : "") + SUBJECTS[q.sub].name, kindLabel, q.ch]
+    .filter(Boolean);
+  if (q.ch && kindLabel && q.ch === kindLabel) chapterParts.splice(1, 1);
+  const chapterText = chapterParts.join(" · ");
+  $("#qChapter").textContent = chapterText;
+  $("#qChapter").title = chapterText;
   const examPill = $("#examPill");
   const info = examInfo(q.sub);
   examPill.textContent = info.label;
@@ -4295,6 +4344,8 @@ function renderPanel() {
   $("#panelMeta").textContent = isStrictMockNow()
     ? ("共 " + total + " 题 · 已答 " + done)
     : ("共 " + total + " 题 · 已答 " + done + " · 答对 " + right);
+  const panelBadge = $("#panelBadge");
+  if (panelBadge) panelBadge.textContent = (state.idx + 1) + "/" + total;
   grid.innerHTML = "";
   state.queue.forEach((item, i) => {
     const a = state.answered[i];
@@ -5457,7 +5508,13 @@ document.querySelectorAll("[data-mock-preset]").forEach(btn => {
 $("#mrReview").onclick = reviewMock;
 $("#mrHome").onclick = () => { $("#mockResultModal").classList.remove("open"); backHome(); };
 
-$("#panelToggle").onclick = () => document.body.classList.add("panel-open");
+function openQuestionPanel() {
+  if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
+  document.body.classList.add("panel-open");
+}
+$("#panelToggle").onclick = openQuestionPanel;
+const bottomPanelBtn = $("#bottomPanelBtn");
+if (bottomPanelBtn) bottomPanelBtn.onclick = openQuestionPanel;
 $("#panelMask").onclick = () => document.body.classList.remove("panel-open");
 
 const tagPop = $("#tagPop"), tagInput = $("#tagInput");
@@ -5703,11 +5760,24 @@ $("#mrRetry").onclick = () => {
 };
 
 /* ===== 更新公告：小版本可自动推送；历史公告仅折叠展示 ===== */
-const APP_VERSION = "v2.6.1";
+const APP_VERSION = "v2.7.1";
 const LS_ANNOUNCE_READ = "phy_mc_announce_read_v1";
 /* push 默认为 true；仅整理历史、不自动弹窗的版本显式设为 false。
    以后发布需要推送的小版本时，在数组最前面新增一条且保留 push:true。 */
 const ANNOUNCEMENTS = [
+  {
+    id: "v271-bearing-codes-mobile-nav",
+    version: "v2.7.1",
+    date: "2026-12-25",
+    title: "新增轴承代号题，手机答题卡更醒目",
+    push: true,
+    html: "<ul>" +
+      "<li>机械设计基础新增 2 道轴承代号选择题：6308、7214AC/P4，并补充内径、系列、接触角、公差等级和游隙等解析。</li>" +
+      "<li>手机端答题页顶部的题号入口改为高亮答题卡按钮，实时显示当前题号/总题数。</li>" +
+      "<li>底部操作栏新增“题号”入口，答题时可随时打开题号预览；题号网格在小屏上改为更紧凑的七列触控布局。</li>" +
+      "<li>压缩手机端科目、题型和章节信息的换行占用，标签、纠错等辅助按钮在窄屏上收为图标，减少顶部拥挤。</li>" +
+      "</ul>"
+  },
   {
     id: "v26-mock-kind-counts",
     version: "v2.6",
