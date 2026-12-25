@@ -568,13 +568,14 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 .export-primary{grid-column:1/-1;border-color:#b9cdec;background:linear-gradient(135deg,#f2f7ff 0%,#fff 72%)}
 .export-primary .at-ico{background:#e6f0ff;color:#1f5fbf}
 .export-mobile-note{margin:10px 0 0;padding:9px 11px;border:1px solid #d7e4f7;border-radius:11px;background:#f6f9ff;color:#42526e;font-size:11.5px;line-height:1.65}
-.export-modal .modal{width:min(1180px,calc(100vw - 28px));max-width:min(1180px,calc(100vw - 28px));max-height:94vh;padding:0;overflow:hidden;display:flex;flex-direction:column}
-.export-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.export-modal .modal{width:min(1180px,calc(100vw - 28px));max-width:min(1180px,calc(100vw - 28px));height:min(94vh,980px);max-height:94vh;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.export-head{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:var(--card)}
 .export-head h3{margin:0;font-size:18px;line-height:1.35}
 .export-head p{margin:5px 0 0;color:var(--sub);font-size:12px;line-height:1.55}
 .export-x{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:20px;line-height:1;color:var(--sub);cursor:pointer}
-.export-layout{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:0;flex:1}
-.export-controls{padding:13px 14px;overflow:auto;border-right:1px solid var(--line);background:var(--bg)}
+.export-layout{position:relative;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;flex:1}
+.export-controls{min-height:0;padding:13px 14px;overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line);background:var(--bg)}
+.export-drawer-bar{display:none}
 .ex-section{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 10px;overflow:hidden}
 .ex-section>summary{list-style:none;cursor:pointer;padding:10px 11px;font-size:12.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
 .ex-section>summary::-webkit-details-marker{display:none}
@@ -599,13 +600,21 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 .ex-qitem:last-child{border-bottom:0}
 .ex-qitem input{margin-top:3px;width:14px;height:14px;accent-color:var(--brand)}
 .ex-qid{display:inline-block;margin-right:5px;color:var(--brand);font-size:10px;font-weight:850}
-.ex-qtext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:var(--ink)}
+.ex-qtext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:var(--ink);word-break:break-word}
+.ex-img-mark{display:inline-block;margin-left:4px;color:#1f5fbf;font-size:10px;font-weight:800;white-space:nowrap}
 .ex-empty{padding:14px;text-align:center;color:var(--sub);font-size:11.5px;line-height:1.6}
 .ex-count-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:#e8f0ff;color:#1f5fbf;font-size:10px;font-weight:850}
-.export-preview-pane{min-width:0;display:flex;flex-direction:column;background:#e8edf5}
-.export-preview-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;border-bottom:1px solid #d8dfeb;background:#f7f9fc;color:#526071;font-size:11px}
-.export-preview-scroll{flex:1;overflow:auto;padding:20px}
-.export-sheet{width:100%;max-width:820px;min-height:1000px;margin:0 auto;padding:var(--ex-pad,16mm);background:#fff;color:#111;box-shadow:0 10px 28px rgba(30,45,70,.16);font-size:var(--ex-font,11pt);line-height:var(--ex-lh,1.55);box-sizing:border-box}
+.export-preview-pane{min-width:0;min-height:0;display:flex;flex-direction:column;background:#e8edf5}
+.export-preview-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;border-bottom:1px solid #d8dfeb;background:#f7f9fc;color:#526071;font-size:11px}
+.export-preview-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.export-preview-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.export-zoom{display:inline-flex;align-items:center;border:1px solid #d3dce9;border-radius:8px;overflow:hidden;background:#fff}
+.export-zoom button{width:28px;height:27px;border:0;background:transparent;color:#334155;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+.export-zoom button:active{background:#eaf2ff}
+.export-zoom output{min-width:42px;text-align:center;font-size:10.5px;color:#526071;font-weight:800}
+.export-mobile-settings{display:none;border:1px solid #b9cdec;background:#eef5ff;color:#1f5fbf;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.export-preview-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px;scrollbar-gutter:stable}
+.export-sheet{width:100%;max-width:820px;min-height:1000px;margin:0 auto;padding:var(--ex-pad,16mm);background:#fff;color:#111;box-shadow:0 10px 28px rgba(30,45,70,.16);font-size:var(--ex-font,11pt);line-height:var(--ex-lh,1.55);box-sizing:border-box;transform-origin:top center}
 .export-sheet h1{font-size:1.45em;line-height:1.3;text-align:center;margin:0 0 8px}
 .export-sheet .ex-header-meta{text-align:center;color:#555;font-size:.78em;margin-bottom:12px}
 .export-sheet .pq-group{font-size:1.08em;font-weight:850;margin:1.05em 0 .45em;padding-bottom:.22em;border-bottom:2px solid #222;break-after:avoid-page}
@@ -628,27 +637,53 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 .export-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid var(--line);background:var(--card)}
 .export-foot-hint{min-width:0;color:var(--sub);font-size:10.5px;line-height:1.45}
 .export-foot .modal-actions{margin:0;flex:0 0 auto}
+.export-drawer-backdrop{display:none}
 @media(max-width:900px){
-  .export-layout{grid-template-columns:1fr;overflow:auto}
-  .export-controls{border-right:0;border-bottom:1px solid var(--line);max-height:48vh;overflow:auto}
-  .export-preview-pane{min-height:58vh}
+  .export-modal .modal{height:100dvh;max-height:100dvh;border-radius:0}
+  .export-layout{grid-template-columns:minmax(0,1fr)}
+  .export-preview-pane{min-height:0}
   .export-preview-scroll{padding:12px}
-  .export-sheet{padding:14mm 12mm;min-height:auto}
-  .export-foot{align-items:stretch;flex-direction:column}
-  .export-foot .modal-actions{width:100%}
-  .export-foot .btn{flex:1}
-}
-@media(max-width:430px){
-  .modal-mask.export-modal{padding:0}
-  .export-modal .modal{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
-  .export-head{padding:13px 14px 10px}
-  .export-head h3{font-size:16px}
-  .export-controls{padding:10px;max-height:46vh}
-  .export-preview-bar{padding:7px 10px}
-  .export-preview-scroll{padding:9px}
-  .export-sheet{font-size:10.5pt}
+  .export-sheet{padding:13mm 11mm;min-height:auto}
+  .export-foot{padding:9px 11px calc(9px + env(safe-area-inset-bottom));gap:8px}
+  .export-foot-hint{display:none}
+  .export-foot .modal-actions{width:100%;gap:7px}
+  .export-foot .btn{flex:1;min-width:0;padding-left:7px;padding-right:7px;font-size:12px;line-height:1.25}
+  .export-mobile-settings{display:inline-flex}
+  .export-drawer-backdrop{
+    display:block;position:absolute;inset:0;z-index:4;border:0;padding:0;
+    background:rgba(15,23,42,.46);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;
+  }
+  .export-controls{
+    position:absolute;top:0;right:0;bottom:0;z-index:5;width:min(92vw,382px);max-width:92vw;
+    height:100%;max-height:none;border-right:0;border-left:1px solid var(--line);
+    box-shadow:-18px 0 44px rgba(15,23,42,.24);transform:translateX(106%);
+    transition:transform .24s cubic-bezier(.22,.8,.28,1);padding:0 14px 18px;
+  }
+  .export-drawer-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    position:sticky;top:0;z-index:2;margin:0 -14px 11px;padding:12px 14px;
+    background:var(--card);border-bottom:1px solid var(--line);font-size:14px;font-weight:900;color:var(--ink);
+  }
+  .export-drawer-bar .ex-mini-btn{padding:7px 12px}
+  .export-modal.settings-open .export-controls{transform:translateX(0)}
+  .export-modal.settings-open .export-drawer-backdrop{opacity:1;visibility:visible}
   .export-sheet .pq-opts.two-col{grid-template-columns:1fr}
-  .export-foot{padding:10px 12px}
+}
+@media(max-width:600px){
+  .modal-mask.export-modal{padding:0}
+  .export-head{padding:12px 13px 10px}
+  .export-head h3{font-size:16px}
+  .export-head p{display:none}
+  .export-preview-bar{padding:7px 9px;gap:6px}
+  .export-preview-meta{display:none}
+  .export-preview-tools{margin-left:auto}
+  .export-zoom button{width:26px;height:26px}
+  .export-zoom output{min-width:38px}
+  .export-preview-scroll{padding:9px}
+  .export-sheet{padding:12mm 9mm;font-size:var(--ex-font,11.5pt)}
+  .export-sheet h1{font-size:1.32em}
+  .export-foot{padding-left:9px;padding-right:9px}
+  .export-foot .btn{font-size:11.5px}
 }
 #printRoot.export-mode{width:auto}
 #printRoot.export-mode .export-sheet{box-shadow:none;max-width:none;padding:0;min-height:auto}
@@ -998,12 +1033,17 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .ann-body{margin:9px 0 0;color:var(--sub);font-size:12.5px;line-height:1.75}
   .ann-body ul{margin:0;padding-left:18px}
   .ann-body li{margin:4px 0}
-  .announce-modal .modal{max-width:560px}
-  .announce-modal h3{margin:0 0 5px;font-size:19px;line-height:1.35}
-  .announce-modal .am-date{font-size:11.5px;color:var(--sub);margin-bottom:12px}
+  .announce-modal .modal{max-width:560px;max-height:88dvh;overflow-y:auto}
+  .am-big-title{font-size:30px;line-height:1.1;font-weight:950;letter-spacing:.18em;color:var(--ink);margin:0 0 5px}
+  .announce-modal .am-date{font-size:11.5px;color:var(--sub);margin-bottom:10px}
+  .announce-modal .am-subtitle{margin:0 0 10px;font-size:15.5px;line-height:1.45;font-weight:850;color:var(--brand)}
   .announce-modal .am-body{font-size:13px;line-height:1.8;color:var(--ink)}
   .announce-modal .am-body ul{margin:0;padding-left:20px}
-  .announce-modal .modal-actions{margin-top:16px}
+  .announce-modal .modal-actions{margin-top:16px;position:sticky;bottom:-20px;background:linear-gradient(to top,var(--card) 78%,transparent);padding:12px 0 0}
+  @media(max-width:600px){
+    .announce-modal .modal{padding:20px 18px calc(18px + env(safe-area-inset-bottom));border-radius:18px}
+    .am-big-title{font-size:27px}
+  }
   .ann-source{margin:10px 2px 0;color:var(--sub);font-size:10.5px;line-height:1.5}
   .ann-source a{color:var(--brand);text-decoration:none}
   .app-version{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:10px;font-weight:800;vertical-align:1px;white-space:nowrap}
@@ -1035,7 +1075,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     <div class="logo">Φ</div>
     <div>
       <h1>期末刷题</h1>
-      <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题<span class="app-version" id="appVersion">v2.7.1</span></div>
+      <div class="sub">选择科目 · 题型 / 章节筛选 · 右侧可直接选题<span class="app-version" id="appVersion">v2.7.3</span></div>
     </div>
     <nav class="topnav" id="topnav">
       <button type="button" class="announce-top" id="announceTopBtn" aria-label="查看更新公告" title="更新公告">
@@ -1341,7 +1381,7 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
     </div>
 
     <div class="card" style="margin-top:14px">
-      <h2 class="sec">更新公告</h2>
+      <h2 class="sec">公告</h2>
       <details class="announce-history" id="announceHistory">
         <summary><span class="announce-summary-label">查看历次更新</span><span class="announce-summary-right"><span class="announce-unread hidden" id="announceUnread">有新公告</span><span class="announce-count" id="announceCount">0</span></span></summary>
         <div id="announceList"></div>
@@ -1507,9 +1547,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 
 
 <div class="modal-mask announce-modal" id="announceModal" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="modal">
-    <h3 id="announceTitle">更新公告</h3>
+  <div class="modal announce-dialog">
+    <div class="am-big-title" id="announceBigTitle">公告</div>
     <div class="am-date" id="announceDate"></div>
+    <h3 class="am-subtitle" id="announceTitle">更新公告</h3>
     <div class="am-body" id="announceBody"></div>
     <div class="modal-actions">
       <button type="button" class="btn primary small" id="announceCloseBtn">我知道了</button>
@@ -1569,7 +1610,12 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       <button type="button" class="export-x" id="exportCloseX" aria-label="关闭导出窗口">×</button>
     </div>
     <div class="export-layout">
-      <div class="export-controls">
+      <button type="button" class="export-drawer-backdrop" id="exportDrawerBackdrop" aria-label="关闭设置面板"></button>
+      <div class="export-controls" id="exportControls">
+        <div class="export-drawer-bar">
+          <span>筛选与排版</span>
+          <button type="button" class="ex-mini-btn" id="exportSettingsDone">完成</button>
+        </div>
         <details class="ex-section" open>
           <summary>题目范围</summary>
           <div class="ex-section-body">
@@ -1676,8 +1722,16 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       </div>
       <div class="export-preview-pane">
         <div class="export-preview-bar">
-          <span id="exportPreviewMeta">正在生成预览…</span>
-          <button type="button" class="ex-mini-btn" id="exportRefreshBtn">刷新预览</button>
+          <span class="export-preview-meta" id="exportPreviewMeta">正在生成预览…</span>
+          <div class="export-preview-tools">
+            <div class="export-zoom" aria-label="预览缩放">
+              <button type="button" id="exportZoomOut" aria-label="缩小预览">−</button>
+              <output id="exportZoomValue" aria-live="polite">100%</output>
+              <button type="button" id="exportZoomIn" aria-label="放大预览">+</button>
+            </div>
+            <button type="button" class="export-mobile-settings" id="exportOpenSettings">筛选 / 排版</button>
+            <button type="button" class="ex-mini-btn" id="exportRefreshBtn">刷新</button>
+          </div>
         </div>
         <div class="export-preview-scroll">
           <article class="export-sheet" id="exportPreview" aria-label="试卷预览"></article>
@@ -5836,10 +5890,15 @@ const DEFAULT_EXPORT_PREFS = {
   margin: 16
 };
 let exportPrefs = Object.assign({}, DEFAULT_EXPORT_PREFS, loadObj(EXPORT_PREF_KEY));
+if (!exportPrefs.mobileReadableV273) {
+  exportPrefs.fontSize = Math.max(Number(exportPrefs.fontSize) || 11, 11.5);
+  exportPrefs.mobileReadableV273 = true;
+}
 let exportSelectedIds = new Set();
 let exportSelectionReady = false;
 let exportPreviewTimer = null;
 let exportImageCache = new Map();
+let exportPreviewZoom = (window.matchMedia && window.matchMedia("(max-width:900px)").matches) ? 1.08 : 1;
 
 function saveExportPrefs() { saveObj(EXPORT_PREF_KEY, exportPrefs); }
 function exportPlainText(value) {
@@ -6014,7 +6073,14 @@ function renderExportQuestionList() {
     idLine.textContent = q.id + " · " + (KIND_LABEL[q.kind] || "题目");
     const stem = document.createElement("span");
     stem.className = "ex-qtext";
-    stem.textContent = exportPlainText(q.q);
+    stem.innerHTML = formatRichText(q.q);
+    if (q.img || (Array.isArray(q.optImgs) && q.optImgs.some(Boolean))) {
+      const imgMark = document.createElement("span");
+      imgMark.className = "ex-img-mark";
+      imgMark.textContent = "［含图］";
+      stem.appendChild(imgMark);
+    }
+    renderMath(stem);
     textWrap.append(idLine, stem);
     label.append(input, textWrap);
     frag.appendChild(label);
@@ -6047,13 +6113,24 @@ function openExportModal(options) {
   }
   renderExportQuestionList();
   modal.classList.add("open");
+  modal.classList.remove("settings-open");
   modal.setAttribute("aria-hidden", "false");
+  const controls = $("#exportControls");
+  if (controls) controls.scrollTop = 0;
   scheduleExportPreview();
+}
+function openExportSettings() {
+  const modal = $("#exportModal");
+  if (modal) modal.classList.add("settings-open");
+}
+function closeExportSettings() {
+  const modal = $("#exportModal");
+  if (modal) modal.classList.remove("settings-open");
 }
 function closeExportModal() {
   const modal = $("#exportModal");
   if (!modal) return;
-  modal.classList.remove("open");
+  modal.classList.remove("open", "settings-open");
   modal.setAttribute("aria-hidden", "true");
 }
 function exportRichText(text, forWord) {
@@ -6192,6 +6269,14 @@ function applyExportCSS(root) {
   root.style.setProperty("--ex-lh", String(lh));
   root.style.setProperty("--ex-gap", gap + "pt");
   root.style.setProperty("--ex-pad", margin + "mm");
+  root.style.zoom = Math.abs(exportPreviewZoom - 1) < 0.01 ? "" : exportPreviewZoom.toFixed(2);
+  const zoomOut = $("#exportZoomValue");
+  if (zoomOut) zoomOut.textContent = Math.round(exportPreviewZoom * 100) + "%";
+}
+function setExportPreviewZoom(next) {
+  exportPreviewZoom = Math.min(1.6, Math.max(0.7, Number(next) || 1));
+  const preview = $("#exportPreview");
+  if (preview) applyExportCSS(preview);
 }
 function renderExportPreview() {
   const preview = $("#exportPreview");
@@ -6367,9 +6452,17 @@ function bindExportModal() {
   const on = (id, event, fn) => { const el = $(id); if (el) el.addEventListener(event, fn); };
   on("#exportCloseBtn", "click", closeExportModal);
   on("#exportCloseX", "click", closeExportModal);
+  on("#exportOpenSettings", "click", openExportSettings);
+  on("#exportSettingsDone", "click", closeExportSettings);
+  on("#exportDrawerBackdrop", "click", closeExportSettings);
+  on("#exportZoomIn", "click", () => setExportPreviewZoom(exportPreviewZoom + 0.1));
+  on("#exportZoomOut", "click", () => setExportPreviewZoom(exportPreviewZoom - 0.1));
   modal.addEventListener("click", e => { if (e.target === modal) closeExportModal(); });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && modal.classList.contains("open")) closeExportModal();
+    if (e.key === "Escape" && modal.classList.contains("open")) {
+      if (modal.classList.contains("settings-open")) closeExportSettings();
+      else closeExportModal();
+    }
   });
   on("#exportTitle", "input", () => { exportPrefs.title = $("#exportTitle").value; saveExportPrefs(); scheduleExportPreview(); });
   on("#exportSubject", "change", () => {
@@ -6674,11 +6767,23 @@ $("#mrRetry").onclick = () => {
 };
 
 /* ===== 更新公告：小版本可自动推送；历史公告仅折叠展示 ===== */
-const APP_VERSION = "v2.7.2";
+const APP_VERSION = "v2.7.3";
 const LS_ANNOUNCE_READ = "phy_mc_announce_read_v1";
 /* push 默认为 true；仅整理历史、不自动弹窗的版本显式设为 false。
    以后发布需要推送的小版本时，在数组最前面新增一条且保留 push:true。 */
 const ANNOUNCEMENTS = [
+  {
+    id: "v273-export-mobile-drawer",
+    version: "v2.7.3",
+    date: "2026-12-25",
+    title: "导出预览支持手机侧栏设置和缩放",
+    push: true,
+    html: "<ul>" +
+      "<li>手机端导出中心改为全屏试卷预览，筛选、选题和排版收进右侧“筛选 / 排版”面板，设置完成后可直接查看题目。</li>" +
+      "<li>预览增加缩放按钮，并优化长题目、图片、选项和底部操作栏的间距；桌面端修复设置区与预览区高度联动，滚轮可在对应区域正常滚动。</li>" +
+      "<li>更新公告弹窗顶部改为醒目的“公告”标题，版本、日期和本次调整内容依次排列。</li>" +
+      "</ul>"
+  },
   {
     id: "v272-export-word-pdf",
     version: "v2.7.2",
