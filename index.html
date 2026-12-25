@@ -564,6 +564,99 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
   .pq-group-sub{font-size:13px;color:#2a5db0;border-bottom:1px solid #bcd0f0}
 }
 
+/* ===== v2.7.2 试卷导出中心 ===== */
+.export-primary{grid-column:1/-1;border-color:#b9cdec;background:linear-gradient(135deg,#f2f7ff 0%,#fff 72%)}
+.export-primary .at-ico{background:#e6f0ff;color:#1f5fbf}
+.export-mobile-note{margin:10px 0 0;padding:9px 11px;border:1px solid #d7e4f7;border-radius:11px;background:#f6f9ff;color:#42526e;font-size:11.5px;line-height:1.65}
+.export-modal .modal{width:min(1180px,calc(100vw - 28px));max-width:min(1180px,calc(100vw - 28px));max-height:94vh;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.export-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.export-head h3{margin:0;font-size:18px;line-height:1.35}
+.export-head p{margin:5px 0 0;color:var(--sub);font-size:12px;line-height:1.55}
+.export-x{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:20px;line-height:1;color:var(--sub);cursor:pointer}
+.export-layout{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:0;flex:1}
+.export-controls{padding:13px 14px;overflow:auto;border-right:1px solid var(--line);background:var(--bg)}
+.ex-section{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 10px;overflow:hidden}
+.ex-section>summary{list-style:none;cursor:pointer;padding:10px 11px;font-size:12.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+.ex-section>summary::-webkit-details-marker{display:none}
+.ex-section>summary::after{content:"⌄";color:var(--sub);font-weight:700}
+.ex-section[open]>summary::after{content:"⌃"}
+.ex-section-body{padding:0 11px 11px}
+.ex-field{margin:9px 0}
+.ex-field label,.ex-check{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.ex-field select,.ex-field input[type="text"],.ex-field input[type="search"]{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:8px 9px;font-size:12.5px;font-family:inherit;outline:none}
+.ex-field select:focus,.ex-field input:focus{border-color:#8fb4ee;box-shadow:0 0 0 3px rgba(42,93,176,.12)}
+.ex-check{display:flex!important;align-items:flex-start;gap:7px;margin:8px 0;color:var(--ink)!important;font-weight:650!important;line-height:1.45;cursor:pointer}
+.ex-check input{width:15px;height:15px;flex:0 0 auto;margin-top:1px;accent-color:var(--brand)}
+.ex-range-row{display:grid;grid-template-columns:1fr 42px;gap:8px;align-items:center}
+.ex-range-row output{text-align:right;font-size:11px;color:var(--brand);font-weight:800}
+.ex-range-row input[type="range"]{width:100%;accent-color:var(--brand)}
+.ex-inline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex-list-tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ex-mini-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 8px;font-size:11px;font-weight:750;cursor:pointer;font-family:inherit}
+.ex-mini-btn:hover{border-color:#9db9e8;background:#f3f7ff}
+.ex-qlist{max-height:226px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ex-qitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:7px 9px;border-bottom:1px solid var(--line);cursor:pointer;align-items:start}
+.ex-qitem:last-child{border-bottom:0}
+.ex-qitem input{margin-top:3px;width:14px;height:14px;accent-color:var(--brand)}
+.ex-qid{display:inline-block;margin-right:5px;color:var(--brand);font-size:10px;font-weight:850}
+.ex-qtext{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.45;color:var(--ink)}
+.ex-empty{padding:14px;text-align:center;color:var(--sub);font-size:11.5px;line-height:1.6}
+.ex-count-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:#e8f0ff;color:#1f5fbf;font-size:10px;font-weight:850}
+.export-preview-pane{min-width:0;display:flex;flex-direction:column;background:#e8edf5}
+.export-preview-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;border-bottom:1px solid #d8dfeb;background:#f7f9fc;color:#526071;font-size:11px}
+.export-preview-scroll{flex:1;overflow:auto;padding:20px}
+.export-sheet{width:100%;max-width:820px;min-height:1000px;margin:0 auto;padding:var(--ex-pad,16mm);background:#fff;color:#111;box-shadow:0 10px 28px rgba(30,45,70,.16);font-size:var(--ex-font,11pt);line-height:var(--ex-lh,1.55);box-sizing:border-box}
+.export-sheet h1{font-size:1.45em;line-height:1.3;text-align:center;margin:0 0 8px}
+.export-sheet .ex-header-meta{text-align:center;color:#555;font-size:.78em;margin-bottom:12px}
+.export-sheet .pq-group{font-size:1.08em;font-weight:850;margin:1.05em 0 .45em;padding-bottom:.22em;border-bottom:2px solid #222;break-after:avoid-page}
+.export-sheet .pq{break-inside:avoid-page;margin:0 0 var(--ex-gap,10pt);padding-bottom:calc(var(--ex-gap,10pt) * .45);border-bottom:1px solid #e1e1e1}
+.export-sheet .pq-meta{color:#666;font-size:.68em;line-height:1.4;margin-bottom:.35em}
+.export-sheet .pq-q{margin:.25em 0 .45em}
+.export-sheet .pq-img{max-width:100%;max-height:260px;margin:.4em 0}
+.export-sheet .pq-opts{margin:.35em 0 0;padding:0;list-style:none}
+.export-sheet .pq-opts.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.2em}
+.export-sheet .pq-opt{display:flex;gap:.45em;align-items:flex-start;margin:.18em 0;break-inside:avoid}
+.export-sheet .pq-opt img{max-height:110px;max-width:100%}
+.export-sheet .pq-essay{min-height:72px;border-bottom:1px dashed #888;margin-top:.55em}
+.export-sheet .pq-ans{background:#f5f7fb;border-left:3px solid #2a5db0;padding:.48em .65em;margin-top:.55em;line-height:1.62;break-inside:avoid-page}
+.export-sheet .pq-ans>div+div{margin-top:.28em}
+.export-sheet .pq-kp{color:#445}
+.export-sheet .pq-answer-key{break-before:page;margin-top:1.2em}
+.export-sheet .pq-answer-key h2{font-size:1.18em;border-bottom:2px solid #222;padding-bottom:.3em}
+.export-sheet .pq-key-item{margin:.55em 0;padding-bottom:.45em;border-bottom:1px solid #e5e5e5;break-inside:avoid-page}
+.export-sheet .pq-key-item .pq-ans{margin-top:.25em;background:transparent;border-left-color:#9ab3e5;padding-left:.55em}
+.export-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid var(--line);background:var(--card)}
+.export-foot-hint{min-width:0;color:var(--sub);font-size:10.5px;line-height:1.45}
+.export-foot .modal-actions{margin:0;flex:0 0 auto}
+@media(max-width:900px){
+  .export-layout{grid-template-columns:1fr;overflow:auto}
+  .export-controls{border-right:0;border-bottom:1px solid var(--line);max-height:48vh;overflow:auto}
+  .export-preview-pane{min-height:58vh}
+  .export-preview-scroll{padding:12px}
+  .export-sheet{padding:14mm 12mm;min-height:auto}
+  .export-foot{align-items:stretch;flex-direction:column}
+  .export-foot .modal-actions{width:100%}
+  .export-foot .btn{flex:1}
+}
+@media(max-width:430px){
+  .modal-mask.export-modal{padding:0}
+  .export-modal .modal{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  .export-head{padding:13px 14px 10px}
+  .export-head h3{font-size:16px}
+  .export-controls{padding:10px;max-height:46vh}
+  .export-preview-bar{padding:7px 10px}
+  .export-preview-scroll{padding:9px}
+  .export-sheet{font-size:10.5pt}
+  .export-sheet .pq-opts.two-col{grid-template-columns:1fr}
+  .export-foot{padding:10px 12px}
+}
+#printRoot.export-mode{width:auto}
+#printRoot.export-mode .export-sheet{box-shadow:none;max-width:none;padding:0;min-height:auto}
+@media print{
+  body:has(.export-modal.open) .modal-mask:not(#printRoot){display:none!important}
+  #printRoot.export-mode{position:static!important;display:block!important;width:auto}
+  #printRoot.export-mode .export-sheet{padding:0;max-width:none;box-shadow:none}
+}
 
   /* ===== v2.2 手机信息架构 ===== */
   .topnav{display:flex;gap:6px;margin-left:auto}
@@ -1202,6 +1295,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
       </div>
       <div class="mock-scope" id="printScopeMeta"></div>
       <div class="action-grid">
+        <button class="action-tile export-primary" id="openExportBtn" type="button">
+          <span class="at-ico" aria-hidden="true">📄</span>
+          <span class="at-text"><b>导出 Word / PDF 试卷</b><small>自由选题，调整答案位置、解析、字体和页边距，可先预览</small></span>
+        </button>
         <button class="action-tile" id="printCurBtn" type="button">
           <span class="at-ico" aria-hidden="true">🖨️</span>
           <span class="at-text"><b>打印题目</b><small>按当前科目、章节和题型</small></span>
@@ -1212,9 +1309,10 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
         </button>
         <button class="action-tile" id="printAnsBtn" type="button">
           <span class="at-ico" aria-hidden="true">🔍</span>
-          <span class="at-text"><b>答案解析</b><small>题目、答案和解析一起打印</small></span>
+          <span class="at-text"><b>答案解析</b><small>题目、答案和解析一起导出</small></span>
         </button>
       </div>
+      <p class="export-mobile-note" id="mobilePrintNote">手机能否直接打印或另存 PDF，取决于浏览器、系统打印服务和是否连接打印机；如果菜单里没有“打印/另存为 PDF”，请先下载 Word 文件，再用 WPS、Word 或系统分享功能另存 PDF，也可以在电脑上打开网站导出。</p>
 
       <div class="profile-group-title">数据与备份</div>
       <div class="action-grid">
@@ -1459,6 +1557,143 @@ html[data-font="xl"] .opt,html[data-font="xl"] .fb,html[data-font="xl"] .essay-a
 
 <div id="lightbox" aria-hidden="true"><button class="lb-x" id="lbClose" type="button">×</button><img id="lbImg" alt="放大图片"></div>
 <div id="printRoot"></div>
+
+<!-- ===== v2.7.2 试卷导出中心 ===== -->
+<div class="modal-mask export-modal" id="exportModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal export-dialog">
+    <div class="export-head">
+      <div>
+        <h3>导出 Word / PDF 试卷</h3>
+        <p>可按科目、章节、题型、错题或关键词筛选，也能逐题勾选；预览效果与导出文件一致。</p>
+      </div>
+      <button type="button" class="export-x" id="exportCloseX" aria-label="关闭导出窗口">×</button>
+    </div>
+    <div class="export-layout">
+      <div class="export-controls">
+        <details class="ex-section" open>
+          <summary>题目范围</summary>
+          <div class="ex-section-body">
+            <div class="ex-field">
+              <label for="exportTitle">试卷标题</label>
+              <input id="exportTitle" type="text" maxlength="80" placeholder="例如：机械设计基础 · 选择题卷">
+            </div>
+            <div class="ex-field">
+              <label for="exportSubject">科目</label>
+              <select id="exportSubject"></select>
+            </div>
+            <div class="ex-inline-grid">
+              <div class="ex-field">
+                <label for="exportChapter">章节</label>
+                <select id="exportChapter"></select>
+              </div>
+              <div class="ex-field">
+                <label for="exportKind">题型</label>
+                <select id="exportKind">
+                  <option value="all">全部题型</option>
+                  <option value="choice">选择题</option>
+                  <option value="multi">多选题</option>
+                  <option value="fill">填空题</option>
+                  <option value="essay">大题</option>
+                </select>
+              </div>
+            </div>
+            <div class="ex-field">
+              <label for="exportKeyword">搜索题干、ID、考点或解析</label>
+              <input id="exportKeyword" type="search" placeholder="输入关键词后只显示匹配题目">
+            </div>
+            <label class="ex-check"><input type="checkbox" id="exportWrongOnly"><span>只保留错题本中的题目</span></label>
+            <label class="ex-check"><input type="checkbox" id="exportSelectedOnly"><span>选题列表只显示已勾选题目</span></label>
+          </div>
+        </details>
+
+        <details class="ex-section" open>
+          <summary>自由选题 <span class="ex-count-pill" id="exportListCount">0</span></summary>
+          <div class="ex-section-body">
+            <div class="ex-list-tools">
+              <button type="button" class="ex-mini-btn" id="exportSelectVisible">全选当前列表</button>
+              <button type="button" class="ex-mini-btn" id="exportClearVisible">清空当前列表</button>
+              <button type="button" class="ex-mini-btn" id="exportClearAll">清空全部已选</button>
+            </div>
+            <div class="ex-qlist" id="exportQuestionList"></div>
+            <div class="ex-empty" id="exportListEmpty" hidden>当前条件下没有题目，可调整科目、章节、关键词或错题筛选。</div>
+            <p class="export-mobile-note" style="margin-top:8px">已选 <b id="exportSelectedCount">0</b> 题。切换科目、章节、题型或错题条件时，会按新范围重新勾选；关键词搜索不会清空已选题目。</p>
+          </div>
+        </details>
+
+        <details class="ex-section" open>
+          <summary>答案、解析与版面</summary>
+          <div class="ex-section-body">
+            <div class="ex-field">
+              <label for="exportAnswerMode">答案位置</label>
+              <select id="exportAnswerMode">
+                <option value="none">不显示答案（空白卷）</option>
+                <option value="inline">每题下方</option>
+                <option value="end">卷尾统一答案区</option>
+              </select>
+            </div>
+            <label class="ex-check"><input type="checkbox" id="exportAnalysis" checked><span>保留解析文字</span></label>
+            <label class="ex-check"><input type="checkbox" id="exportKp" checked><span>保留考点标签</span></label>
+            <label class="ex-check"><input type="checkbox" id="exportMeta" checked><span>显示科目、章节、题型和题号</span></label>
+            <label class="ex-check"><input type="checkbox" id="exportGroup" checked><span>按章节/科目分组标题</span></label>
+            <label class="ex-check"><input type="checkbox" id="exportAnswerBreak" checked><span>卷尾答案另起一页</span></label>
+            <div class="ex-field">
+              <label for="exportOptionCols">选择题选项排版</label>
+              <select id="exportOptionCols">
+                <option value="1">单列（适合长选项）</option>
+                <option value="2">两列（适合短选项）</option>
+              </select>
+            </div>
+            <div class="ex-field">
+              <label for="exportFontSize">正文字号</label>
+              <div class="ex-range-row">
+                <input id="exportFontSize" type="range" min="9" max="15" step="0.5" value="11">
+                <output id="exportFontSizeOut">11pt</output>
+              </div>
+            </div>
+            <div class="ex-field">
+              <label for="exportLineHeight">行距</label>
+              <div class="ex-range-row">
+                <input id="exportLineHeight" type="range" min="1.3" max="2.1" step="0.05" value="1.55">
+                <output id="exportLineHeightOut">1.55</output>
+              </div>
+            </div>
+            <div class="ex-field">
+              <label for="exportGap">题目间距</label>
+              <div class="ex-range-row">
+                <input id="exportGap" type="range" min="4" max="20" step="1" value="10">
+                <output id="exportGapOut">10pt</output>
+              </div>
+            </div>
+            <div class="ex-field">
+              <label for="exportMargin">页面边距</label>
+              <div class="ex-range-row">
+                <input id="exportMargin" type="range" min="8" max="24" step="1" value="16">
+                <output id="exportMarginOut">16mm</output>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="export-preview-pane">
+        <div class="export-preview-bar">
+          <span id="exportPreviewMeta">正在生成预览…</span>
+          <button type="button" class="ex-mini-btn" id="exportRefreshBtn">刷新预览</button>
+        </div>
+        <div class="export-preview-scroll">
+          <article class="export-sheet" id="exportPreview" aria-label="试卷预览"></article>
+        </div>
+      </div>
+    </div>
+    <div class="export-foot">
+      <span class="export-foot-hint">Word 文件为兼容 .doc 格式，可用 Word/WPS 打开；PDF 请使用“打印 / 另存为 PDF”。若手机没有打印入口，建议下载 Word 后转换。</span>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="exportCloseBtn">关闭</button>
+        <button type="button" class="btn" id="exportPdfBtn">打印 / 另存 PDF</button>
+        <button type="button" class="btn primary" id="exportWordBtn">下载 Word</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
@@ -3217,7 +3452,9 @@ let printRenderedSub = null;
 function printSubjectKey() {
   const v = settings.printSubject;
   if (v === "all") return "all";
-  if (v === "current" || !SUBJECTS[v] || !isExamOpen(v) || !isClassSubject(v)) return state.activeSub;
+  if (v === "current" || !SUBJECTS[v] || !isClassSubject(v)) {
+    return state.activeSub && isClassSubject(state.activeSub) ? state.activeSub : "all";
+  }
   return v;
 }
 function printChapterOf(sub) {
@@ -3232,7 +3469,8 @@ function printBaseQuestions() {
   const sub = printSubjectKey();
   const ch = printChapterOf(sub);
   const kind = printKindValue();
-  return activeQuestions().filter(q => {
+  // 导出/打印不受考试截止影响：已截止科目仍可整理历史题库。
+  return QUESTIONS.filter(q => isClassSubject(q.sub)).filter(q => {
     if (sub !== "all" && q.sub !== sub) return false;
     if (sub !== "all" && ch !== "all" && q.ch !== ch) return false;
     if (kind !== "all" && q.kind !== kind) return false;
@@ -3284,7 +3522,7 @@ function renderPrintControls() {
   if (!subEl) return;
   const currentName = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "";
   const wanted = settings.printSubject || "current";
-  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isExamOpen(wanted) && isClassSubject(wanted);
+  const validConcrete = wanted !== "current" && wanted !== "all" && !!SUBJECTS[wanted] && isClassSubject(wanted);
   const value = (wanted === "all" || validConcrete) ? wanted : "current";
   if (settings.printSubject !== value) { settings.printSubject = value; saveSettings(); }
 
@@ -3294,7 +3532,7 @@ function renderPrintControls() {
     !opts[0] || opts[0].value !== "current" || !opts[1] || opts[1].value !== "all" ||
     visibleSubjectKeys().some(k => {
       const opt = subEl.querySelector('option[value="' + k + '"]');
-      return !opt || opt.disabled !== !isExamOpen(k);
+      return !opt || opt.dataset.closed !== (isExamOpen(k) ? "" : "1");
     });
   if (needRebuild) {
     subEl.innerHTML =
@@ -3302,8 +3540,8 @@ function renderPrintControls() {
       '<option value="all">全部科目（跨科打印）</option>' +
       visibleSubjectKeys().map(k => {
         const closed = !isExamOpen(k);
-        return '<option value="' + k + '"' + (closed ? ' disabled' : '') + '>' +
-          escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止）" : "") + "</option>";
+        return '<option value="' + k + '" data-closed="' + (closed ? "1" : "0") + '">' +
+          escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止，仍可导出）" : "") + "</option>";
       }).join("");
     printRenderedSub = null;
   } else if (opts[0]) {
@@ -5574,6 +5812,673 @@ document.addEventListener("keydown", e => {
 
 $("#noteToggle").onclick = toggleNotePreview;
 
+/* ===== v2.7.2 试卷导出中心：自由选题、答案位置、排版、Word/PDF ===== */
+const EXPORT_PREF_KEY = "phy_mc_export_v1";
+const DEFAULT_EXPORT_PREFS = {
+  title: "",
+  subject: "current",
+  chapters: {},
+  chapter: "all",
+  kind: "all",
+  keyword: "",
+  wrongOnly: false,
+  selectedOnly: false,
+  answerMode: "inline",
+  analysis: true,
+  kp: true,
+  meta: true,
+  group: true,
+  answerBreak: true,
+  optionCols: "1",
+  fontSize: 11,
+  lineHeight: 1.55,
+  gap: 10,
+  margin: 16
+};
+let exportPrefs = Object.assign({}, DEFAULT_EXPORT_PREFS, loadObj(EXPORT_PREF_KEY));
+let exportSelectedIds = new Set();
+let exportSelectionReady = false;
+let exportPreviewTimer = null;
+let exportImageCache = new Map();
+
+function saveExportPrefs() { saveObj(EXPORT_PREF_KEY, exportPrefs); }
+function exportPlainText(value) {
+  const d = document.createElement("div");
+  d.textContent = String(value == null ? "" : value);
+  return d.textContent.replace(/\s+/g, " ").trim();
+}
+function exportSubjectKey() {
+  const v = exportPrefs.subject;
+  if (v === "all") return "all";
+  if (v === "current" || !SUBJECTS[v] || !isClassSubject(v)) {
+    return state.activeSub && isClassSubject(state.activeSub) ? state.activeSub : "all";
+  }
+  return v;
+}
+function exportChapterOf(sub) {
+  if (sub === "all" || !SUBJECTS[sub]) return "all";
+  const saved = exportPrefs.chapters && exportPrefs.chapters[sub];
+  const valid = exportChapterOptions(sub).map(c => c.value);
+  return saved && valid.indexOf(saved) >= 0 ? saved : "all";
+}
+function exportChapterOptions(sub) {
+  if (sub === "all" || !SUBJECTS[sub]) return [];
+  const set = new Set(SUBJECTS[sub].chapters || []);
+  QUESTIONS.forEach(q => {
+    if (q.sub === sub && q.ch) set.add(q.ch);
+  });
+  return [...set].map(ch => ({ value: ch, label: ch }));
+}
+function exportKindValue() {
+  return ["all", "choice", "multi", "fill", "essay"].indexOf(exportPrefs.kind) >= 0
+    ? exportPrefs.kind : "all";
+}
+function exportQuestionsInScope() {
+  const sub = exportSubjectKey();
+  const ch = exportChapterOf(sub);
+  const kind = exportKindValue();
+  const keyword = String(exportPrefs.keyword || "").trim().toLowerCase();
+  return QUESTIONS.filter(q => {
+    if (!isClassSubject(q.sub)) return false;
+    if (sub !== "all" && q.sub !== sub) return false;
+    if (sub !== "all" && ch !== "all" && q.ch !== ch) return false;
+    if (kind !== "all" && q.kind !== kind) return false;
+    if (exportPrefs.wrongOnly && !wrongSet.has(q.id)) return false;
+    if (keyword) {
+      const hay = [
+        q.id, q.sub, q.ch, q.src, q.q, q.ana, q.kp,
+        Array.isArray(q.opts) ? q.opts.join(" ") : "",
+        Array.isArray(q.optImgs) ? q.optImgs.join(" ") : ""
+      ].map(exportPlainText).join(" ").toLowerCase();
+      if (hay.indexOf(keyword) < 0) return false;
+    }
+    return true;
+  });
+}
+function selectedExportQuestions() {
+  return QUESTIONS.filter(q => isClassSubject(q.sub) && exportSelectedIds.has(q.id));
+}
+function exportScopeText() {
+  const sub = exportSubjectKey();
+  const ch = exportChapterOf(sub);
+  const kind = exportKindValue();
+  const parts = [sub === "all" ? "本班全部科目" : (SUBJECTS[sub] ? SUBJECTS[sub].name : sub)];
+  if (sub !== "all" && ch !== "all") parts.push(ch);
+  if (kind !== "all") parts.push(KIND_LABEL[kind] || kind);
+  if (exportPrefs.wrongOnly) parts.push("错题");
+  return parts.join(" · ");
+}
+function exportAutoTitle() {
+  const answer = exportPrefs.answerMode === "none" ? "题目卷"
+    : exportPrefs.answerMode === "end" ? "含卷尾答案解析" : "含答案解析";
+  return exportScopeText() + " · " + answer;
+}
+function renderExportSubjects() {
+  const el = $("#exportSubject");
+  if (!el) return;
+  const currentName = SUBJECTS[state.activeSub] ? SUBJECTS[state.activeSub].name : "当前科目";
+  const keys = visibleSubjectKeys();
+  const valid = exportPrefs.subject === "all" || exportPrefs.subject === "current" ||
+    (exportPrefs.subject && isClassSubject(exportPrefs.subject));
+  if (!valid) exportPrefs.subject = "current";
+  el.innerHTML =
+    '<option value="current">当前科目（' + escapeHtml(currentName) + "）</option>" +
+    '<option value="all">本班全部科目</option>' +
+    keys.map(k => {
+      const closed = !isExamOpen(k);
+      return '<option value="' + escapeHtml(k) + '">' +
+        escapeHtml(SUBJECTS[k].name) + (closed ? "（已截止，仍可导出）" : "") + "</option>";
+    }).join("");
+  el.value = exportPrefs.subject;
+}
+function renderExportChapters() {
+  const el = $("#exportChapter");
+  if (!el) return;
+  const sub = exportSubjectKey();
+  if (sub === "all") {
+    el.disabled = true;
+    el.innerHTML = '<option value="all">全部章节（跨科目）</option>';
+  } else {
+    el.disabled = false;
+    const opts = exportChapterOptions(sub);
+    el.innerHTML = '<option value="all">全部章节</option>' +
+      opts.map(o => '<option value="' + escapeHtml(o.value) + '">' + escapeHtml(o.label) + "</option>").join("");
+    el.value = exportChapterOf(sub);
+  }
+}
+function syncExportControls() {
+  const setVal = (id, val) => { const el = $(id); if (el) el.value = val; };
+  setVal("#exportTitle", exportPrefs.title || "");
+  setVal("#exportSubject", exportPrefs.subject);
+  renderExportChapters();
+  setVal("#exportKind", exportKindValue());
+  setVal("#exportKeyword", exportPrefs.keyword || "");
+  setVal("#exportAnswerMode", exportPrefs.answerMode || "inline");
+  setVal("#exportOptionCols", exportPrefs.optionCols || "1");
+  ["wrongOnly", "selectedOnly", "analysis", "kp", "meta", "group", "answerBreak"].forEach(key => {
+    const el = $("#export" + key.charAt(0).toUpperCase() + key.slice(1));
+    if (el) el.checked = !!exportPrefs[key];
+  });
+  const font = Number(exportPrefs.fontSize) || 11;
+  const lh = Number(exportPrefs.lineHeight) || 1.55;
+  const gap = Number(exportPrefs.gap) || 10;
+  const margin = Number(exportPrefs.margin) || 16;
+  setVal("#exportFontSize", font); setVal("#exportLineHeight", lh);
+  setVal("#exportGap", gap); setVal("#exportMargin", margin);
+  const fontOut = $("#exportFontSizeOut"), lhOut = $("#exportLineHeightOut");
+  const gapOut = $("#exportGapOut"), marginOut = $("#exportMarginOut");
+  if (fontOut) fontOut.textContent = font + "pt";
+  if (lhOut) lhOut.textContent = lh.toFixed(2).replace(/0$/, "");
+  if (gapOut) gapOut.textContent = gap + "pt";
+  if (marginOut) marginOut.textContent = margin + "mm";
+  const noAnswer = exportPrefs.answerMode === "none";
+  ["#exportAnalysis", "#exportKp"].forEach(sel => {
+    const el = $(sel);
+    if (el) {
+      el.disabled = noAnswer;
+      const label = el.closest("label");
+      if (label) label.style.opacity = noAnswer ? ".48" : "1";
+    }
+  });
+}
+function updateExportSelectionCounts() {
+  const list = exportQuestionsInScope();
+  const selected = selectedExportQuestions();
+  const listCount = $("#exportListCount");
+  const selectedCount = $("#exportSelectedCount");
+  if (listCount) listCount.textContent = String(list.length);
+  if (selectedCount) selectedCount.textContent = String(selected.length);
+  const meta = $("#exportPreviewMeta");
+  if (meta) meta.textContent = "当前筛选 " + list.length + " 题；已选 " + selected.length + " 题";
+}
+function renderExportQuestionList() {
+  const box = $("#exportQuestionList");
+  if (!box) return;
+  const rowsAll = exportQuestionsInScope();
+  const rows = exportPrefs.selectedOnly
+    ? rowsAll.filter(q => exportSelectedIds.has(q.id)) : rowsAll;
+  box.replaceChildren();
+  const empty = $("#exportListEmpty");
+  if (empty) empty.hidden = rows.length > 0;
+  const frag = document.createDocumentFragment();
+  rows.forEach(q => {
+    const label = document.createElement("label");
+    label.className = "ex-qitem";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.dataset.qid = q.id;
+    input.checked = exportSelectedIds.has(q.id);
+    const textWrap = document.createElement("span");
+    const idLine = document.createElement("span");
+    idLine.className = "ex-qid";
+    idLine.textContent = q.id + " · " + (KIND_LABEL[q.kind] || "题目");
+    const stem = document.createElement("span");
+    stem.className = "ex-qtext";
+    stem.textContent = exportPlainText(q.q);
+    textWrap.append(idLine, stem);
+    label.append(input, textWrap);
+    frag.appendChild(label);
+  });
+  box.appendChild(frag);
+  updateExportSelectionCounts();
+}
+function resetExportSelectionToScope() {
+  exportSelectedIds = new Set(exportQuestionsInScope().map(q => q.id));
+}
+function openExportModal(options) {
+  options = options || {};
+  const modal = $("#exportModal");
+  if (!modal) return;
+  if (options.subject) exportPrefs.subject = options.subject;
+  if (options.chapter) {
+    exportPrefs.chapters = exportPrefs.chapters || {};
+    exportPrefs.chapters[exportSubjectKey()] = options.chapter;
+  }
+  if (options.kind) exportPrefs.kind = options.kind;
+  if (typeof options.wrongOnly === "boolean") exportPrefs.wrongOnly = options.wrongOnly;
+  if (options.answerMode) exportPrefs.answerMode = options.answerMode;
+  if (options.title) exportPrefs.title = options.title;
+  saveExportPrefs();
+  renderExportSubjects();
+  syncExportControls();
+  if (!exportSelectionReady || options.resetSelection) {
+    resetExportSelectionToScope();
+    exportSelectionReady = true;
+  }
+  renderExportQuestionList();
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  scheduleExportPreview();
+}
+function closeExportModal() {
+  const modal = $("#exportModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+function exportRichText(text, forWord) {
+  const source = String(text == null ? "" : text);
+  return source.split(/(\$\$[\s\S]+?\$\$|\$[^\n$]+?\$)/g).map(part => {
+    const isBlock = part.startsWith("$$") && part.endsWith("$$");
+    const isInline = !isBlock && part.startsWith("$") && part.endsWith("$") && part.length >= 2;
+    if ((isBlock || isInline) && window.katex) {
+      const tex = isBlock ? part.slice(2, -2) : part.slice(1, -1);
+      try {
+        return katex.renderToString(tex, {
+          displayMode: isBlock,
+          throwOnError: false,
+          output: forWord ? "mathml" : "htmlAndMathml"
+        });
+      } catch (e) {}
+    }
+    return formatRichText(part);
+  }).join("");
+}
+function exportImageSrc(src) {
+  if (!src) return "";
+  if (/^(data:|blob:|https?:)/i.test(src)) return src;
+  try { return new URL(src, location.href).href; } catch (e) { return src; }
+}
+function exportAnswerHTML(q, forWord) {
+  if (q.kind === "essay") {
+    return exportRichText(q.ans || "（未提供固定参考答案，可结合解析、课堂资料和自评要求作答。）", forWord);
+  }
+  if (q.kind === "fill") {
+    let value = q.ans;
+    if (Array.isArray(value)) {
+      value = value.map(v => (q.opts && q.opts[v] != null ? q.opts[v] : v)).join("；");
+    } else if (q.opts && q.opts[value] != null) {
+      value = q.opts[value];
+    }
+    return exportRichText(value == null ? "" : value, forWord);
+  }
+  const rawIndices = Array.isArray(q.ans) ? q.ans : [q.ans];
+  return rawIndices.map(raw => {
+    let oi = raw;
+    if (typeof raw === "string" && /^[A-Fa-f]$/.test(raw.trim())) {
+      oi = raw.trim().toUpperCase().charCodeAt(0) - 65;
+    }
+    const letter = PRINT_LETTERS[Number(oi)] || String(raw);
+    const text = q.opts && q.opts[oi] != null ? q.opts[oi] : raw;
+    const img = q.optImgs && q.optImgs[oi]
+      ? '<img class="pq-img" style="max-height:110px" src="' + escapeHtml(exportImageSrc(q.optImgs[oi])) + '" alt="选项图">' : "";
+    return '<div class="pq-answer-option"><b>' + letter + '.</b> ' + exportRichText(text, forWord) + img + "</div>";
+  }).join("");
+}
+function exportAnswerBlock(q, index, forWord) {
+  if (exportPrefs.answerMode === "none") return "";
+  const label = q.kind === "essay" ? "参考答案：" : "答案：";
+  const analysis = exportPrefs.analysis && q.ana
+    ? '<div class="pq-ana"><b>解析：</b>' + exportRichText(q.ana, forWord) + "</div>" : "";
+  const kp = exportPrefs.kp && q.kp
+    ? '<div class="pq-kp"><b>考点：</b>' + exportRichText(q.kp, forWord) + "</div>" : "";
+  return '<div class="pq-ans"><div class="pq-answer-main"><b>' + label + "</b>" +
+    exportAnswerHTML(q, forWord) + "</div>" + analysis + kp + "</div>";
+}
+function exportQuestionHTML(q, index, forWord) {
+  const meta = exportPrefs.meta
+    ? '<div class="pq-meta">' + escapeHtml(
+        (SUBJECTS[q.sub] ? SUBJECTS[q.sub].name : (q.sub || "")) + " · " +
+        (q.ch || "") + " · " + (KIND_LABEL[q.kind] || "") +
+        (q.id ? " · " + q.id : "")
+      ) + "</div>" : "";
+  let body = meta;
+  if (q.img) {
+    body += '<img class="pq-img" src="' + escapeHtml(exportImageSrc(q.img)) + '" alt="题图">';
+  }
+  body += '<div class="pq-q"><b>' + (index + 1) + ".</b> " + exportRichText(q.q, forWord) + "</div>";
+  if ((q.kind === "choice" || q.kind === "multi") && Array.isArray(q.opts)) {
+    const twoCol = exportPrefs.optionCols === "2";
+    body += '<div class="pq-opts' + (twoCol ? " two-col" : "") + '">' + q.opts.map((text, pos) => {
+      const img = q.optImgs && q.optImgs[pos]
+        ? '<img class="pq-img" style="max-height:110px" src="' + escapeHtml(exportImageSrc(q.optImgs[pos])) + '" alt="选项图">' : "";
+      return '<div class="pq-opt"><span class="pq-letter"><b>' + PRINT_LETTERS[pos] + '.</b></span>' +
+        '<span class="pq-opt-text">' + exportRichText(text, forWord) + img + "</span></div>";
+    }).join("") + "</div>";
+  }
+  if (q.kind === "essay" && exportPrefs.answerMode !== "inline") {
+    body += '<div class="pq-essay" aria-label="答题区域"></div>';
+  }
+  if (exportPrefs.answerMode === "inline") body += exportAnswerBlock(q, index, forWord);
+  return '<section class="pq" data-qid="' + escapeHtml(q.id || "") + '">' + body + "</section>";
+}
+function exportGroupKey(q) {
+  if (exportSubjectKey() === "all") return q.sub + "||" + (q.ch || "");
+  return q.ch || "";
+}
+function exportGroupTitle(key) {
+  const parts = key.split("||");
+  if (parts.length === 2) {
+    const sub = SUBJECTS[parts[0]] ? SUBJECTS[parts[0]].name : parts[0];
+    return escapeHtml(sub + " · " + (parts[1] || "未分类"));
+  }
+  return escapeHtml(parts[0] || "未分类");
+}
+function buildExportSheetHTML(items, forWord) {
+  const title = String(exportPrefs.title || "").trim() || exportAutoTitle();
+  const meta = "共 " + items.length + " 题 · " + escapeHtml(exportScopeText()) +
+    " · 生成时间 " + new Date().toLocaleString("zh-CN");
+  let html = '<h1>' + escapeHtml(title) + "</h1><div class='ex-header-meta'>" + meta + "</div>";
+  let lastGroup = "";
+  items.forEach((q, i) => {
+    if (exportPrefs.group) {
+      const key = exportGroupKey(q);
+      if (key !== lastGroup) {
+        lastGroup = key;
+        html += '<h2 class="pq-group">' + exportGroupTitle(key) + "</h2>";
+      }
+    }
+    html += exportQuestionHTML(q, i, forWord);
+  });
+  if (exportPrefs.answerMode === "end") {
+    html += '<section class="pq-answer-key"' +
+      (exportPrefs.answerBreak ? ' style="break-before:page"' : "") + '>' +
+      "<h2>参考答案" + (exportPrefs.analysis || exportPrefs.kp ? "与解析" : "") + "</h2>";
+    items.forEach((q, i) => {
+      html += '<div class="pq-key-item"><div class="pq-key-head"><b>' + (i + 1) + ".</b> " +
+        escapeHtml(q.id || "") + "</div>" + exportAnswerBlock(q, i, forWord) + "</div>";
+    });
+    html += "</section>";
+  }
+  return '<article class="export-sheet">' + html + "</article>";
+}
+function applyExportCSS(root) {
+  if (!root) return;
+  const font = Number(exportPrefs.fontSize) || 11;
+  const lh = Number(exportPrefs.lineHeight) || 1.55;
+  const gap = Number(exportPrefs.gap) || 10;
+  const margin = Number(exportPrefs.margin) || 16;
+  root.style.setProperty("--ex-font", font + "pt");
+  root.style.setProperty("--ex-lh", String(lh));
+  root.style.setProperty("--ex-gap", gap + "pt");
+  root.style.setProperty("--ex-pad", margin + "mm");
+}
+function renderExportPreview() {
+  const preview = $("#exportPreview");
+  if (!preview) return;
+  const items = selectedExportQuestions();
+  if (!items.length) {
+    preview.innerHTML = '<div class="ex-empty" style="padding:48px 18px;font-size:13px">还没有选择题目。请在上方勾选题目，或点击“全选当前列表”。</div>';
+  } else {
+    preview.innerHTML = buildExportSheetHTML(items, false);
+  }
+  applyExportCSS(preview);
+  updateExportSelectionCounts();
+}
+function scheduleExportPreview() {
+  clearTimeout(exportPreviewTimer);
+  exportPreviewTimer = setTimeout(renderExportPreview, 90);
+}
+function exportDocumentCSS() {
+  const font = Number(exportPrefs.fontSize) || 11;
+  const lh = Number(exportPrefs.lineHeight) || 1.55;
+  const gap = Number(exportPrefs.gap) || 10;
+  const margin = Number(exportPrefs.margin) || 16;
+  return "@page{size:A4;margin:" + margin + "mm}" +
+    "body{margin:0;color:#111;font-family:'Times New Roman','SimSun','宋体',serif;font-size:" + font + "pt;line-height:" + lh + "}" +
+    ".export-sheet{padding:0;max-width:none;min-height:auto}" +
+    "h1{font-family:'SimHei','黑体',sans-serif;font-size:1.45em;text-align:center;margin:0 0 .45em}" +
+    ".ex-header-meta{text-align:center;color:#555;font-size:.72em;margin-bottom:1em}" +
+    ".pq-group{font-family:'SimHei','黑体',sans-serif;font-size:1.08em;margin:1em 0 .45em;padding-bottom:.2em;border-bottom:2px solid #222;page-break-after:avoid}" +
+    ".pq{margin:0 0 " + gap + "pt;padding-bottom:" + (gap * .45) + "pt;border-bottom:1px solid #e1e1e1;page-break-inside:avoid}" +
+    ".pq-meta{color:#666;font-size:.68em;margin-bottom:.35em}" +
+    ".pq-q{margin:.25em 0 .45em}.pq-img{max-width:100%;max-height:260px;margin:.4em 0}" +
+    ".pq-opts{margin:.35em 0 0;padding:0;list-style:none}.pq-opts.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.2em}" +
+    ".pq-opt{display:flex;gap:.45em;align-items:flex-start;margin:.18em 0;page-break-inside:avoid}.pq-opt img{max-height:110px;max-width:100%}" +
+    ".pq-essay{min-height:72px;border-bottom:1px dashed #888;margin-top:.55em}" +
+    ".pq-ans{background:#f5f7fb;border-left:3px solid #2a5db0;padding:.48em .65em;margin-top:.55em;page-break-inside:avoid}.pq-ans>div+div{margin-top:.28em}" +
+    ".pq-kp{color:#445}.pq-answer-key{page-break-before:always;margin-top:1.2em}" +
+    ".pq-answer-key h2{font-family:'SimHei','黑体',sans-serif;font-size:1.18em;border-bottom:2px solid #222;padding-bottom:.3em}" +
+    ".pq-key-item{margin:.55em 0;padding-bottom:.45em;border-bottom:1px solid #e5e5e5;page-break-inside:avoid}" +
+    ".pq-key-head{margin-bottom:.2em}.pq-key-item .pq-ans{background:transparent;border-left-color:#9ab3e5;padding-left:.55em}" +
+    "img{max-width:100%}math{font-size:1em}";
+}
+function exportBlobToDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+async function exportImageData(src) {
+  if (!src || src.indexOf("data:") === 0) return src;
+  if (exportImageCache.has(src)) return exportImageCache.get(src);
+  const promise = (async () => {
+    try {
+      const abs = exportImageSrc(src);
+      const resp = await fetch(abs, { mode: "cors" });
+      if (!resp.ok) throw new Error("image http " + resp.status);
+      const blob = await resp.blob();
+      return await exportBlobToDataURL(blob);
+    } catch (e) {
+      return exportImageSrc(src);
+    }
+  })();
+  exportImageCache.set(src, promise);
+  return promise;
+}
+async function embedExportImages(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const imgs = Array.from(doc.images || []);
+  await Promise.all(imgs.map(async img => {
+    const src = img.getAttribute("src");
+    if (!src) return;
+    img.setAttribute("src", await exportImageData(src));
+  }));
+  return doc.documentElement.outerHTML;
+}
+function downloadExportBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function exportFileName() {
+  const title = String(exportPrefs.title || "").trim() || exportAutoTitle();
+  return title.replace(/[\\/:*?"<>|\r\n\t]+/g, "_").slice(0, 80) || "刷题卷";
+}
+async function downloadExportWord() {
+  if (!selectedExportQuestions().length) {
+    alert("还没有选择题目，请先在“自由选题”中勾选。");
+    return;
+  }
+  const btn = $("#exportWordBtn");
+  const oldText = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "正在生成…"; }
+  try {
+    const body = buildExportSheetHTML(selectedExportQuestions(), true);
+    const embeddedBody = await embedExportImages(body);
+    const title = escapeHtml(String(exportPrefs.title || exportAutoTitle()));
+    const html =
+      '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+      "<head><meta charset=\"utf-8\"><title>" + title + "</title>" +
+      "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->" +
+      "<style>" + exportDocumentCSS() + "</style></head><body>" + embeddedBody + "</body></html>";
+    const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
+    downloadExportBlob(blob, exportFileName() + ".doc");
+  } catch (e) {
+    alert("Word 文件生成失败：" + (e && e.message ? e.message : "未知错误") + "。可改用“打印 / 另存 PDF”。");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldText; }
+  }
+}
+function waitForExportImages(root) {
+  const imgs = Array.from(root.querySelectorAll("img"));
+  return Promise.all(imgs.map(img => {
+    if (img.complete) return Promise.resolve();
+    return new Promise(resolve => {
+      const done = () => { img.removeEventListener("load", done); img.removeEventListener("error", done); resolve(); };
+      img.addEventListener("load", done);
+      img.addEventListener("error", done);
+      setTimeout(done, 8000);
+    });
+  }));
+}
+async function printExportPDF() {
+  if (!selectedExportQuestions().length) {
+    alert("还没有选择题目，请先在“自由选题”中勾选。");
+    return;
+  }
+  const root = $("#printRoot");
+  if (!root) return;
+  const btn = $("#exportPdfBtn");
+  const oldText = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "正在准备打印…"; }
+  try {
+    root.className = "export-mode";
+    root.innerHTML = buildExportSheetHTML(selectedExportQuestions(), false);
+    applyExportCSS(root);
+    let style = $("#exportPrintPageStyle");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "exportPrintPageStyle";
+      document.head.appendChild(style);
+    }
+    style.textContent = exportDocumentCSS();
+    if (window.katex) renderMath(root);
+    await waitForExportImages(root);
+    const cleanup = () => {
+      root.className = "";
+      root.innerHTML = "";
+      if (style) style.textContent = "";
+      if (btn) { btn.disabled = false; btn.textContent = oldText; }
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup, { once: true });
+    setTimeout(() => {
+      try { window.print(); }
+      catch (e) { alert("当前浏览器无法调起打印，请改用 Word 导出。"); cleanup(); }
+      setTimeout(cleanup, 180000);
+    }, 80);
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = oldText; }
+    alert("PDF/打印准备失败：" + (e && e.message ? e.message : "未知错误") + "。可改用 Word 导出。");
+  }
+}
+function bindExportModal() {
+  const modal = $("#exportModal");
+  if (!modal || modal.dataset.bound === "1") return;
+  modal.dataset.bound = "1";
+  const on = (id, event, fn) => { const el = $(id); if (el) el.addEventListener(event, fn); };
+  on("#exportCloseBtn", "click", closeExportModal);
+  on("#exportCloseX", "click", closeExportModal);
+  modal.addEventListener("click", e => { if (e.target === modal) closeExportModal(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeExportModal();
+  });
+  on("#exportTitle", "input", () => { exportPrefs.title = $("#exportTitle").value; saveExportPrefs(); scheduleExportPreview(); });
+  on("#exportSubject", "change", () => {
+    exportPrefs.subject = $("#exportSubject").value;
+    exportPrefs.chapters = exportPrefs.chapters || {};
+    exportPrefs.chapters[exportSubjectKey()] = "all";
+    saveExportPrefs();
+    renderExportChapters();
+    resetExportSelectionToScope();
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  on("#exportChapter", "change", () => {
+    const sub = exportSubjectKey();
+    exportPrefs.chapters = exportPrefs.chapters || {};
+    exportPrefs.chapters[sub] = $("#exportChapter").value;
+    saveExportPrefs();
+    resetExportSelectionToScope();
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  on("#exportKind", "change", () => {
+    exportPrefs.kind = $("#exportKind").value;
+    saveExportPrefs();
+    resetExportSelectionToScope();
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  let keywordTimer = null;
+  on("#exportKeyword", "input", () => {
+    clearTimeout(keywordTimer);
+    keywordTimer = setTimeout(() => {
+      exportPrefs.keyword = $("#exportKeyword").value;
+      saveExportPrefs();
+      renderExportQuestionList();
+    }, 140);
+  });
+  on("#exportWrongOnly", "change", () => {
+    exportPrefs.wrongOnly = $("#exportWrongOnly").checked;
+    saveExportPrefs();
+    resetExportSelectionToScope();
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  on("#exportSelectedOnly", "change", () => {
+    exportPrefs.selectedOnly = $("#exportSelectedOnly").checked;
+    saveExportPrefs();
+    renderExportQuestionList();
+  });
+  on("#exportAnswerMode", "change", () => {
+    exportPrefs.answerMode = $("#exportAnswerMode").value;
+    saveExportPrefs();
+    syncExportControls();
+    scheduleExportPreview();
+  });
+  ["analysis", "kp", "meta", "group", "answerBreak"].forEach(key => {
+    const id = "#export" + key.charAt(0).toUpperCase() + key.slice(1);
+    on(id, "change", e => {
+      exportPrefs[key] = e.target.checked;
+      saveExportPrefs();
+      scheduleExportPreview();
+    });
+  });
+  on("#exportOptionCols", "change", e => {
+    exportPrefs.optionCols = e.target.value;
+    saveExportPrefs();
+    scheduleExportPreview();
+  });
+  [["FontSize", "fontSize", "pt"], ["LineHeight", "lineHeight", ""], ["Gap", "gap", "pt"], ["Margin", "margin", "mm"]].forEach(([suffix, key, unit]) => {
+    on("#export" + suffix, "input", e => {
+      exportPrefs[key] = Number(e.target.value);
+      saveExportPrefs();
+      const out = $("#export" + suffix + "Out");
+      if (out) out.textContent = key === "lineHeight"
+        ? Number(e.target.value).toFixed(2).replace(/0$/, "") + unit
+        : e.target.value + unit;
+      scheduleExportPreview();
+    });
+  });
+  const list = $("#exportQuestionList");
+  if (list) list.addEventListener("change", e => {
+    const input = e.target.closest('input[data-qid]');
+    if (!input) return;
+    const id = input.dataset.qid;
+    if (input.checked) exportSelectedIds.add(id);
+    else exportSelectedIds.delete(id);
+    updateExportSelectionCounts();
+    scheduleExportPreview();
+  });
+  on("#exportSelectVisible", "click", () => {
+    exportQuestionsInScope().forEach(q => exportSelectedIds.add(q.id));
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  on("#exportClearVisible", "click", () => {
+    new Set(exportQuestionsInScope().map(q => q.id)).forEach(id => exportSelectedIds.delete(id));
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  on("#exportClearAll", "click", () => {
+    exportSelectedIds.clear();
+    renderExportQuestionList();
+    scheduleExportPreview();
+  });
+  on("#exportRefreshBtn", "click", renderExportPreview);
+  on("#exportWordBtn", "click", downloadExportWord);
+  on("#exportPdfBtn", "click", printExportPDF);
+}
+
 function printPool(wrongOnly, withAnswers, title) {
   let list = printBaseQuestions();
   if (wrongOnly) list = list.filter(q => wrongSet.has(q.id));
@@ -5586,13 +6491,22 @@ function printPool(wrongOnly, withAnswers, title) {
   const items = list.map(q => ({ q, optOrder: (q.opts || []).map((_, i) => i) }));
   printQuestions(items, withAnswers, title || printTitle(wrongOnly, withAnswers), printGroupMode());
 }
-$("#printCurBtn").onclick = () => printPool(false, false);
-$("#printWrongBtn").onclick = () => printPool(true, false);
-$("#printAnsBtn").onclick = () => printPool(false, true);
+$("#openExportBtn").onclick = () => {
+  exportPrefs.subject = printSubjectKey();
+  exportPrefs.kind = printKindValue();
+  exportPrefs.chapters = exportPrefs.chapters || {};
+  exportPrefs.chapters[exportSubjectKey()] = printChapterOf(exportSubjectKey());
+  saveExportPrefs();
+  openExportModal({ resetSelection: true });
+};
+$("#printCurBtn").onclick = () => openExportModal({ wrongOnly: false, answerMode: "none", resetSelection: true });
+$("#printWrongBtn").onclick = () => openExportModal({ wrongOnly: true, answerMode: "none", resetSelection: true });
+$("#printAnsBtn").onclick = () => openExportModal({ wrongOnly: false, answerMode: "inline", resetSelection: true });
+bindExportModal();
 const printSubjectEl = $("#printSubject");
 if (printSubjectEl) printSubjectEl.onchange = () => {
   let v = printSubjectEl.value;
-  if (v !== "current" && v !== "all" && (!SUBJECTS[v] || !isExamOpen(v))) v = "current";
+  if (v !== "current" && v !== "all" && (!SUBJECTS[v] || !isClassSubject(v))) v = "current";
   settings.printSubject = v;
   saveSettings();
   printRenderedSub = null;
@@ -5760,11 +6674,24 @@ $("#mrRetry").onclick = () => {
 };
 
 /* ===== 更新公告：小版本可自动推送；历史公告仅折叠展示 ===== */
-const APP_VERSION = "v2.7.1";
+const APP_VERSION = "v2.7.2";
 const LS_ANNOUNCE_READ = "phy_mc_announce_read_v1";
 /* push 默认为 true；仅整理历史、不自动弹窗的版本显式设为 false。
    以后发布需要推送的小版本时，在数组最前面新增一条且保留 push:true。 */
 const ANNOUNCEMENTS = [
+  {
+    id: "v272-export-word-pdf",
+    version: "v2.7.2",
+    date: "2026-12-25",
+    title: "试卷可自由选题、调整答案排版并导出 Word/PDF",
+    push: true,
+    html: "<ul>" +
+      "<li>“我的”新增 Word/PDF 试卷导出中心，支持按科目、章节、题型、错题和关键词筛选，也能逐题勾选或全选当前列表。</li>" +
+      "<li>答案可设置为不显示、紧跟每题或统一放在卷尾；可选择是否保留解析、考点、题号信息和章节分组。</li>" +
+      "<li>支持调整字号、行距、题目间距、页边距和选择题选项排版，并在右侧实时预览。</li>" +
+      "<li>已截止科目仍可导出历史题库；手机若没有系统打印或“另存为 PDF”入口，可先下载 Word，再用 WPS/Word 转 PDF，或在电脑上打印。</li>" +
+      "</ul>"
+  },
   {
     id: "v271-bearing-codes-mobile-nav",
     version: "v2.7.1",
