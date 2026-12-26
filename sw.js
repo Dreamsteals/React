@@ -1,12 +1,20 @@
 /* 刷题站离线缓存：导航请求优先网络，保证发布后能尽快拿到新版；
    静态资源采用 stale-while-revalidate，第二次打开更快。 */
-const CACHE_NAME = "phy-quiz-shell-v281-hotfix";
+const CACHE_NAME = "phy-quiz-shell-v290";
 
 self.addEventListener("install", event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(["./", "./index.html"]))
+      .then(cache => cache.addAll([
+        "./",
+        "./index.html",
+        "./manifest.webmanifest",
+        "./assets/icon-192.png",
+        "./assets/icon-512.png",
+        "./assets/icon-maskable-512.png",
+        "./assets/apple-touch-icon.png"
+      ]))
       .catch(() => {})
   );
 });
@@ -58,4 +66,3 @@ self.addEventListener("fetch", event => {
     })
   );
 });
-
